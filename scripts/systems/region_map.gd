@@ -19,6 +19,19 @@ func region_at_tile(tile: Vector2i) -> RegionData:
 	return null
 
 
+## Every region containing the tile, smallest first.
+func regions_at_tile(tile: Vector2i) -> Array[RegionData]:
+	var result: Array[RegionData] = []
+	for region: RegionData in regions:
+		if region.contains_tile(tile):
+			result.append(region)
+	return result
+
+
+func regions_at(world_position: Vector2) -> Array[RegionData]:
+	return regions_at_tile(Vector2i((world_position / float(tile_size)).floor()))
+
+
 func region_at(world_position: Vector2) -> RegionData:
 	return region_at_tile(Vector2i((world_position / float(tile_size)).floor()))
 
