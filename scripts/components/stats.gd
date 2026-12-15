@@ -10,6 +10,7 @@ signal stat_changed(stat_name: StringName, value: float)
 const STAT_NAMES: Array[StringName] = [
 	&"max_hp", &"max_stamina", &"stamina_regen", &"defense", &"melee_damage", &"ranged_damage",
 	&"move_speed", &"sprint_multiplier", &"swim_speed", &"attack_speed", &"crit_chance",
+	&"ammo_save_chance",
 ]
 
 @export var base_values: Dictionary[StringName, float] = {}
