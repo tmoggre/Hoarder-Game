@@ -59,3 +59,25 @@ func test_save_and_load_slot() -> void:
 
 func test_load_missing_slot_fails() -> void:
 	assert_eq(SaveManager.load_slot(9), ERR_FILE_NOT_FOUND)
+
+
+func test_death_bags_and_hp_round_trip() -> void:
+	var world: Node = player.get_parent()
+	player.health.set_current(37)
+	var bag: DeathBag = DeathBag.spawn(world, Vector2(48, 64), [ItemStack.new(&"wood", 12), ItemStack.new(&"arrow", 300)] as Array[ItemStack])
+	bag.time_left = 123.0
+	var data: Dictionary = SaveManager.build_save_data()
+	assert_eq((data["death_bags"] as Array).size(), 1)
+	var parsed: Dictionary = JSON.parse_string(JSON.stringify(data))
+	bag.queue_free()
+	await wait_physics_frames(1)
+	SaveManager.apply_save_data(parsed)
+	var bags: Array[Node] = get_tree().get_nodes_in_group(DeathBag.GROUP)
+	assert_eq(bags.size(), 1)
+	var loaded: DeathBag = bags[0]
+	assert_eq(loaded.global_position, Vector2(48, 64))
+	assert_almost_eq(loaded.time_left, 123.0, 0.5)
+	assert_eq(loaded.item_count(), 312)
+	assert_eq(player.health.current, 37)
+	loaded.queue_free()
+	await wait_physics_frames(1)

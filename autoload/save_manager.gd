@@ -46,6 +46,7 @@ func build_save_data() -> Dictionary:
 		"version": SaveFile.CURRENT_VERSION,
 		"game_state": GameState.to_save_dict(),
 		"players": players,
+		"death_bags": _death_bags_to_save(),
 	}
 
 
@@ -57,6 +58,37 @@ func apply_save_data(data: Dictionary) -> void:
 	for i: int in mini(players.size(), saved_players.size()):
 		if typeof(saved_players[i]) == TYPE_DICTIONARY:
 			players[i].call(&"load_save_dict", saved_players[i])
+	_load_death_bags(data.get("death_bags", []))
+
+
+func _death_bags_to_save() -> Array:
+	var bags: Array = []
+	for node: Node in get_tree().get_nodes_in_group(DeathBag.GROUP):
+		var bag: DeathBag = node as DeathBag
+		if bag != null and not bag.is_queued_for_deletion():
+			bags.append(bag.to_save_dict())
+	return bags
+
+
+## Replaces the death bags in the world with the saved ones.
+func _load_death_bags(saved: Array) -> void:
+	for node: Node in get_tree().get_nodes_in_group(DeathBag.GROUP):
+		node.remove_from_group(DeathBag.GROUP)
+		node.queue_free()
+	var parent: Node = _world_parent()
+	if parent == null:
+		return
+	for entry: Variant in saved:
+		if typeof(entry) == TYPE_DICTIONARY:
+			DeathBag.from_save_dict(parent, entry, ItemDB.catalog)
+
+
+## Where loaded world objects go: the parent of the first player, else the current scene.
+func _world_parent() -> Node:
+	var players: Array[Node] = _players()
+	if not players.is_empty() and players[0].get_parent() != null:
+		return players[0].get_parent()
+	return get_tree().current_scene
 
 
 func _players() -> Array[Node]:

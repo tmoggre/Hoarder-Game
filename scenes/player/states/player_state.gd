@@ -13,4 +13,6 @@ func land_transition() -> StringName:
 		return Player.STATE_SWIM
 	if player.wants_dash():
 		return Player.STATE_DASH
+	if player.wants_attack():
+		return Player.STATE_ATTACK
 	return &""

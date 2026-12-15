@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/brute.tres" id="1_27u4e"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_1720r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_nms06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsuoe"]
+atlas = ExtResource("3_nms06")
+region = Rect2(0, 0, 32, 16)
+
+[resource]
+script = ExtResource("2_1720r")
+id = &"brute_t3"
+display_name = "Elite Brute"
+tier = 3
+faction_id = &"wild"
+max_hp = 100
+damage = 21.0
+defense = 5.0
+knockback = 140.0
+knockback_resistance = 0.2
+attack_windup = 0.4
+loot_table = ExtResource("1_27u4e")
+loot_rolls = 3
+texture = SubResource("AtlasTexture_dsuoe")
+tint = Color(1.4, 0.65, 0.6, 1)

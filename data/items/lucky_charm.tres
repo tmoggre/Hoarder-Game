@@ -11,13 +11,13 @@ region = Rect2(224, 0, 16, 16)
 [sub_resource type="Resource" id="Resource_2jj06"]
 script = ExtResource("2_u18fd")
 stat = &"crit_chance"
-value = 0.05
+value = 0.15
 
 [resource]
 script = ExtResource("3_rl8yj")
 id = &"lucky_charm"
 display_name = "Lucky Charm"
-description = "Fortune favours the hoarder."
+description = "+15% crit chance."
 icon = SubResource("AtlasTexture_p10mi")
 category = 9
 rarity = 2

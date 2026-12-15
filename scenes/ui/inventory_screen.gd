@@ -10,7 +10,7 @@ signal opened
 signal closed
 
 const OPEN_MENUS_GROUP: StringName = &"open_menus"
-const PERCENT_STATS: Array[StringName] = [&"crit_chance"]
+const PERCENT_STATS: Array[StringName] = [&"crit_chance", &"ammo_save_chance"]
 
 @export var crafting_station: StringName = &""
 

@@ -1,0 +1,102 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="5_flash"]
+[ext_resource type="Script" path="res://scenes/enemies/enemy_hp_bar.gd" id="6_hpbar"]
+[ext_resource type="Script" path="res://scripts/components/state_machine.gd" id="7_sm"]
+[ext_resource type="Script" path="res://scenes/enemies/states/idle_state.gd" id="8_idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/chase_state.gd" id="9_chase"]
+[ext_resource type="Script" path="res://scenes/enemies/states/attack_state.gd" id="10_attack"]
+[ext_resource type="Script" path="res://scenes/enemies/states/hurt_state.gd" id="11_hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/dead_state.gd" id="12_dead"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+resource_local_to_scene = true
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(12, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+resource_local_to_scene = true
+radius = 10.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+invincibility_time = 0.0
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+position = Vector2(0, -7)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("5_flash")
+target = NodePath("../Sprite2D")
+
+[node name="HpBar" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -19)
+script = ExtResource("6_hpbar")
+
+[node name="TierLabel" type="Label" parent="."]
+offset_left = -8.0
+offset_top = -30.0
+offset_right = 8.0
+offset_bottom = -20.0
+theme_override_colors/font_outline_color = Color(0.105882, 0.105882, 0.164706, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "T1"
+horizontal_alignment = 1
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("7_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("8_idle")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("9_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("10_attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("11_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("12_dead")

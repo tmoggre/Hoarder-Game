@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_77j3c"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_pslie"]
+
+[sub_resource type="Resource" id="Resource_ukdk5"]
+script = ExtResource("1_77j3c")
+item_id = &"arrow"
+weight = 5.0
+min_count = 10
+max_count = 25
+
+[sub_resource type="Resource" id="Resource_08dbn"]
+script = ExtResource("1_77j3c")
+item_id = &"bullet"
+weight = 2.0
+min_count = 5
+max_count = 10
+
+[sub_resource type="Resource" id="Resource_8rsyy"]
+script = ExtResource("1_77j3c")
+item_id = &"herb"
+weight = 2.0
+max_count = 2
+
+[resource]
+script = ExtResource("2_pslie")
+id = &"shooter"
+entries = Array[ExtResource("1_77j3c")]([SubResource("Resource_ukdk5"), SubResource("Resource_08dbn"), SubResource("Resource_8rsyy")])
+nothing_weight = 2.0

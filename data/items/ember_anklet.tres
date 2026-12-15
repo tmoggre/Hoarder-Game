@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/abilities/dash_trail_ability.gd" id="1_2n3hy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="2_ssdch"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="3_iadgl"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="4_j8tpr"]
+
+[sub_resource type="Resource" id="Resource_2n3hy"]
+script = ExtResource("1_2n3hy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssdch"]
+atlas = ExtResource("2_ssdch")
+region = Rect2(288, 0, 16, 16)
+
+[resource]
+script = ExtResource("4_j8tpr")
+id = &"ember_anklet"
+display_name = "Ember Anklet"
+description = "Dashing leaves a burning trail."
+icon = SubResource("AtlasTexture_ssdch")
+category = 9
+rarity = 2
+base_value = 200
+ability = SubResource("Resource_2n3hy")

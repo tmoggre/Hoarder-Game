@@ -8,6 +8,7 @@ const ICONS: Array[String] = [
 	"wood", "stone", "iron_ore", "iron_ingot", "herb", "health_potion", "arrow", "bullet",
 	"iron_sword", "wooden_bow", "iron_helmet", "leather_chest", "leather_legs", "leather_boots",
 	"lucky_charm", "old_map", "gold_nugget",
+	"vampire_fang", "ember_anklet", "swim_fins", "quiver_clasp", "thorn_bracelet",
 ]
 const OUTLINE := Color("1b1b2a")
 const WOOD := Color("9a6532")
@@ -21,6 +22,10 @@ const RED := Color("d0453f")
 const LEATHER := Color("8c5a36")
 const GOLD := Color("f2c23d")
 const PAPER := Color("e8d7a8")
+const BONE := Color("f0ead8")
+const ORANGE := Color("f08a2c")
+const TEAL := Color("3fb7b0")
+const THORN := Color("4f8a3a")
 
 var img: Image
 var ox: int = 0
@@ -160,3 +165,44 @@ func _draw_old_map() -> void:
 func _draw_gold_nugget() -> void:
 	_disc(8.0, 9.0, 5.0, GOLD)
 	_px(6, 7, Color.WHITE)
+
+
+func _draw_vampire_fang() -> void:
+	_line(Vector2i(3, 3), Vector2i(13, 3), RED.darkened(0.3))
+	for x: int in range(5, 8):
+		_line(Vector2i(x, 4), Vector2i(6, 13), BONE)
+	for x: int in range(9, 12):
+		_line(Vector2i(x, 4), Vector2i(10, 13), BONE)
+	_px(6, 13, RED)
+	_px(10, 13, RED)
+
+
+func _draw_ember_anklet() -> void:
+	for a: int in range(0, 360, 10):
+		var r: float = deg_to_rad(a)
+		_px(roundi(8.0 + cos(r) * 5.0), roundi(9.0 + sin(r) * 3.0), GOLD)
+	_disc(8.0, 5.0, 3.0, ORANGE)
+	_px(8, 3, GOLD)
+
+
+func _draw_swim_fins() -> void:
+	_box(2, 4, 5, 10, TEAL)
+	_box(9, 4, 5, 10, TEAL)
+	_line(Vector2i(4, 6), Vector2i(4, 12), TEAL.lightened(0.4))
+	_line(Vector2i(11, 6), Vector2i(11, 12), TEAL.lightened(0.4))
+
+
+func _draw_quiver_clasp() -> void:
+	_box(5, 5, 6, 10, LEATHER)
+	_line(Vector2i(6, 1), Vector2i(6, 5), WOOD)
+	_line(Vector2i(9, 1), Vector2i(9, 5), WOOD)
+	_disc(8.0, 9.0, 2.0, GOLD)
+
+
+func _draw_thorn_bracelet() -> void:
+	for a: int in range(0, 360, 10):
+		var r: float = deg_to_rad(a)
+		_px(roundi(8.0 + cos(r) * 5.0), roundi(8.0 + sin(r) * 5.0), THORN)
+	for a: int in range(0, 360, 60):
+		var r: float = deg_to_rad(a)
+		_line(Vector2i(roundi(8.0 + cos(r) * 5.0), roundi(8.0 + sin(r) * 5.0)), Vector2i(roundi(8.0 + cos(r) * 7.0), roundi(8.0 + sin(r) * 7.0)), BONE)

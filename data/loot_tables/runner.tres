@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_6r5ea"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_uapdj"]
+
+[sub_resource type="Resource" id="Resource_ow42q"]
+script = ExtResource("1_6r5ea")
+item_id = &"herb"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_jhqjo"]
+script = ExtResource("1_6r5ea")
+item_id = &"arrow"
+weight = 3.0
+min_count = 5
+max_count = 15
+
+[sub_resource type="Resource" id="Resource_sqepm"]
+script = ExtResource("1_6r5ea")
+item_id = &"health_potion"
+
+[resource]
+script = ExtResource("2_uapdj")
+id = &"runner"
+entries = Array[ExtResource("1_6r5ea")]([SubResource("Resource_ow42q"), SubResource("Resource_jhqjo"), SubResource("Resource_sqepm")])
+nothing_weight = 3.0

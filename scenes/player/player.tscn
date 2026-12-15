@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="2_frames"]
@@ -9,9 +9,28 @@
 [ext_resource type="Script" path="res://scenes/player/states/sprint_state.gd" id="7_sprint"]
 [ext_resource type="Script" path="res://scenes/player/states/dash_state.gd" id="8_dash"]
 [ext_resource type="Script" path="res://scenes/player/states/swim_state.gd" id="9_swim"]
+[ext_resource type="Script" path="res://scenes/player/states/attack_state.gd" id="10_attack"]
+[ext_resource type="Script" path="res://scenes/player/states/hurt_state.gd" id="11_hurt"]
+[ext_resource type="Script" path="res://scenes/player/states/dead_state.gd" id="12_dead"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="13_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="14_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="15_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/hit_flash.gd" id="16_flash"]
+[ext_resource type="Script" path="res://scenes/player/slash_effect.gd" id="17_slash"]
+[ext_resource type="AudioStream" path="res://assets/audio/dry_fire_click.wav" id="18_click"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(10, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+resource_local_to_scene = true
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 16.0
 
 [node name="Player" type="CharacterBody2D" groups=["players"]]
 collision_layer = 2
@@ -37,6 +56,7 @@ position_smoothing_speed = 8.0
 [node name="Stats" type="Node" parent="."]
 script = ExtResource("3_stats")
 base_values = Dictionary[StringName, float]({
+&"ammo_save_chance": 0.0,
 &"attack_speed": 1.0,
 &"crit_chance": 0.0,
 &"defense": 0.0,
@@ -49,6 +69,52 @@ base_values = Dictionary[StringName, float]({
 &"stamina_regen": 25.0,
 &"swim_speed": 50.0
 })
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("13_health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health", "stats")]
+position = Vector2(0, -8)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_hurtbox")
+health = NodePath("../Health")
+stats = NodePath("../Stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(0, -8)
+collision_layer = 32
+collision_mask = 16
+monitorable = false
+script = ExtResource("15_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="SlashEffect" type="Node2D" parent="."]
+visible = false
+z_index = 1
+script = ExtResource("17_slash")
+
+[node name="InteractArea" type="Area2D" parent="."]
+position = Vector2(0, -4)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("16_flash")
+target = NodePath("../AnimatedSprite2D")
+
+[node name="DryFireSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_click")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("4_sm")
@@ -68,3 +134,12 @@ script = ExtResource("8_dash")
 
 [node name="Swim" type="Node" parent="StateMachine"]
 script = ExtResource("9_swim")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("10_attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("11_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("12_dead")
