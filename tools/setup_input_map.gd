@@ -32,6 +32,8 @@ func _init() -> void:
 	var shift_click: InputEventMouseButton = _mouse(MOUSE_BUTTON_LEFT)
 	shift_click.shift_pressed = true
 	_action("ui_quick_move", [shift_click, _button(JOY_BUTTON_RIGHT_STICK)])
+	# Godot's default ui_accept has no controller button; menus confirm with A.
+	_action("ui_accept", [_key(KEY_ENTER), _key(KEY_KP_ENTER), _key(KEY_SPACE), _button(JOY_BUTTON_A)])
 
 	var err: Error = ProjectSettings.save()
 	print("Input map saved: ", error_string(err))

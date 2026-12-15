@@ -28,7 +28,7 @@ func test_joypad() -> void:
 func test_every_action_has_keyboard_or_mouse_and_controller_binding() -> void:
 	# aim_* use the mouse position in code, so they only need a controller binding.
 	var actions: Array[String] = ["move_up", "move_down", "move_left", "move_right", "sprint", "dash", "attack",
-		"interact", "inventory", "hotbar_next", "hotbar_prev", "pause", "map", "ui_split_stack", "ui_quick_move"]
+		"interact", "inventory", "hotbar_next", "hotbar_prev", "pause", "map", "ui_split_stack", "ui_quick_move", "ui_accept"]
 	for action: String in actions:
 		assert_true(InputMap.has_action(action), "action %s exists" % action)
 		var has_km: bool = false
