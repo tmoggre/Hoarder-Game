@@ -1,6 +1,9 @@
 extends Node
 ## Save slots, saving and loading. One JSON file per slot at user://saves/slot_N.json.
 ## Every saveable system has to_save_dict() and load_save_dict(); this only gathers them.
+## World nodes join the WORLD_GROUP group and also have save_key(): their data is saved under "world".
+
+const WORLD_GROUP: StringName = &"world_saveables"
 
 signal saved(slot: int)
 signal loaded(slot: int)
@@ -47,6 +50,10 @@ func build_save_data() -> Dictionary:
 		"game_state": GameState.to_save_dict(),
 		"players": players,
 		"death_bags": _death_bags_to_save(),
+		"world_time": WorldTime.to_save_dict(),
+		"quests": QuestManager.to_save_dict(),
+		"shops": ShopDB.to_save_dict(),
+		"world": _world_to_save(),
 	}
 
 
@@ -59,6 +66,24 @@ func apply_save_data(data: Dictionary) -> void:
 		if typeof(saved_players[i]) == TYPE_DICTIONARY:
 			players[i].call(&"load_save_dict", saved_players[i])
 	_load_death_bags(data.get("death_bags", []))
+	WorldTime.load_save_dict(data.get("world_time", {}))
+	QuestManager.load_save_dict(data.get("quests", {}))
+	ShopDB.load_save_dict(data.get("shops", {}))
+	_load_world(data.get("world", {}))
+
+
+func _world_to_save() -> Dictionary:
+	var result: Dictionary = {}
+	for node: Node in get_tree().get_nodes_in_group(WORLD_GROUP):
+		result[str(node.call(&"save_key"))] = node.call(&"to_save_dict")
+	return result
+
+
+func _load_world(saved: Dictionary) -> void:
+	for node: Node in get_tree().get_nodes_in_group(WORLD_GROUP):
+		var key: String = str(node.call(&"save_key"))
+		if saved.has(key) and typeof(saved[key]) == TYPE_DICTIONARY:
+			node.call(&"load_save_dict", saved[key])
 
 
 func _death_bags_to_save() -> Array:
