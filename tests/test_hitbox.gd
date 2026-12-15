@@ -109,3 +109,21 @@ func test_projectile_disappears_after_its_range() -> void:
 		HitInfo.create(10.0, 0.0, null), CollisionLayers.PLAYER_HITBOX, CollisionLayers.ENEMY_HURTBOX, Color.WHITE)
 	await wait_seconds(0.3)
 	assert_false(is_instance_valid(projectile))
+
+
+func test_projectile_still_hits_after_its_shooter_is_freed() -> void:
+	var shooter := Node2D.new()
+	world.add_child(shooter)
+	var target: Node2D = CombatFixtures.target(world, Vector2(160, 100), 50, CollisionLayers.PLAYER_HURTBOX)
+	Projectile.spawn(world, Vector2(100, 100), Vector2.RIGHT, 300.0, 200.0, 0, HitInfo.create(10.0, 50.0, shooter),
+		CollisionLayers.ENEMY_HITBOX, CollisionLayers.PLAYER_HURTBOX, Color.WHITE)
+	shooter.free()
+	await wait_seconds(0.4)
+	assert_eq(target.get_node(^"Health").current, 40, "the hit lands with no source")
+
+
+func test_with_direction_drops_a_freed_source() -> void:
+	var source := Node.new()
+	var hit: HitInfo = HitInfo.create(5.0, 0.0, source)
+	source.free()
+	assert_null(hit.with_direction(Vector2.UP).source)
