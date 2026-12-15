@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/activity_spot.gd" id="1_spot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spot"]
+radius = 14.0
+
+[node name="ActivitySpot" type="Area2D"]
+collision_layer = 256
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_spot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_spot")

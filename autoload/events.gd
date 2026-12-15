@@ -21,4 +21,6 @@ signal activity_requested(player: Node, activity_id: StringName)
 signal activity_finished(player: Node, activity_id: StringName, success: bool)
 signal quest_accepted(quest_id: StringName)
 signal level_changed(level_id: StringName)
+## A short message for the HUD, for example a minigame result.
+signal message_posted(text: String)
 @warning_ignore_restore("unused_signal")

@@ -11,3 +11,8 @@ func interact(_player: Player) -> void:
 ## Short text for a prompt, for example "Recover items".
 func prompt() -> String:
 	return ""
+
+
+## False hides it from players (for example an opened chest).
+func is_available() -> bool:
+	return true

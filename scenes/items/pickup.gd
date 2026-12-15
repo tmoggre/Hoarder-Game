@@ -11,6 +11,11 @@ const SCENE_PATH: String = "res://scenes/items/pickup.tscn"
 @export var magnet_speed: float = 140.0
 ## Seconds before a freshly dropped pickup can be collected (so dropped items do not jump back).
 @export var pickup_delay: float = 0.0
+## Set on pickups placed in a world chunk, so the ChunkManager remembers they were taken.
+@export var persist_id: String = ""
+
+## The count changed (ChunkManager saves it for placed pickups).
+signal persist_changed(pickup: Pickup)
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var count_label: Label = $CountLabel
@@ -28,7 +33,21 @@ static func spawn(parent: Node, p_item_id: StringName, p_count: int, at: Vector2
 
 
 func _ready() -> void:
+	if persist_id != "":
+		add_to_group(ChunkManager.PERSISTENT_GROUP)
 	_refresh()
+
+
+func capture_chunk_state() -> Dictionary:
+	return {"count": count}
+
+
+func apply_chunk_state(saved: Dictionary) -> void:
+	count = int(saved.get("count", count))
+	if count <= 0:
+		queue_free()
+	elif is_node_ready():
+		_refresh()
 
 
 func _physics_process(delta: float) -> void:
@@ -52,6 +71,8 @@ func _try_collect(player: Node) -> bool:
 	if taken > 0:
 		Events.item_picked_up.emit(player, item_id, taken)
 	count = left
+	if taken > 0:
+		persist_changed.emit(self)
 	if count <= 0:
 		queue_free()
 		return true

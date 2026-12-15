@@ -85,7 +85,14 @@ var rng := RandomNumberGenerator.new()
 ## Abilities of the equipped items, one copy per item.
 var abilities: Array[AccessoryAbility] = []
 
+## Set while the player is in a sublevel (underwater): saves store this overworld position instead.
+var in_sublevel: bool = false
+var level_return_position: Vector2 = Vector2.ZERO
+## Camera limits of the level; buildings push tighter limits on top (see push_camera_limits).
+var level_camera_limits := Rect2i(-10000000, -10000000, 20000000, 20000000)
+
 var _start_position: Vector2
+var _camera_limit_stack: Array[Dictionary] = []
 var _swing_left: float = 0.0
 var _blink_time: float = 0.0
 
@@ -396,20 +403,26 @@ func can_buy_upgrade(upgrade_id: StringName, wallet: Wallet = GameState.money) -
 func try_interact() -> bool:
 	if health.is_dead():
 		return false
+	var best: Interactable = nearest_interactable()
+	if best == null:
+		return false
+	best.interact(self)
+	return true
+
+
+## The closest Interactable in reach, or null.
+func nearest_interactable() -> Interactable:
 	var best: Interactable = null
 	var best_distance: float = INF
 	for area: Area2D in interact_area.get_overlapping_areas():
 		var target: Interactable = area as Interactable
-		if target == null:
+		if target == null or not target.is_available():
 			continue
 		var distance: float = target.global_position.distance_to(global_position)
 		if distance < best_distance:
 			best = target
 			best_distance = distance
-	if best == null:
-		return false
-	best.interact(self)
-	return true
+	return best
 
 
 ## Accelerates toward move_input * max_speed (or slows down with no input) and moves.
@@ -483,8 +496,9 @@ static func _modifiers_of(item: ItemData) -> Array[StatModifier]:
 
 
 func to_save_dict() -> Dictionary:
+	var saved_position: Vector2 = level_return_position if in_sublevel else global_position
 	return {
-		"position": [global_position.x, global_position.y],
+		"position": [saved_position.x, saved_position.y],
 		"inventory": inventory.to_save_dict(),
 		"equipment": equipment.to_save_dict(),
 		"upgrades": upgrades.to_save_dict(),
@@ -506,9 +520,44 @@ func load_save_dict(data: Dictionary) -> void:
 	health.set_current(hp if hp > 0 else health.max_hp)
 
 
+## Sets the level's camera limits (the whole map). Clears any building limits.
 func set_camera_limits(bounds: Rect2i) -> void:
+	level_camera_limits = bounds
+	_camera_limit_stack.clear()
+	_apply_camera_limits(bounds)
+
+
+## Limits the camera to `bounds` (a building interior) until pop_camera_limits(source).
+## Bounds smaller than the view are widened around their center, so the room stays centered.
+func push_camera_limits(source: Object, bounds: Rect2i) -> void:
+	pop_camera_limits(source, false)
+	_camera_limit_stack.append({"source": source, "bounds": bounds})
+	_apply_camera_limits(bounds)
+
+
+func pop_camera_limits(source: Object, apply: bool = true) -> void:
+	for i: int in range(_camera_limit_stack.size() - 1, -1, -1):
+		if _camera_limit_stack[i]["source"] == source:
+			_camera_limit_stack.remove_at(i)
+	if apply:
+		_apply_camera_limits(current_camera_limits())
+
+
+func current_camera_limits() -> Rect2i:
+	if _camera_limit_stack.is_empty():
+		return level_camera_limits
+	return _camera_limit_stack.back()["bounds"]
+
+
+func _apply_camera_limits(bounds: Rect2i) -> void:
 	var camera: Camera2D = $Camera2D
-	camera.limit_left = bounds.position.x
-	camera.limit_top = bounds.position.y
-	camera.limit_right = bounds.end.x
-	camera.limit_bottom = bounds.end.y
+	var view: Vector2 = get_viewport_rect().size / camera.zoom
+	var rect := Rect2(bounds)
+	if rect.size.x < view.x:
+		rect = rect.grow_individual((view.x - rect.size.x) * 0.5, 0, (view.x - rect.size.x) * 0.5, 0)
+	if rect.size.y < view.y:
+		rect = rect.grow_individual(0, (view.y - rect.size.y) * 0.5, 0, (view.y - rect.size.y) * 0.5)
+	camera.limit_left = floori(rect.position.x)
+	camera.limit_top = floori(rect.position.y)
+	camera.limit_right = ceili(rect.end.x)
+	camera.limit_bottom = ceili(rect.end.y)
