@@ -12,6 +12,7 @@ Scripts run from the command line with Godot. Run them from the repository root.
 | `generate_enemy_art.gd` | Draws the placeholder enemy sprites (4 types, 2 frames each) into `assets/sprites/enemies.png`. |
 | `generate_placeholder_audio.gd` | Writes placeholder sound effects (the dry-fire click) into `assets/audio/`. |
 | `build_combat_content.tscn` | Wrote the phase 3 content: weapon data on the sword and bow, potion healing, the accessories, loot tables and the 12 enemies. Runs as a scene (not `--script`) because abilities need the autoloads. Re-running overwrites them, so edit the `.tres` files instead. |
+| `build_upgrade_content.gd` | Wrote the phase 4 upgrade tracks in `data/upgrades/`. Re-running overwrites them, so edit the `.tres` files instead. |
 | `build_test_arena.gd` | Builds `scenes/world/test_arena.tscn` with one spawner per enemy type and tier. |
 
 ```sh
@@ -27,6 +28,7 @@ godot --headless --path . --script res://tools/generate_placeholder_audio.gd
 godot --headless --import
 godot --headless --path . res://tools/build_combat_content.tscn
 godot --headless --path . --script res://tools/build_test_arena.gd
+godot --headless --path . --script res://tools/build_upgrade_content.gd
 ```
 
 Scripts run with `--script` cannot use the autoloads (`ItemDB`, `Events`, ...), so they must not reference classes that do, such as `Player` or `Enemy`. That is why `ItemData.ability` is typed as `Resource`.
