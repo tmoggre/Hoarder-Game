@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_p0o42"]
+
+[resource]
+script = ExtResource("1_p0o42")
+id = &"circuit"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"copper_wire"
+}, {
+"count": 1,
+"item_id": &"gold_ingot"
+}, {
+"count": 1,
+"item_id": &"glue"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"circuit"
+required_station = &"workshop"

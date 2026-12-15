@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_py3ye"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_wxy24"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_slyxx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfi1p"]
+atlas = ExtResource("1_py3ye")
+region = Rect2(1216, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_slyxx")
+id = &"bowstring"
+display_name = "Bowstring"
+description = "Rope stiffened with glue."
+icon = SubResource("AtlasTexture_tfi1p")
+base_value = 24

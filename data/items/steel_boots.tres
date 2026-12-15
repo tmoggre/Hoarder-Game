@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_u5gek"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_njdd4"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_xxdyo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tgk3"]
+atlas = ExtResource("1_u5gek")
+region = Rect2(1440, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qk5qi"]
+script = ExtResource("2_njdd4")
+stat = &"defense"
+value = 3.0
+
+[resource]
+script = ExtResource("3_xxdyo")
+id = &"steel_boots"
+display_name = "Steel Boots"
+description = "Steel-capped boots."
+icon = SubResource("AtlasTexture_7tgk3")
+category = 8
+rarity = 2
+base_value = 540
+modifiers = Array[ExtResource("2_njdd4")]([SubResource("Resource_qk5qi")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_benob"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_yxted"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_y0eqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfa4k"]
+atlas = ExtResource("1_benob")
+region = Rect2(1136, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_y0eqs")
+id = &"iron_gear"
+display_name = "Iron Gear"
+description = "Teeth all the way around."
+icon = SubResource("AtlasTexture_tfa4k")
+rarity = 1
+base_value = 45

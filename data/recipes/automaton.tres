@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_nlbk4"]
+
+[resource]
+script = ExtResource("1_nlbk4")
+id = &"automaton"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"clockwork_core"
+}, {
+"count": 3,
+"item_id": &"steel_plate"
+}, {
+"count": 1,
+"item_id": &"circuit"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"automaton"
+required_station = &"workshop"

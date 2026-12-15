@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_qp05t"]
+
+[resource]
+script = ExtResource("1_qp05t")
+id = &"bone_meal"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"bone"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"bone_meal"
+output_count = 2

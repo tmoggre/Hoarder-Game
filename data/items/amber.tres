@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_4yry7"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_fwxt6"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_2x7lt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl2xt"]
+atlas = ExtResource("1_4yry7")
+region = Rect2(784, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_2x7lt")
+id = &"amber"
+display_name = "Amber"
+description = "Resin that held a bug for ages."
+icon = SubResource("AtlasTexture_fl2xt")
+category = 11
+rarity = 1
+base_value = 55

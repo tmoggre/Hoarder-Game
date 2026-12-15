@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_bmokl"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_i8qor"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_q42pq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1scdd"]
+atlas = ExtResource("1_bmokl")
+region = Rect2(592, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_q42pq")
+id = &"bone"
+display_name = "Bone"
+description = "Left behind by beasts."
+icon = SubResource("AtlasTexture_1scdd")
+base_value = 3

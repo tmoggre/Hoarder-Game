@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_hx5i3"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_d3q3n"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_rocst"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2lug"]
+atlas = ExtResource("1_hx5i3")
+region = Rect2(1712, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_rocst")
+id = &"brick_oven"
+display_name = "Brick Oven"
+description = "Every base needs one."
+icon = SubResource("AtlasTexture_a2lug")
+category = 11
+rarity = 2
+base_value = 165

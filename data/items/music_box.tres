@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_nm0nr"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_m85l0"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_7qbbw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqe68"]
+atlas = ExtResource("1_nm0nr")
+region = Rect2(1600, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_7qbbw")
+id = &"music_box"
+display_name = "Music Box"
+description = "Plays a song nobody remembers."
+icon = SubResource("AtlasTexture_eqe68")
+category = 11
+rarity = 3
+base_value = 1087

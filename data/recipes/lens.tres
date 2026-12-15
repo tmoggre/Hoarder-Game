@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_0ijue"]
+
+[resource]
+script = ExtResource("1_0ijue")
+id = &"lens"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"glass"
+}, {
+"count": 1,
+"item_id": &"crystal_dust"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"lens"
+required_station = &"workshop"

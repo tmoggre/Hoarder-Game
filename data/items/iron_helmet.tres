@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_gwygn"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_il6om"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_joku4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ifti"]
 atlas = ExtResource("1_3ifti")
 region = Rect2(160, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_781r8"]
+[sub_resource type="Resource" id="Resource_gwygn"]
 script = ExtResource("2_gwygn")
 stat = &"defense"
 value = 3.0
@@ -18,8 +18,8 @@ script = ExtResource("3_il6om")
 id = &"iron_helmet"
 display_name = "Iron Helmet"
 description = "Keeps your head on."
-icon = SubResource("AtlasTexture_joku4")
+icon = SubResource("AtlasTexture_3ifti")
 category = 5
 rarity = 1
-base_value = 90
-modifiers = Array[ExtResource("2_gwygn")]([SubResource("Resource_781r8")])
+base_value = 180
+modifiers = Array[ExtResource("2_gwygn")]([SubResource("Resource_gwygn")])

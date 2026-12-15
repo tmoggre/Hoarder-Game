@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_mjdre"]
+
+[resource]
+script = ExtResource("1_mjdre")
+id = &"greater_health_potion"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"health_potion"
+}, {
+"count": 1,
+"item_id": &"herbal_paste"
+}, {
+"count": 1,
+"item_id": &"glass_vial"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"greater_health_potion"
+required_station = &"alchemy_table"

@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_33p6k"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_farmh"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xgwdf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ousg0"]
 atlas = ExtResource("1_ousg0")
 region = Rect2(176, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_djiqd"]
+[sub_resource type="Resource" id="Resource_33p6k"]
 script = ExtResource("2_33p6k")
 stat = &"defense"
 value = 4.0
@@ -18,7 +18,7 @@ script = ExtResource("3_farmh")
 id = &"leather_chest"
 display_name = "Leather Vest"
 description = "Light chest armor."
-icon = SubResource("AtlasTexture_xgwdf")
+icon = SubResource("AtlasTexture_ousg0")
 category = 6
 base_value = 40
-modifiers = Array[ExtResource("2_33p6k")]([SubResource("Resource_djiqd")])
+modifiers = Array[ExtResource("2_33p6k")]([SubResource("Resource_33p6k")])

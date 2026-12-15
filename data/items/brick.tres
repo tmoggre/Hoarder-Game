@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_tqobu"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_a8x3t"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_jpku6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh62s"]
+atlas = ExtResource("1_tqobu")
+region = Rect2(928, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_jpku6")
+id = &"brick"
+display_name = "Brick"
+description = "Fired clay."
+icon = SubResource("AtlasTexture_rh62s")
+base_value = 5

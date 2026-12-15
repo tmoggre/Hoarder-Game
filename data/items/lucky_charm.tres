@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_u18fd"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_rl8yj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p10mi"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jn7u8"]
 atlas = ExtResource("1_jn7u8")
 region = Rect2(224, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_2jj06"]
+[sub_resource type="Resource" id="Resource_u18fd"]
 script = ExtResource("2_u18fd")
 stat = &"crit_chance"
 value = 0.15
@@ -18,8 +18,8 @@ script = ExtResource("3_rl8yj")
 id = &"lucky_charm"
 display_name = "Lucky Charm"
 description = "+15% crit chance."
-icon = SubResource("AtlasTexture_p10mi")
+icon = SubResource("AtlasTexture_jn7u8")
 category = 9
 rarity = 2
 base_value = 150
-modifiers = Array[ExtResource("2_u18fd")]([SubResource("Resource_2jj06")])
+modifiers = Array[ExtResource("2_u18fd")]([SubResource("Resource_u18fd")])

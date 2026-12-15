@@ -4,17 +4,17 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0jyqv"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_ugdt8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x8h7v"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lhk5"]
 atlas = ExtResource("1_5lhk5")
 region = Rect2(480, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_lena2"]
+[sub_resource type="Resource" id="Resource_0jyqv"]
 script = ExtResource("2_0jyqv")
 stat = &"melee_damage"
 kind = 1
 value = 0.15
 
-[sub_resource type="Resource" id="Resource_r11wr"]
+[sub_resource type="Resource" id="Resource_ugdt8"]
 script = ExtResource("2_0jyqv")
 stat = &"crit_chance"
 value = 0.05
@@ -24,9 +24,9 @@ script = ExtResource("3_ugdt8")
 id = &"hunters_badge"
 display_name = "Hunter's Badge"
 description = "Given by the ranger to proven hunters. Quest reward."
-icon = SubResource("AtlasTexture_x8h7v")
+icon = SubResource("AtlasTexture_5lhk5")
 category = 9
 rarity = 3
 base_value = 380
-modifiers = Array[ExtResource("2_0jyqv")]([SubResource("Resource_lena2"), SubResource("Resource_r11wr")])
+modifiers = Array[ExtResource("2_0jyqv")]([SubResource("Resource_0jyqv"), SubResource("Resource_ugdt8")])
 quest_only = true

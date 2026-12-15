@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_e1653"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_ae6bh"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_pnt8d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_viaf0"]
+atlas = ExtResource("1_e1653")
+region = Rect2(1072, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_pnt8d")
+id = &"nails"
+display_name = "Nails"
+description = "A handful of iron nails."
+icon = SubResource("AtlasTexture_viaf0")
+base_value = 5

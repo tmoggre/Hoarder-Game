@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_6vbgh"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_degw7"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_8yex6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mkop"]
+atlas = ExtResource("1_6vbgh")
+region = Rect2(1200, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_8yex6")
+id = &"handle"
+display_name = "Handle"
+description = "A leather-wrapped grip."
+icon = SubResource("AtlasTexture_6mkop")
+base_value = 23

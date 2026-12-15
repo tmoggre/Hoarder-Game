@@ -5,11 +5,11 @@
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_85who"]
 [ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_805d1"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_li5rw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_805d1"]
 atlas = ExtResource("1_1qp0d")
 region = Rect2(144, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_805d1"]
+[sub_resource type="Resource" id="Resource_85who"]
 script = ExtResource("4_805d1")
 damage = 7.0
 cooldown = 0.45
@@ -23,7 +23,7 @@ script = ExtResource("3_85who")
 id = &"wooden_bow"
 display_name = "Wooden Bow"
 description = "Shoots arrows. 7 damage."
-icon = SubResource("AtlasTexture_li5rw")
+icon = SubResource("AtlasTexture_805d1")
 category = 4
 base_value = 60
-weapon = SubResource("Resource_805d1")
+weapon = SubResource("Resource_85who")

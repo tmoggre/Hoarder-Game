@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_fjb0n"]
+
+[resource]
+script = ExtResource("1_fjb0n")
+id = &"iron_gear"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"iron_plate"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"iron_gear"
+output_count = 2
+required_station = &"workshop"

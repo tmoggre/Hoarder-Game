@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_k4xv4"]
+
+[resource]
+script = ExtResource("1_k4xv4")
+id = &"bone_club"
+pattern = Array[Dictionary]([{
+"count": 3,
+"item_id": &"bone"
+}, {
+"count": 1,
+"item_id": &"handle"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"bone_club"
+required_station = &"workbench"

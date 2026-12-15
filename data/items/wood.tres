@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_akk1c"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_a4csb"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cjw8u"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6crmk"]
 atlas = ExtResource("1_6crmk")
 region = Rect2(0, 0, 16, 16)
 
@@ -13,5 +13,5 @@ script = ExtResource("3_a4csb")
 id = &"wood"
 display_name = "Wood"
 description = "A rough log. Burns, builds, crafts."
-icon = SubResource("AtlasTexture_cjw8u")
+icon = SubResource("AtlasTexture_6crmk")
 base_value = 2

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_0ck0q"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_2sqv4"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_mhuyn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31asi"]
+atlas = ExtResource("1_0ck0q")
+region = Rect2(1536, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v07wq"]
+script = ExtResource("2_2sqv4")
+stat = &"attack_speed"
+kind = 1
+value = 0.15
+
+[resource]
+script = ExtResource("3_mhuyn")
+id = &"clockwork_spur"
+display_name = "Clockwork Spur"
+description = "+15% attack speed."
+icon = SubResource("AtlasTexture_31asi")
+category = 9
+rarity = 3
+base_value = 208
+modifiers = Array[ExtResource("2_2sqv4")]([SubResource("Resource_v07wq")])

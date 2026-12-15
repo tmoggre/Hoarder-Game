@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_c4ki6"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_5sofo"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_sxj7s"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_v7rpb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41dbh"]
+atlas = ExtResource("1_c4ki6")
+region = Rect2(1360, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_uxnoa"]
+script = ExtResource("4_v7rpb")
+damage = 6.0
+knockback = 200.0
+arc_degrees = 120.0
+
+[resource]
+script = ExtResource("3_sxj7s")
+id = &"bone_club"
+display_name = "Bone Club"
+description = "Heavy and crude. 6 damage."
+icon = SubResource("AtlasTexture_41dbh")
+category = 3
+base_value = 44
+weapon = SubResource("Resource_uxnoa")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_lgcdx"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_2eldk"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_gkxt3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg8o1"]
+atlas = ExtResource("1_lgcdx")
+region = Rect2(736, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_gkxt3")
+id = &"silver_goblet"
+display_name = "Silver Goblet"
+description = "Fit for a feast."
+icon = SubResource("AtlasTexture_qg8o1")
+category = 11
+rarity = 2
+base_value = 90

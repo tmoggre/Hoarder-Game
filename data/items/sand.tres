@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_kf7em"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_m084c"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_c8vft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycgtw"]
+atlas = ExtResource("1_kf7em")
+region = Rect2(528, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_c8vft")
+id = &"sand"
+display_name = "Sand"
+description = "Melts into glass."
+icon = SubResource("AtlasTexture_ycgtw")
+base_value = 1

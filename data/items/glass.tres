@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_0ghug"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_t0ufy"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_o30h0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdc0r"]
+atlas = ExtResource("1_0ghug")
+region = Rect2(912, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_o30h0")
+id = &"glass"
+display_name = "Glass"
+description = "A clear pane."
+icon = SubResource("AtlasTexture_qdc0r")
+base_value = 6

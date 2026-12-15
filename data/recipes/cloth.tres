@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_mnbhb"]
+
+[resource]
+script = ExtResource("1_mnbhb")
+id = &"cloth"
+pattern = Array[Dictionary]([{
+"count": 4,
+"item_id": &"plant_fiber"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"cloth"
+required_station = &"workbench"

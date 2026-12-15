@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://px36phw5vnkb"
+
+[deps]
+
+files=["res://data_source/items.display.translation", "res://data_source/items.category.translation", "res://data_source/items.rarity.translation", "res://data_source/items.base.translation", "res://data_source/items.icon.translation", "res://data_source/items.description.translation", "res://data_source/items.modifiers.translation", "res://data_source/items.heal.translation", "res://data_source/items.quest.translation", "res://data_source/items.weapon.translation", "res://data_source/items.ability.translation"]
+
+source_file="res://data_source/items.csv"
+dest_files=["res://data_source/items.display.translation", "res://data_source/items.category.translation", "res://data_source/items.rarity.translation", "res://data_source/items.base.translation", "res://data_source/items.icon.translation", "res://data_source/items.description.translation", "res://data_source/items.modifiers.translation", "res://data_source/items.heal.translation", "res://data_source/items.quest.translation", "res://data_source/items.weapon.translation", "res://data_source/items.ability.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

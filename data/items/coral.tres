@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_8qqmf"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_i72sc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5grmu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ihdx"]
 atlas = ExtResource("1_7ihdx")
 region = Rect2(416, 0, 16, 16)
 
@@ -13,5 +13,5 @@ script = ExtResource("3_i72sc")
 id = &"coral"
 display_name = "Coral"
 description = "Pretty and brittle."
-icon = SubResource("AtlasTexture_5grmu")
+icon = SubResource("AtlasTexture_7ihdx")
 base_value = 10

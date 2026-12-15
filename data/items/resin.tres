@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_edsrw"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_7263r"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_2jfmm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3lnt"]
+atlas = ExtResource("1_edsrw")
+region = Rect2(704, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_2jfmm")
+id = &"resin"
+display_name = "Resin"
+description = "Sap from old trees. Very sticky."
+icon = SubResource("AtlasTexture_c3lnt")
+base_value = 4

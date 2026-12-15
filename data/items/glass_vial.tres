@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_lwkpe"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_6u6go"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_snhd8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0vko"]
+atlas = ExtResource("1_lwkpe")
+region = Rect2(1056, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_snhd8")
+id = &"glass_vial"
+display_name = "Glass Vial"
+description = "An empty vial."
+icon = SubResource("AtlasTexture_e0vko")
+base_value = 4

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_ecd3x"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0k6nt"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_silkn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hytuo"]
+atlas = ExtResource("1_ecd3x")
+region = Rect2(1184, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_silkn")
+id = &"wooden_frame"
+display_name = "Wooden Frame"
+description = "Planks nailed square."
+icon = SubResource("AtlasTexture_hytuo")
+base_value = 30

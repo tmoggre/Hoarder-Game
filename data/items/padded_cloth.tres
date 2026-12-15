@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_8k77u"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_lpoh4"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_1tkg4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqhjp"]
+atlas = ExtResource("1_8k77u")
+region = Rect2(1248, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_1tkg4")
+id = &"padded_cloth"
+display_name = "Padded Cloth"
+description = "Quilted for armor linings."
+icon = SubResource("AtlasTexture_cqhjp")
+base_value = 15

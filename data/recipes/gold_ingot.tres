@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_y75qo"]
+
+[resource]
+script = ExtResource("1_y75qo")
+id = &"gold_ingot"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"gold_nugget"
+}, {
+"count": 1,
+"item_id": &"coal"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"gold_ingot"
+required_station = &"forge"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_hrhro"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_h0wym"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_mhwug"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34pa2"]
+atlas = ExtResource("1_hrhro")
+region = Rect2(1152, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_mhwug")
+id = &"spring"
+display_name = "Spring"
+description = "A coiled steel spring."
+icon = SubResource("AtlasTexture_34pa2")
+rarity = 1
+base_value = 50

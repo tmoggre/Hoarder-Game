@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_c00pb"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0ddq2"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_jhft2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frecp"]
+atlas = ExtResource("1_c00pb")
+region = Rect2(1632, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_jhft2")
+id = &"automaton"
+display_name = "Automaton"
+description = "A little steel helper. Priceless."
+icon = SubResource("AtlasTexture_frecp")
+category = 11
+rarity = 4
+base_value = 3390

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_pwmr1"]
+
+[resource]
+script = ExtResource("1_pwmr1")
+id = &"steel_chestplate"
+pattern = Array[Dictionary]([{
+"count": 5,
+"item_id": &"steel_plate"
+}, {
+"count": 2,
+"item_id": &"padded_cloth"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"steel_chestplate"
+required_station = &"forge"

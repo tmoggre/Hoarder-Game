@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_38ae2"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_e4ejv"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_fep3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdjef"]
+atlas = ExtResource("1_38ae2")
+region = Rect2(1680, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_fep3a")
+id = &"ornate_vase"
+display_name = "Ornate Vase"
+description = "Glass trimmed with gold."
+icon = SubResource("AtlasTexture_cdjef")
+category = 11
+rarity = 2
+base_value = 328

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_044t6"]
+
+[resource]
+script = ExtResource("1_044t6")
+id = &"golden_pocket_watch"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"clockwork_core"
+}, {
+"count": 1,
+"item_id": &"gold_ingot"
+}, {
+"count": 1,
+"item_id": &"lens"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"golden_pocket_watch"
+required_station = &"workshop"

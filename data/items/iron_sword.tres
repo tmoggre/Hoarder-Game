@@ -5,11 +5,11 @@
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_1adq7"]
 [ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_s3sab"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qnia6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3sab"]
 atlas = ExtResource("1_fe1x0")
 region = Rect2(128, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_s3sab"]
+[sub_resource type="Resource" id="Resource_1adq7"]
 script = ExtResource("4_s3sab")
 damage = 8.0
 cooldown = 0.4
@@ -21,8 +21,8 @@ script = ExtResource("3_1adq7")
 id = &"iron_sword"
 display_name = "Iron Sword"
 description = "A sturdy blade. 8 damage."
-icon = SubResource("AtlasTexture_qnia6")
+icon = SubResource("AtlasTexture_s3sab")
 category = 3
 rarity = 1
 base_value = 120
-weapon = SubResource("Resource_s3sab")
+weapon = SubResource("Resource_1adq7")

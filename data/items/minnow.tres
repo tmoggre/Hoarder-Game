@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_kbecx"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_nokyw"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kbxcn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_23ggb"]
 atlas = ExtResource("1_23ggb")
 region = Rect2(352, 0, 16, 16)
 
@@ -13,7 +13,7 @@ script = ExtResource("3_nokyw")
 id = &"minnow"
 display_name = "Minnow"
 description = "A small fish. Eat it for a little health."
-icon = SubResource("AtlasTexture_kbxcn")
+icon = SubResource("AtlasTexture_23ggb")
 category = 1
 base_value = 6
 heal_amount = 8
