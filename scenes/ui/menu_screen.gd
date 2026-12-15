@@ -98,6 +98,17 @@ func make_panel(size: Vector2) -> PanelContainer:
 	return panel
 
 
+## Focuses a control on the next frame, if it is still in the tree then.
+static func focus_later(control: Control) -> void:
+	if control == null:
+		return
+	var id: int = control.get_instance_id()
+	(func() -> void:
+		var target: Control = instance_from_id(id) as Control
+		if target != null and target.is_inside_tree():
+			target.grab_focus()).call_deferred()
+
+
 static func make_label(text: String = "", color: Color = Color.WHITE) -> Label:
 	var label := Label.new()
 	label.text = text

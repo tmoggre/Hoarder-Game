@@ -89,7 +89,7 @@ func open_board(p_player: Player, p_wallet: Wallet = GameState.money) -> bool:
 	tabs.current_tab = 0
 	refresh()
 	if _first_buy != null:
-		_first_buy.grab_focus.call_deferred()
+		focus_later(_first_buy)
 	return true
 
 

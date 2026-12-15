@@ -39,5 +39,5 @@ func open_station(p_player: Player, station_id: StringName) -> bool:
 	station = station_id
 	title_label.text = RecipeBrowser.station_name(station_id)
 	browser.setup(RecipeBook.index(), player, station_id)
-	browser.focus_first.call_deferred()
+	browser.focus_first()
 	return true

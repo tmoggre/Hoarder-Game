@@ -86,7 +86,7 @@ func open_storage(p_player: Player, index: int, p_storage: BaseStorage = BaseMan
 	container_index = index
 	_build()
 	if not _views.is_empty():
-		_views[0].grab_focus.call_deferred()
+		focus_later(_views[0])
 	return true
 
 

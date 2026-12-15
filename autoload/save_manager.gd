@@ -27,6 +27,8 @@ var _other_bags: Array[Dictionary] = []
 var _pending: Dictionary = {}
 var _pending_arrival: StringName = &""
 var _has_pending: bool = false
+## Changes the scene; tests replace it to stay in their own scene. Takes the scene path.
+var scene_changer: Callable = func(path: String) -> void: get_tree().change_scene_to_file.call_deferred(path)
 
 
 func slot_path(slot: int) -> String:
@@ -82,12 +84,22 @@ func is_traveling() -> bool:
 
 
 func _start_travel(scene_path: String, data: Dictionary, arrival_id: StringName) -> void:
+	prepare_arrival(data, arrival_id)
+	travel_started.emit(scene_path)
+	get_tree().paused = false
+	scene_changer.call(scene_path)
+
+
+## The state the next scene applies in arrive(), and where the players appear.
+func prepare_arrival(data: Dictionary, arrival_id: StringName) -> void:
 	_pending = data
 	_pending_arrival = arrival_id
 	_has_pending = true
-	travel_started.emit(scene_path)
-	get_tree().paused = false
-	get_tree().change_scene_to_file.call_deferred(scene_path)
+
+
+func cancel_arrival() -> void:
+	_pending = {}
+	_has_pending = false
 
 
 ## Called by a scene's root at the end of its _ready(). After a travel this applies the carried

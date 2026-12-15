@@ -129,7 +129,7 @@ func go_back() -> void:
 
 func focus_first() -> void:
 	if item_list.get_child_count() > 0:
-		(item_list.get_child(0) as Control).grab_focus()
+		MenuScreen.focus_later(item_list.get_child(0) as Control)
 
 
 ## The inventories ingredients come from: carried first, then base storage.
