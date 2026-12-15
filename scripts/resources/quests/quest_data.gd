@@ -1,7 +1,8 @@
 class_name QuestData
 extends Resource
 ## A quest (docs/BUILD_GUIDE.md phase 5, step 7). Content lives in res://data/quests/*.tres.
-## `reward_items` holds {"item_id": &"pearl", "count": 1} entries. Reputation rewards come in phase 7.
+## `reward_items` holds {"item_id": &"pearl", "count": 1} entries. Phase 7: `reward_reputation`
+## (faction_id -> amount, negative to lower) and `world_event_id`, fired through Events.world_event on turn-in.
 
 @export var id: StringName = &""
 @export var display_name: String = ""
@@ -11,6 +12,10 @@ extends Resource
 @export var objectives: Array[QuestObjective] = []
 @export var reward_money: int = 0
 @export var reward_items: Array[Dictionary] = []
+## faction_id -> reputation change on turn-in.
+@export var reward_reputation: Dictionary[StringName, float] = {}
+## A WorldEventData id fired on turn-in, or empty.
+@export var world_event_id: StringName = &""
 @export var repeatable: bool = false
 ## Another quest that must be completed first, or empty.
 @export var requires_quest_id: StringName = &""

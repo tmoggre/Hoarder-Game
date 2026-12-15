@@ -6,6 +6,8 @@ extends Resource
 @export var item_id: StringName = &""
 @export var count: int = 10
 @export var restock_hours: int = 12
+## Reputation.Tier needed with the shop's faction to see and buy it (phase 7).
+@export_enum("Hostile", "Unfriendly", "Neutral", "Friendly", "Honored") var min_tier: int = Reputation.Tier.NEUTRAL
 
 
 static func create(p_item_id: StringName, p_count: int, p_restock_hours: int) -> ShopStockEntry:

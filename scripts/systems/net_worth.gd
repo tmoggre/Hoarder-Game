@@ -2,8 +2,9 @@ class_name NetWorth
 extends RefCounted
 ## Net worth (locked decision "Net worth", docs/BUILD_GUIDE.md phase 6, step 7):
 ## the value of every item in base storage, the carried inventory and the worn equipment,
-## plus the wallet. Item value is `count x current value`; until the phase 7 economy that is
-## the item's base_value. Pass another `price` Callable (item_id -> int) to use other prices.
+## plus the wallet. Item value is `count x price`. Without a `price` Callable (item_id -> int) the
+## price is the item's base_value; the game passes Economy.net_worth_value, the 3-day moving
+## average of the economy price (phase 7, step 8).
 
 
 ## Sum of count x price over the inventories, plus the wallet.

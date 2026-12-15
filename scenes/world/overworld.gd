@@ -27,6 +27,15 @@ var discovery: DiscoveryMap
 @onready var minigame_host: MinigameHost = $MinigameHost
 
 
+func _enter_tree() -> void:
+	# Faction territory follows the overworld's regions while it is loaded (phase 7).
+	FactionManager.use_regions = true
+
+
+func _exit_tree() -> void:
+	FactionManager.use_regions = false
+
+
 func _ready() -> void:
 	add_to_group(&"world_map")
 	add_to_group(SaveManager.WORLD_GROUP)

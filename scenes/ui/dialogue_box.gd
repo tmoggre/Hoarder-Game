@@ -175,4 +175,7 @@ static func describe_rewards(quest: QuestData) -> String:
 	for stack: ItemStack in quest.reward_stacks():
 		var item: ItemData = ItemDB.get_item(stack.item_id)
 		parts.append("%d %s" % [stack.count, item.display_name if item != null else String(stack.item_id)])
+	for faction_id: StringName in quest.reward_reputation:
+		var faction: FactionData = FactionManager.get_faction(faction_id)
+		parts.append("%+d %s reputation" % [roundi(quest.reward_reputation[faction_id]), faction.display_name if faction != null else String(faction_id)])
 	return ", ".join(parts) if not parts.is_empty() else "nothing"

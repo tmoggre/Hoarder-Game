@@ -2,7 +2,8 @@ class_name InventoryScreen
 extends CanvasLayer
 ## Inventory screen, opened and closed with `inventory`. Pauses the game while open.
 ## Sections: main grid, hotbar row, ammo column, equipment, 3x3 crafting with output, stats,
-## the Upgrades tab (UpgradesPanel) and the Quests tab (QuestsPanel). `hotbar_next` / `hotbar_prev` switch tabs.
+## the Upgrades tab (UpgradesPanel), the Quests tab (QuestsPanel), the Recipes tab and the
+## Factions tab (FactionsPanel, reputation). `hotbar_next` / `hotbar_prev` switch tabs.
 ## Mouse: left click picks up and places, right click splits or places one, shift + click quick-moves.
 ## Controller: the focused slot is the cursor (d-pad or left stick), ui_accept, ui_split_stack, ui_quick_move.
 
@@ -37,6 +38,7 @@ var _detail_source: ItemSlotView
 @onready var held_view: ItemSlotView = ItemSlotView.new()
 var quests_panel := QuestsPanel.new()
 var recipe_browser := RecipeBrowser.new()
+var factions_panel := FactionsPanel.new()
 
 
 func _ready() -> void:
@@ -52,6 +54,7 @@ func _ready() -> void:
 	tabs.add_child(quests_panel)
 	recipe_browser.name = "Recipes"
 	tabs.add_child(recipe_browser)
+	tabs.add_child(factions_panel)
 	tabs.tab_changed.connect(_on_tab_changed)
 
 
@@ -143,6 +146,8 @@ func _on_tab_changed(_tab: int) -> void:
 		upgrades_panel.focus_first()
 	elif tabs.get_current_tab_control() == quests_panel:
 		quests_panel.refresh()
+	elif tabs.get_current_tab_control() == factions_panel:
+		factions_panel.refresh()
 	elif tabs.get_current_tab_control() == recipe_browser:
 		if recipe_browser.selected != &"":
 			recipe_browser.select_item(recipe_browser.selected, false)

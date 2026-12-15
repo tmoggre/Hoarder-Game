@@ -184,7 +184,7 @@ func _show_details() -> void:
 	title.add_child(MenuScreen.make_label(item.display_name, station_color))
 	var owned: int = ItemSources.count_of(sources(), selected) if player != null else 0
 	detail_box.add_child(MenuScreen.make_label("%s, %s. Worth %d. You have %d." % [
-		ItemData.category_name(item.category), ItemData.rarity_name(item.rarity), item.base_value, owned]))
+		ItemData.category_name(item.category), ItemData.rarity_name(item.rarity), Economy.value_of(item), owned]))
 	if item.description != "":
 		var description: Label = MenuScreen.make_label(item.description)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

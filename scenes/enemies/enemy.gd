@@ -1,7 +1,9 @@
 class_name Enemy
 extends CharacterBody2D
 ## One enemy, configured by an EnemyData resource. States: Idle (wander), Chase, Attack, Hurt, Dead.
-## Targets the nearest living player in the `players` group within detection range.
+## Targets the nearest living player in the `players` group within detection range that it is
+## willing to attack: members of a faction attack on sight only where the player is Hostile with
+## that faction (FactionManager.attacks_on_sight); otherwise only players who hit them first.
 
 signal killed(enemy: Enemy, killer: Node)
 
@@ -35,6 +37,8 @@ const STATE_DEAD: StringName = &"Dead"
 var home: Vector2
 var target: Player
 var last_attacker: Node
+## Players who hit this enemy. It fights back whatever the player's reputation.
+var provoked_by: Array[Player] = []
 var knockback_velocity: Vector2 = Vector2.ZERO
 var attack_cooldown: Cooldown
 var rng := RandomNumberGenerator.new()
@@ -126,13 +130,20 @@ func nearest_player(max_distance: float) -> Player:
 	var best_distance: float = max_distance
 	for node: Node in get_tree().get_nodes_in_group(&"players"):
 		var player: Player = node as Player
-		if player == null or not player.is_alive():
+		if player == null or not player.is_alive() or not attacks(player):
 			continue
 		var distance: float = global_position.distance_to(player.global_position)
 		if distance <= best_distance:
 			best = player
 			best_distance = distance
 	return best
+
+
+## True if this enemy attacks `player` when it sees them.
+func attacks(player: Player) -> bool:
+	if provoked_by.has(player):
+		return true
+	return FactionManager.attacks_on_sight(data.faction_id if data != null else &"", global_position)
 
 
 func distance_to_target() -> float:
@@ -190,9 +201,12 @@ func fire_projectile(direction: Vector2) -> Projectile:
 
 
 func _on_hurt(hit: HitInfo, _damage: int) -> void:
-	if is_instance_valid(hit.source):
-		if target == null and hit.source is Player:
-			target = hit.source as Player
+	if is_instance_valid(hit.source) and hit.source is Player:
+		var attacker: Player = hit.source as Player
+		if not provoked_by.has(attacker):
+			provoked_by.append(attacker)
+		if target == null:
+			target = attacker
 	hit_flash.flash()
 	knockback_velocity = DamageMath.knockback(hit.direction, hit.knockback, data.knockback_resistance)
 	if is_alive() and data.knockback_resistance < data.stagger_immunity and state_machine.current_name() != STATE_ATTACK:

@@ -9,3 +9,5 @@ extends Resource
 @export var shop_id: StringName = &""
 @export var activity_id: StringName = &""
 @export var tint: Color = Color.WHITE
+## The FactionData this NPC belongs to (phase 7).
+@export var faction_id: StringName = &""

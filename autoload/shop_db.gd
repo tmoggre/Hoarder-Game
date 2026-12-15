@@ -1,6 +1,7 @@
 extends Node
 ## Loads every ShopData from res://data/shops/ and keeps each shop's runtime stock (ShopState).
-## Restocks once per in-game hour from WorldTime. Saved with the game.
+## Restocks once per in-game hour from WorldTime. Saved with the game. Prices come from the
+## Economy and the shop's faction (FactionManager).
 
 const SHOPS_PATH: String = "res://data/shops"
 
@@ -27,7 +28,7 @@ func state(shop_id: StringName) -> ShopState:
 	var data: ShopData = get_shop(shop_id)
 	if data == null:
 		return null
-	var shop := ShopState.new(data, ItemDB.catalog)
+	var shop := ShopState.new(data, ItemDB.catalog, Economy.market, FactionManager.book)
 	_states[shop_id] = shop
 	return shop
 
