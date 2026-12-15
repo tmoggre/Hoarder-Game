@@ -1,5 +1,27 @@
 # Progress
 
+## Phase 4: Character upgrades — done (awaiting owner's manual checks)
+- Built:
+  - `UpgradeData` resource (`id`, `display_name`, `description`, `stat`, `kind` FLAT or PERCENT, `value_per_level`, `max_level`, `costs`, `sort_order`) and `UpgradeCost` (`money`, `materials` as `{item_id, count}` entries). Any level can cost money only, materials only, or both. `UpgradeCatalog` and the `UpgradeDB` autoload load `res://data/upgrades/`.
+  - Five tracks with 10 levels each in `data/upgrades/`: Melee Training (+10% melee damage per level), Marksmanship (+10% ranged damage), Toughness (+1 defense), Vitality (+10 max HP), Endurance (+10 max stamina). Placeholder costs mix money-only, materials-only and mixed levels and rise per level.
+  - `PlayerUpgrades` (`RefCounted`): levels per id, `can_buy(id, wallet, inventory)`, `buy(id, wallet, inventory)` that takes exactly the money and materials (from hotbar, main and ammo) or nothing at all, stops at max level, and keeps one modifier per track in `Stats` with source `upgrade_<id>`. Upgrades stack on gear through the section 5.3 formula, so damage upgrades scale whatever weapon is held.
+  - `Wallet` (`RefCounted`); `GameState.money` is the save's wallet and `GameState.wallet` still reads and writes its amount.
+  - Player: `upgrades`, `buy_upgrade(id)`, `can_buy_upgrade(id)`, signal `upgrade_bought`, `Events.upgrade_bought(player, upgrade_id, level)`. Upgrades are saved with the player (`"upgrades": {"levels": {...}}`, by id) and untouched by death. Raising max HP fills the new HP.
+  - Upgrades tab in the inventory screen (`UpgradesPanel`): money, then per track the level, current bonus, next bonus, the next level's cost with each part green or red ("Iron Ore 3/5" shows owned/needed), and a Buy button ("Max" at max level). The line at the bottom describes the focused track. Switching tabs with `hotbar_next` / `hotbar_prev` moves the controller focus to the first Buy button; `ui_accept` buys.
+  - HUD: the stamina bar is 0.8 px wide per point of max stamina, so a stamina upgrade makes it longer.
+  - Test map and arena start with 2000 money in an empty wallet (`starting_money` on `test_map.gd`), since shops arrive in phase 5.
+  - Tests: exact cost deduction for money, materials and mixed levels, failures with too little money or materials (nothing taken), max level, repeated material ids, stacking with held weapons, armor and percent accessories, save round trip with unknown ids and clamping, content checks, player scene (weapon swap keeps the bonus, stamina bar grows, max HP, death, save and load), and the Upgrades tab (rows, colors, buying, max level, controller focus and `ui_accept`). 252 tests pass headless.
+- Deviations from the guide:
+  - Branch is `claude/project-thread-oeq7ne` instead of `phase-4/...`, because the session could only push to that branch. It is built on the phase 3 branch, which was not merged yet.
+  - New autoload `UpgradeDB` (like `ItemDB`), which the autoload table in section 5.1 does not list.
+  - `can_buy` and `buy` take the wallet and inventory as arguments (`buy(id, wallet, inventory)` instead of `buy(id)`), so the logic is testable without autoloads and co-op can choose whose inventory pays. Materials come from the carried inventory; base storage can be added in phase 6.
+  - Damage tracks are percent bonuses (they scale the held weapon); armor, HP and stamina are flat.
+  - The save format version stays 1: the `upgrades` key is optional and older saves load with no upgrades.
+  - Raising max stamina does not refill stamina (existing stamina behavior and test), so the bar shows and fills up after buying.
+- Known issues:
+  - No way to earn money yet besides the test maps' starting money.
+- PR: (see the pull request for this branch)
+
 ## Phase 3: Combat and accessories — done (awaiting owner's manual checks)
 - Built:
   - Damage components: `Health` (HP, 0.5 s invincibility after a hit on the player, `dodging` flag set by the dash), `Hurtbox` (applies `DamageMath` with defense from `Stats`), `Hitbox` (each hurtbox hit once per activation, optional re-hit interval and target limit), `HitFlash`, `HitInfo`, `CollisionLayers`. Damage formula `max(1, round(attack * 100 / (100 + defense)))` in `DamageMath`, with crits (`crit_chance`, x2) and knockback resistance.
