@@ -106,3 +106,40 @@ func test_leaving_water_returns_to_land_state() -> void:
 	_press(&"move_left")
 	await wait_seconds(0.5)
 	assert_eq(player.state_machine.current_name(), Player.STATE_WALK)
+
+
+func test_held_weapon_adds_modifiers() -> void:
+	var base: float = player.stats.get_stat(&"melee_damage")
+	player.inventory.hotbar.set_stack(1, ItemStack.new(&"iron_sword", 1))
+	assert_eq(player.stats.get_stat(&"melee_damage"), base, "not selected yet")
+	var press := InputEventAction.new()
+	press.action = &"hotbar_2"
+	press.pressed = true
+	Input.parse_input_event(press)
+	await wait_physics_frames(2)
+	assert_eq(player.inventory.selected, 1)
+	assert_eq(player.stats.get_stat(&"melee_damage"), base + 8.0)
+	player.inventory.select(0)
+	assert_eq(player.stats.get_stat(&"melee_damage"), base, "removed when the selection changes")
+
+
+func test_equipping_armor_changes_defense() -> void:
+	var slot: int = player.equipment.slot_index(&"helmet")
+	player.equipment.set_stack(slot, ItemStack.new(&"iron_helmet", 1))
+	assert_eq(player.stats.get_stat(&"defense"), 3.0)
+	player.equipment.set_stack(slot, null)
+	assert_eq(player.stats.get_stat(&"defense"), 0.0)
+
+
+func test_player_save_round_trip() -> void:
+	player.inventory.add(&"wood", 150)
+	player.equipment.set_stack(player.equipment.slot_index(&"boots"), ItemStack.new(&"leather_boots", 1))
+	player.global_position = Vector2(123, 45)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(player.to_save_dict()))
+	player.inventory.hotbar.clear()
+	player.equipment.clear()
+	player.global_position = Vector2.ZERO
+	player.load_save_dict(saved)
+	assert_eq(player.global_position, Vector2(123, 45))
+	assert_eq(player.inventory.count_of(&"wood"), 150)
+	assert_eq(player.stats.get_stat(&"defense"), 1.0, "equipment modifiers come back")

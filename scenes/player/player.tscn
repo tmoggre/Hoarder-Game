@@ -37,8 +37,14 @@ position_smoothing_speed = 8.0
 [node name="Stats" type="Node" parent="."]
 script = ExtResource("3_stats")
 base_values = Dictionary[StringName, float]({
+&"attack_speed": 1.0,
+&"crit_chance": 0.0,
+&"defense": 0.0,
+&"max_hp": 100.0,
 &"max_stamina": 100.0,
+&"melee_damage": 0.0,
 &"move_speed": 80.0,
+&"ranged_damage": 0.0,
 &"sprint_multiplier": 1.6,
 &"stamina_regen": 25.0,
 &"swim_speed": 50.0

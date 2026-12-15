@@ -12,6 +12,7 @@ const STATE_WALK: StringName = &"Walk"
 const STATE_SPRINT: StringName = &"Sprint"
 const STATE_DASH: StringName = &"Dash"
 const STATE_SWIM: StringName = &"Swim"
+const HELD_SOURCE: StringName = &"held"
 
 @export_group("Movement")
 @export var acceleration: float = 800.0
@@ -33,6 +34,9 @@ var facing: StringName = MovementMath.FACING_DOWN
 
 var stamina: Stamina
 var dash_cooldown: Cooldown
+## Carried items (hotbar, main, ammo) and worn equipment. Created in _ready().
+var inventory: PlayerInventory
+var equipment: Equipment
 
 @onready var stats: Stats = $Stats
 @onready var state_machine: StateMachine = $StateMachine
@@ -50,7 +54,24 @@ func _ready() -> void:
 	stamina.changed.connect(func(current: float, maximum: float) -> void: stamina_changed.emit(current, maximum))
 	stats.stat_changed.connect(_on_stat_changed)
 	dash_cooldown = Cooldown.new(dash_cooldown_seconds)
+	inventory = PlayerInventory.new(ItemDB.catalog)
+	equipment = Equipment.new(ItemDB.catalog)
+	inventory.selection_changed.connect(func(_index: int) -> void: _refresh_held_modifiers())
+	inventory.hotbar.changed.connect(_refresh_held_modifiers)
+	equipment.changed.connect(_refresh_equipment_modifiers)
 	state_machine.setup(self)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"hotbar_next"):
+		inventory.select_next()
+	elif event.is_action_pressed(&"hotbar_prev"):
+		inventory.select_previous()
+	else:
+		for i: int in PlayerInventory.HOTBAR_SIZE:
+			if event.is_action_pressed(StringName("hotbar_%d" % (i + 1))):
+				inventory.select(i)
+				break
 
 
 func _physics_process(delta: float) -> void:
@@ -106,6 +127,41 @@ func _on_stat_changed(stat_name: StringName, value: float) -> void:
 			stamina.set_maximum(value)
 		&"stamina_regen":
 			stamina.regen_rate = value
+
+
+## The selected hotbar item is held: its modifiers (a weapon's, for example) apply with source `held`.
+func _refresh_held_modifiers() -> void:
+	stats.replace_source(HELD_SOURCE, _modifiers_of(inventory.held_item()))
+
+
+## Each equipment slot adds its item's modifiers with source `equip_<slot>`.
+func _refresh_equipment_modifiers() -> void:
+	for i: int in equipment.size():
+		stats.replace_source(Equipment.source_for(i), _modifiers_of(equipment.item_in(i)))
+
+
+static func _modifiers_of(item: ItemData) -> Array[StatModifier]:
+	if item == null:
+		return []
+	return item.modifiers
+
+
+func to_save_dict() -> Dictionary:
+	return {
+		"position": [global_position.x, global_position.y],
+		"inventory": inventory.to_save_dict(),
+		"equipment": equipment.to_save_dict(),
+	}
+
+
+func load_save_dict(data: Dictionary) -> void:
+	var saved_position: Array = data.get("position", [])
+	if saved_position.size() == 2:
+		global_position = Vector2(float(saved_position[0]), float(saved_position[1]))
+		velocity = Vector2.ZERO
+		$Camera2D.reset_smoothing()
+	inventory.load_save_dict(data.get("inventory", {}))
+	equipment.load_save_dict(data.get("equipment", {}))
 
 
 func set_camera_limits(bounds: Rect2i) -> void:
