@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="1_4alxw"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="2_7klpf"]
+
+[sub_resource type="Resource" id="Resource_acgk0"]
+script = ExtResource("1_4alxw")
+money = 40
+
+[sub_resource type="Resource" id="Resource_tao4j"]
+script = ExtResource("1_4alxw")
+materials = Array[Dictionary]([{
+"count": 10,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_hnqrj"]
+script = ExtResource("1_4alxw")
+money = 85
+
+[sub_resource type="Resource" id="Resource_2tjm6"]
+script = ExtResource("1_4alxw")
+money = 120
+materials = Array[Dictionary]([{
+"count": 2,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_rfx8h"]
+script = ExtResource("1_4alxw")
+money = 175
+
+[sub_resource type="Resource" id="Resource_xcw84"]
+script = ExtResource("1_4alxw")
+materials = Array[Dictionary]([{
+"count": 20,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_1can6"]
+script = ExtResource("1_4alxw")
+money = 370
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_oompn"]
+script = ExtResource("1_4alxw")
+money = 540
+
+[sub_resource type="Resource" id="Resource_h1s8x"]
+script = ExtResource("1_4alxw")
+money = 780
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_h124r"]
+script = ExtResource("1_4alxw")
+money = 1135
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"iron_ingot"
+}])
+
+[resource]
+script = ExtResource("2_7klpf")
+id = &"ranged_damage"
+display_name = "Marksmanship"
+description = "Hit harder with ranged weapons, whatever you hold."
+stat = &"ranged_damage"
+kind = 1
+value_per_level = 0.1
+costs = Array[ExtResource("1_4alxw")]([SubResource("Resource_acgk0"), SubResource("Resource_tao4j"), SubResource("Resource_hnqrj"), SubResource("Resource_2tjm6"), SubResource("Resource_rfx8h"), SubResource("Resource_xcw84"), SubResource("Resource_1can6"), SubResource("Resource_oompn"), SubResource("Resource_h1s8x"), SubResource("Resource_h124r")])
+sort_order = 1

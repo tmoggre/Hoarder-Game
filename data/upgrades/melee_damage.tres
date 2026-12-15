@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="1_uemw1"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="2_u6bq2"]
+
+[sub_resource type="Resource" id="Resource_mwvuk"]
+script = ExtResource("1_uemw1")
+money = 40
+
+[sub_resource type="Resource" id="Resource_2edjc"]
+script = ExtResource("1_uemw1")
+materials = Array[Dictionary]([{
+"count": 5,
+"item_id": &"iron_ore"
+}])
+
+[sub_resource type="Resource" id="Resource_u4udf"]
+script = ExtResource("1_uemw1")
+money = 85
+
+[sub_resource type="Resource" id="Resource_sq6yt"]
+script = ExtResource("1_uemw1")
+money = 120
+materials = Array[Dictionary]([{
+"count": 2,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_sjwy8"]
+script = ExtResource("1_uemw1")
+money = 175
+
+[sub_resource type="Resource" id="Resource_h3nu1"]
+script = ExtResource("1_uemw1")
+materials = Array[Dictionary]([{
+"count": 10,
+"item_id": &"iron_ore"
+}])
+
+[sub_resource type="Resource" id="Resource_fanvi"]
+script = ExtResource("1_uemw1")
+money = 370
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_yf3ak"]
+script = ExtResource("1_uemw1")
+money = 540
+
+[sub_resource type="Resource" id="Resource_3sev1"]
+script = ExtResource("1_uemw1")
+money = 780
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_eqs3e"]
+script = ExtResource("1_uemw1")
+money = 1135
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"iron_ingot"
+}])
+
+[resource]
+script = ExtResource("2_u6bq2")
+id = &"melee_damage"
+display_name = "Melee Training"
+description = "Hit harder with melee weapons, whatever you hold."
+stat = &"melee_damage"
+kind = 1
+value_per_level = 0.1
+costs = Array[ExtResource("1_uemw1")]([SubResource("Resource_mwvuk"), SubResource("Resource_2edjc"), SubResource("Resource_u4udf"), SubResource("Resource_sq6yt"), SubResource("Resource_sjwy8"), SubResource("Resource_h3nu1"), SubResource("Resource_fanvi"), SubResource("Resource_yf3ak"), SubResource("Resource_3sev1"), SubResource("Resource_eqs3e")])

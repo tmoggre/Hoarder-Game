@@ -2,7 +2,7 @@ class_name InventoryScreen
 extends CanvasLayer
 ## Inventory screen, opened and closed with `inventory`. Pauses the game while open.
 ## Sections: main grid, hotbar row, ammo column, equipment, 3x3 crafting with output, stats,
-## and an Upgrades tab (filled in phase 4). `hotbar_next` / `hotbar_prev` switch tabs.
+## and the Upgrades tab (UpgradesPanel). `hotbar_next` / `hotbar_prev` switch tabs.
 ## Mouse: left click picks up and places, right click splits or places one, shift + click quick-moves.
 ## Controller: the focused slot is the cursor (d-pad or left stick), ui_accept, ui_split_stack, ui_quick_move.
 
@@ -25,6 +25,7 @@ var _first_slot: ItemSlotView
 var _detail_source: ItemSlotView
 
 @onready var tabs: TabContainer = %Tabs
+@onready var upgrades_panel: UpgradesPanel = %Upgrades
 @onready var equipment_grid: GridContainer = %EquipmentGrid
 @onready var main_grid: GridContainer = %MainGrid
 @onready var hotbar_row: GridContainer = %HotbarRow
@@ -46,12 +47,14 @@ func _ready() -> void:
 	held_view.z_index = 10
 	add_child(held_view)
 	cursor.changed.connect(_refresh_held)
+	tabs.tab_changed.connect(_on_tab_changed)
 
 
 func bind_player(p_player: Player) -> void:
 	player = p_player
 	crafting_grid = Inventory.new(player.inventory.catalog, 9)
 	_build_slots()
+	upgrades_panel.bind_player(player)
 	player.inventory.changed.connect(_refresh_all)
 	player.equipment.changed.connect(_refresh_all)
 	crafting_grid.changed.connect(_refresh_all)
@@ -122,6 +125,17 @@ func close() -> void:
 func _drop_leftover(stack: ItemStack) -> void:
 	if stack != null:
 		Pickup.spawn(player.get_parent(), stack.item_id, stack.count, player.global_position)
+
+
+## Moves the controller cursor into the tab that was switched to.
+func _on_tab_changed(_tab: int) -> void:
+	if not is_open:
+		return
+	if tabs.get_current_tab_control() == upgrades_panel:
+		upgrades_panel.refresh()
+		upgrades_panel.focus_first()
+	elif _first_slot != null:
+		_first_slot.grab_focus()
 
 
 # --- building the slots ---
