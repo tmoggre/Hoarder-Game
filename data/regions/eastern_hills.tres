@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/forage_eastern_hills.tres" id="1_rjx1r"]
+[ext_resource type="Script" path="res://scripts/resources/world/region_data.gd" id="2_s6vmt"]
+
+[resource]
+script = ExtResource("2_s6vmt")
+id = &"eastern_hills"
+display_name = "Eastern Hills"
+rect_tiles = Rect2i(190, 0, 66, 192)
+forage_table = ExtResource("1_rjx1r")
+forage_interval = 7.0
+enemy_min_tier = 2
+enemy_max_tier = 2

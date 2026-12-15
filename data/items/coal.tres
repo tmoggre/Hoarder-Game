@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_0px5d"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_mwvwm"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_m2hbp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjowo"]
+atlas = ExtResource("1_0px5d")
+region = Rect2(512, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_m2hbp")
+id = &"coal"
+display_name = "Coal"
+description = "Fuel for the forge."
+icon = SubResource("AtlasTexture_sjowo")
+base_value = 3

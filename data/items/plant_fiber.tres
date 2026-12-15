@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_ebjl0"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_vum8t"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_vepkf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvpre"]
+atlas = ExtResource("1_ebjl0")
+region = Rect2(560, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_vepkf")
+id = &"plant_fiber"
+display_name = "Plant Fiber"
+description = "Twist it into rope or weave it into cloth."
+icon = SubResource("AtlasTexture_kvpre")
+base_value = 1

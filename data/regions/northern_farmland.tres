@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/forage_northern_farmland.tres" id="1_ro2qj"]
+[ext_resource type="Script" path="res://scripts/resources/world/region_data.gd" id="2_0rrye"]
+
+[resource]
+script = ExtResource("2_0rrye")
+id = &"northern_farmland"
+display_name = "Northern Farmland"
+rect_tiles = Rect2i(0, 0, 150, 40)
+forage_table = ExtResource("1_ro2qj")
+forage_max = 5
+forage_interval = 9.0

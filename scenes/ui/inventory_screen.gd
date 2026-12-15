@@ -36,6 +36,7 @@ var _detail_source: ItemSlotView
 @onready var details_label: Label = %DetailsLabel
 @onready var held_view: ItemSlotView = ItemSlotView.new()
 var quests_panel := QuestsPanel.new()
+var recipe_browser := RecipeBrowser.new()
 
 
 func _ready() -> void:
@@ -49,6 +50,8 @@ func _ready() -> void:
 	add_child(held_view)
 	cursor.changed.connect(_refresh_held)
 	tabs.add_child(quests_panel)
+	recipe_browser.name = "Recipes"
+	tabs.add_child(recipe_browser)
 	tabs.tab_changed.connect(_on_tab_changed)
 
 
@@ -58,6 +61,7 @@ func bind_player(p_player: Player) -> void:
 	_build_slots()
 	upgrades_panel.bind_player(player)
 	quests_panel.bind_player(player)
+	recipe_browser.setup(RecipeBook.index(), player)
 	player.inventory.changed.connect(_refresh_all)
 	player.equipment.changed.connect(_refresh_all)
 	crafting_grid.changed.connect(_refresh_all)
@@ -139,6 +143,10 @@ func _on_tab_changed(_tab: int) -> void:
 		upgrades_panel.focus_first()
 	elif tabs.get_current_tab_control() == quests_panel:
 		quests_panel.refresh()
+	elif tabs.get_current_tab_control() == recipe_browser:
+		if recipe_browser.selected != &"":
+			recipe_browser.select_item(recipe_browser.selected, false)
+		recipe_browser.focus_first()
 	elif _first_slot != null:
 		_first_slot.grab_focus()
 

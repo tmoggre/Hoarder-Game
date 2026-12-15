@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_syhdy"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_c7c2k"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_8hnts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6idow"]
+atlas = ExtResource("1_syhdy")
+region = Rect2(768, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_8hnts")
+id = &"fossil"
+display_name = "Fossil"
+description = "Something old pressed into stone."
+icon = SubResource("AtlasTexture_6idow")
+category = 11
+rarity = 1
+base_value = 70

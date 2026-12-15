@@ -21,11 +21,23 @@ item_id = &"bass"
 count = 5
 restock_hours = 8
 
+[sub_resource type="Resource" id="Resource_7au4k"]
+script = ExtResource("2_qm8yx")
+item_id = &"resin"
+count = 12
+restock_hours = 8
+
+[sub_resource type="Resource" id="Resource_qm8yx"]
+script = ExtResource("2_qm8yx")
+item_id = &"crystal_shard"
+count = 4
+restock_hours = 24
+
 [resource]
 script = ExtResource("1_7au4k")
 id = &"curio_shop"
 display_name = "Marina's Curios"
-stock = Array[ExtResource("2_qm8yx")]([SubResource("Resource_n118n"), SubResource("Resource_3ihdq"), SubResource("Resource_ps6gi")])
+stock = Array[ExtResource("2_qm8yx")]([SubResource("Resource_n118n"), SubResource("Resource_3ihdq"), SubResource("Resource_ps6gi"), SubResource("Resource_7au4k"), SubResource("Resource_qm8yx")])
 category_multipliers = Dictionary[int, float]({
 1: 1.3,
 9: 1.4,

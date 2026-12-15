@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_5rxmq"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_iclu8"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_4cn1h"]
+
+[sub_resource type="Resource" id="Resource_xs3s1"]
+script = ExtResource("2_iclu8")
+money = 250
+materials = Array[Dictionary]([{
+"count": 40,
+"item_id": &"stone"
+}, {
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_y2y0g"]
+script = ExtResource("1_5rxmq")
+cost = SubResource("Resource_xs3s1")
+unlock_station = &"forge"
+
+[resource]
+script = ExtResource("3_4cn1h")
+id = &"forge"
+display_name = "Forge"
+description = "Smelt ores into ingots, and hammer steel into plates, weapons and armor."
+sort_order = 1
+levels = Array[ExtResource("1_5rxmq")]([SubResource("Resource_y2y0g")])

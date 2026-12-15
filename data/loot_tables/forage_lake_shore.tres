@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_haqrw"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_is17k"]
+
+[sub_resource type="Resource" id="Resource_ow1c6"]
+script = ExtResource("1_haqrw")
+item_id = &"sand"
+weight = 5.0
+min_count = 2
+max_count = 4
+
+[sub_resource type="Resource" id="Resource_i5t1d"]
+script = ExtResource("1_haqrw")
+item_id = &"clay"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_80yhg"]
+script = ExtResource("1_haqrw")
+item_id = &"sea_glass"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_y1ldx"]
+script = ExtResource("1_haqrw")
+item_id = &"plant_fiber"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_5olal"]
+script = ExtResource("1_haqrw")
+item_id = &"slime_gel"
+
+[sub_resource type="Resource" id="Resource_7k77a"]
+script = ExtResource("1_haqrw")
+item_id = &"amber"
+weight = 0.3
+
+[resource]
+script = ExtResource("2_is17k")
+id = &"forage_lake_shore"
+entries = Array[ExtResource("1_haqrw")]([SubResource("Resource_ow1c6"), SubResource("Resource_i5t1d"), SubResource("Resource_80yhg"), SubResource("Resource_y1ldx"), SubResource("Resource_5olal"), SubResource("Resource_7k77a")])

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_5slob"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_si37i"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_2snuf"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_twps6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw8p6"]
+atlas = ExtResource("1_5slob")
+region = Rect2(1328, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_nyfin"]
+script = ExtResource("4_twps6")
+damage = 13.0
+cooldown = 0.4
+knockback = 160.0
+arc_degrees = 110.0
+reach = 24.0
+
+[resource]
+script = ExtResource("3_2snuf")
+id = &"steel_sword"
+display_name = "Steel Sword"
+description = "A keen steel blade. 13 damage."
+icon = SubResource("AtlasTexture_iw8p6")
+category = 3
+rarity = 2
+base_value = 572
+weapon = SubResource("Resource_nyfin")

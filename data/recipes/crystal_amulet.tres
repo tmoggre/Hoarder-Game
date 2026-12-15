@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_6fldr"]
+
+[resource]
+script = ExtResource("1_6fldr")
+id = &"crystal_amulet"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"cut_crystal"
+}, {
+"count": 1,
+"item_id": &"silver_filigree"
+}, {
+"count": 1,
+"item_id": &"rope"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"crystal_amulet"
+required_station = &"workshop"

@@ -39,5 +39,8 @@ jobs:
       - name: Import project
         run: godot --headless --import
 
+      - name: Check items and recipes match the CSVs
+        run: godot --headless --path . res://tools/import_items.tscn -- --check
+
       - name: Run GUT tests
         run: godot --headless -s addons/gut/gut_cmdln.gd -gexit

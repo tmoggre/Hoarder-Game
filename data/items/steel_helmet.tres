@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_nv2fq"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_i8bsp"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_n136x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiemq"]
+atlas = ExtResource("1_nv2fq")
+region = Rect2(1392, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_ipikq"]
+script = ExtResource("2_i8bsp")
+stat = &"defense"
+value = 5.0
+
+[resource]
+script = ExtResource("3_n136x")
+id = &"steel_helmet"
+display_name = "Steel Helmet"
+description = "Solid steel."
+icon = SubResource("AtlasTexture_wiemq")
+category = 5
+rarity = 2
+base_value = 800
+modifiers = Array[ExtResource("2_i8bsp")]([SubResource("Resource_ipikq")])

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_tuctx"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_jhp2l"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_cd0tr"]
+
+[sub_resource type="Resource" id="Resource_26421"]
+script = ExtResource("2_jhp2l")
+materials = Array[Dictionary]([{
+"count": 20,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_rskyj"]
+script = ExtResource("1_tuctx")
+cost = SubResource("Resource_26421")
+unlock_station = &"workbench"
+
+[resource]
+script = ExtResource("3_cd0tr")
+id = &"workbench"
+display_name = "Workbench"
+description = "A sturdy table for leather, cloth, frames and furniture."
+levels = Array[ExtResource("1_tuctx")]([SubResource("Resource_rskyj")])

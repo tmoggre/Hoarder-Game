@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_h3yoj"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_kv343"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_c7e26"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3fy3"]
+atlas = ExtResource("1_h3yoj")
+region = Rect2(688, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_c7e26")
+id = &"mushroom"
+display_name = "Mushroom"
+description = "Grows in the shade of the woods."
+icon = SubResource("AtlasTexture_h3fy3")
+base_value = 3

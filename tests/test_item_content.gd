@@ -4,7 +4,8 @@ extends GutTest
 
 func test_items_load_and_cover_every_category() -> void:
 	var catalog: ItemCatalog = ItemDB.catalog
-	assert_between(catalog.size(), 10, 60)
+	# Phase 6 asks for around 100 items.
+	assert_between(catalog.size(), 90, 150)
 	var categories: Dictionary[int, bool] = {}
 	for id: StringName in catalog.ids():
 		var item: ItemData = catalog.get_item(id)

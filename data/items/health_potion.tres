@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_1lfsq"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_ndfe7"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xrnhk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6ixs"]
 atlas = ExtResource("1_q6ixs")
 region = Rect2(80, 0, 16, 16)
 
@@ -13,7 +13,7 @@ script = ExtResource("3_ndfe7")
 id = &"health_potion"
 display_name = "Health Potion"
 description = "Restores 40 HP. Select it and attack to drink."
-icon = SubResource("AtlasTexture_xrnhk")
+icon = SubResource("AtlasTexture_q6ixs")
 category = 1
 rarity = 1
 base_value = 25

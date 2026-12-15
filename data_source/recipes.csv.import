@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c8kdh6vrxe5wk"
+
+[deps]
+
+files=["res://data_source/recipes.output.translation", "res://data_source/recipes.output.translation", "res://data_source/recipes.station.translation", "res://data_source/recipes.pattern.translation"]
+
+source_file="res://data_source/recipes.csv"
+dest_files=["res://data_source/recipes.output.translation", "res://data_source/recipes.output.translation", "res://data_source/recipes.station.translation", "res://data_source/recipes.pattern.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/forage_lake_shore.tres" id="1_5kxlg"]
+[ext_resource type="Script" path="res://scripts/resources/world/region_data.gd" id="2_6mcvu"]
+
+[resource]
+script = ExtResource("2_6mcvu")
+id = &"lake_shore"
+display_name = "Lake Shore"
+rect_tiles = Rect2i(130, 105, 72, 56)
+forage_table = ExtResource("1_5kxlg")
+forage_max = 5
+forage_interval = 9.0

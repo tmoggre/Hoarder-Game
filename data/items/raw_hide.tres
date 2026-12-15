@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_j63o2"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_07vvs"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_hgufn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v88f8"]
+atlas = ExtResource("1_j63o2")
+region = Rect2(576, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_hgufn")
+id = &"raw_hide"
+display_name = "Raw Hide"
+description = "Tan it into leather at a workbench."
+icon = SubResource("AtlasTexture_v88f8")
+base_value = 6

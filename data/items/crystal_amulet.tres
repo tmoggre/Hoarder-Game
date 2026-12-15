@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_ph741"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_3ptvr"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_ikcn5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm85b"]
+atlas = ExtResource("1_ph741")
+region = Rect2(1520, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_42ef5"]
+script = ExtResource("2_3ptvr")
+stat = &"crit_chance"
+value = 0.1
+
+[sub_resource type="Resource" id="Resource_swr6l"]
+script = ExtResource("2_3ptvr")
+stat = &"ranged_damage"
+kind = 1
+value = 0.1
+
+[resource]
+script = ExtResource("3_ikcn5")
+id = &"crystal_amulet"
+display_name = "Crystal Amulet"
+description = "+10% crit chance and +10% ranged damage."
+icon = SubResource("AtlasTexture_pm85b")
+category = 9
+rarity = 3
+base_value = 123
+modifiers = Array[ExtResource("2_3ptvr")]([SubResource("Resource_42ef5"), SubResource("Resource_swr6l")])

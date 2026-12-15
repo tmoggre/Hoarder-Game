@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_fr2ra"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_582sm"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s5551"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bplht"]
 atlas = ExtResource("1_bplht")
 region = Rect2(240, 0, 16, 16)
 
@@ -13,6 +13,6 @@ script = ExtResource("3_582sm")
 id = &"old_map"
 display_name = "Old Map"
 description = "Someone in town may want this."
-icon = SubResource("AtlasTexture_s5551")
+icon = SubResource("AtlasTexture_bplht")
 category = 10
 rarity = 2

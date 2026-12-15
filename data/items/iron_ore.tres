@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_80kjf"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_dirp1"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3lttp"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6rib"]
 atlas = ExtResource("1_a6rib")
 region = Rect2(32, 0, 16, 16)
 
@@ -13,5 +13,5 @@ script = ExtResource("3_dirp1")
 id = &"iron_ore"
 display_name = "Iron Ore"
 description = "Smelt 5 into an iron ingot."
-icon = SubResource("AtlasTexture_3lttp")
+icon = SubResource("AtlasTexture_a6rib")
 base_value = 5

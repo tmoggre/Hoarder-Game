@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_x04iu"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0irtd"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_3bieg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jg62"]
+atlas = ExtResource("1_x04iu")
+region = Rect2(1104, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_3bieg")
+id = &"iron_plate"
+display_name = "Iron Plate"
+description = "A hammered sheet of iron."
+icon = SubResource("AtlasTexture_5jg62")
+rarity = 1
+base_value = 72

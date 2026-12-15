@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_afeh4"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_wc8wo"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_cnaun"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_jrcau"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d03cf"]
+atlas = ExtResource("1_afeh4")
+region = Rect2(1376, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qk4lr"]
+script = ExtResource("4_jrcau")
+damage = 14.0
+cooldown = 0.8
+knockback = 120.0
+projectile_speed = 320.0
+max_range = 260.0
+pierce = 1
+ammo_id = &"bolt"
+
+[resource]
+script = ExtResource("3_cnaun")
+id = &"crossbow"
+display_name = "Crossbow"
+description = "Shoots bolts that pierce. 14 damage."
+icon = SubResource("AtlasTexture_d03cf")
+category = 4
+rarity = 2
+base_value = 136
+weapon = SubResource("Resource_qk4lr")

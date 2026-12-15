@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_xaio5"]
+
+[resource]
+script = ExtResource("1_xaio5")
+id = &"glass"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"sand"
+}, {
+"count": 1,
+"item_id": &"coal"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"glass"
+required_station = &"forge"

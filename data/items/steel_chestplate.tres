@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_b70ba"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_ghexl"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_sa3h8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xhnf"]
+atlas = ExtResource("1_b70ba")
+region = Rect2(1408, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_mfa0p"]
+script = ExtResource("2_ghexl")
+stat = &"defense"
+value = 8.0
+
+[sub_resource type="Resource" id="Resource_47ay0"]
+script = ExtResource("2_ghexl")
+stat = &"move_speed"
+kind = 1
+value = -0.05
+
+[resource]
+script = ExtResource("3_sa3h8")
+id = &"steel_chestplate"
+display_name = "Steel Chestplate"
+description = "Heavy but safe."
+icon = SubResource("AtlasTexture_5xhnf")
+category = 6
+rarity = 2
+base_value = 1339
+modifiers = Array[ExtResource("2_ghexl")]([SubResource("Resource_mfa0p"), SubResource("Resource_47ay0")])

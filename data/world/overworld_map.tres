@@ -59,7 +59,7 @@ ref_id = &"mayor_odette"
 script = ExtResource("1_fpgmx")
 id = &"town"
 kind = 0
-label = "Town"
+label = "Town and base door"
 position = Vector2(1480, 1544)
 
 [sub_resource type="Resource" id="Resource_au40b"]

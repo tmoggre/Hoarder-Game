@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_n8nw5"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_ms434"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_mv5pi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgvu3"]
+atlas = ExtResource("1_n8nw5")
+region = Rect2(1504, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_3gpbx"]
+script = ExtResource("2_ms434")
+stat = &"max_hp"
+value = 15.0
+
+[resource]
+script = ExtResource("3_mv5pi")
+id = &"silver_ring"
+display_name = "Silver Ring"
+description = "+15 max HP."
+icon = SubResource("AtlasTexture_vgvu3")
+category = 9
+rarity = 2
+base_value = 117
+modifiers = Array[ExtResource("2_ms434")]([SubResource("Resource_3gpbx")])

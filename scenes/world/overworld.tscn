@@ -1,68 +1,96 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/world/overworld.gd" id="1_yfnw3"]
-[ext_resource type="Resource" path="res://data/world/overworld_map.tres" id="2_ic2ev"]
-[ext_resource type="Script" path="res://scenes/world/chunk_manager.gd" id="3_bppwh"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_nf88s"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_koevj"]
-[ext_resource type="PackedScene" path="res://scenes/ui/inventory_screen.tscn" id="6_mrb77"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7_hu3i1"]
-[ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="8_nwxhm"]
-[ext_resource type="Script" path="res://scenes/ui/shop_screen.gd" id="9_nmeri"]
-[ext_resource type="Script" path="res://scenes/ui/map_screen.gd" id="10_mupvu"]
-[ext_resource type="Script" path="res://scenes/minigames/minigame_host.gd" id="11_h7ehk"]
-[ext_resource type="Script" path="res://scenes/ui/screen_fade.gd" id="12_40iui"]
-[ext_resource type="Script" path="res://scenes/world/level_switcher.gd" id="13_6e3sj"]
+[ext_resource type="Script" path="res://scenes/world/overworld.gd" id="1_bppwh"]
+[ext_resource type="Resource" path="res://data/world/overworld_map.tres" id="2_nf88s"]
+[ext_resource type="Script" path="res://scenes/world/chunk_manager.gd" id="3_koevj"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_mrb77"]
+[ext_resource type="Script" path="res://scenes/base/travel_door.gd" id="5_hu3i1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_nwxhm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_screen.tscn" id="7_nmeri"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_mupvu"]
+[ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="9_h7ehk"]
+[ext_resource type="Script" path="res://scenes/ui/shop_screen.gd" id="10_40iui"]
+[ext_resource type="Script" path="res://scenes/ui/map_screen.gd" id="11_6e3sj"]
+[ext_resource type="Script" path="res://scenes/minigames/minigame_host.gd" id="12_n2ht8"]
+[ext_resource type="Script" path="res://scenes/ui/screen_fade.gd" id="13_8r25w"]
+[ext_resource type="Script" path="res://scenes/world/level_switcher.gd" id="14_x2g0f"]
+[ext_resource type="Script" path="res://scenes/world/forage_spawner.gd" id="15_k6gjt"]
 
-[node name="Overworld" type="Node2D" unique_id=1806803120]
-script = ExtResource("1_yfnw3")
-world_map = ExtResource("2_ic2ev")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ph410"]
+size = Vector2(24, 16)
 
-[node name="World" type="Node2D" parent="." unique_id=216429753]
+[node name="Overworld" type="Node2D" unique_id=1290852007]
+script = ExtResource("1_bppwh")
+world_map = ExtResource("2_nf88s")
 
-[node name="Chunks" type="Node2D" parent="World" unique_id=1269386113]
-script = ExtResource("3_bppwh")
+[node name="World" type="Node2D" parent="." unique_id=466745861]
 
-[node name="Entities" type="Node2D" parent="World" unique_id=1595233533]
+[node name="Chunks" type="Node2D" parent="World" unique_id=895247905]
+script = ExtResource("3_koevj")
 
-[node name="PlayerSpawn" type="Marker2D" parent="World/Entities" unique_id=1296444113 groups=["player_spawn"]]
+[node name="Entities" type="Node2D" parent="World" unique_id=160402604]
+
+[node name="PlayerSpawn" type="Marker2D" parent="World/Entities" unique_id=1479357365 groups=["player_spawn"]]
 position = Vector2(1480, 1624)
 
-[node name="Player" parent="World/Entities" unique_id=2080380746 instance=ExtResource("4_nf88s")]
+[node name="Player" parent="World/Entities" unique_id=1986868793 instance=ExtResource("4_mrb77")]
 position = Vector2(1480, 1624)
 
-[node name="Levels" type="Node2D" parent="." unique_id=1306021174]
+[node name="ArrivalBaseEntrance" type="Marker2D" parent="World/Entities" unique_id=2128489615 groups=["arrivals"]]
+position = Vector2(1480, 1576)
+metadata/arrival_id = &"base_entrance"
 
-[node name="HUD" parent="." unique_id=1036489125 instance=ExtResource("5_koevj")]
+[node name="BaseEntrance" type="Area2D" parent="World/Entities" unique_id=64472476]
+position = Vector2(1480, 1544)
+collision_layer = 256
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hu3i1")
+target_scene = "res://scenes/base/base.tscn"
+arrival_id = &"gate"
+prompt_text = "Go home to your base"
+size = Vector2(24, 16)
+color = Color(0.30980393, 0.43529412, 0.6901961, 1)
 
-[node name="InventoryScreen" parent="." unique_id=1177592764 instance=ExtResource("6_mrb77")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Entities/BaseEntrance" unique_id=728937180]
+shape = SubResource("RectangleShape2D_ph410")
 
-[node name="PauseMenu" parent="." unique_id=859663393 instance=ExtResource("7_hu3i1")]
+[node name="Levels" type="Node2D" parent="." unique_id=322998785]
 
-[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=515440357]
+[node name="HUD" parent="." unique_id=1708661747 instance=ExtResource("6_nwxhm")]
+
+[node name="InventoryScreen" parent="." unique_id=170421452 instance=ExtResource("7_nmeri")]
+
+[node name="PauseMenu" parent="." unique_id=797673471 instance=ExtResource("8_mupvu")]
+
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=350228941]
 process_mode = 3
 layer = 10
-script = ExtResource("8_nwxhm")
+script = ExtResource("9_h7ehk")
 
-[node name="ShopScreen" type="CanvasLayer" parent="." unique_id=466875542]
+[node name="ShopScreen" type="CanvasLayer" parent="." unique_id=1205869361]
 process_mode = 3
 layer = 10
-script = ExtResource("9_nmeri")
+script = ExtResource("10_40iui")
 
-[node name="MapScreen" type="CanvasLayer" parent="." unique_id=461024333]
+[node name="MapScreen" type="CanvasLayer" parent="." unique_id=798231695]
 process_mode = 3
 layer = 10
-script = ExtResource("10_mupvu")
+script = ExtResource("11_6e3sj")
 
-[node name="MinigameHost" type="Node" parent="." unique_id=1850565328]
-script = ExtResource("11_h7ehk")
+[node name="MinigameHost" type="Node" parent="." unique_id=1280819670]
+script = ExtResource("12_n2ht8")
 
-[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=786881365]
-script = ExtResource("12_40iui")
+[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=1022311256]
+script = ExtResource("13_8r25w")
 
-[node name="LevelSwitcher" type="Node" parent="." unique_id=1590102958 node_paths=PackedStringArray("world", "world_entities", "level_parent", "fade")]
-script = ExtResource("13_6e3sj")
+[node name="LevelSwitcher" type="Node" parent="." unique_id=477404434 node_paths=PackedStringArray("world", "world_entities", "level_parent", "fade")]
+script = ExtResource("14_x2g0f")
 world = NodePath("../World")
 world_entities = NodePath("../World/Entities")
 level_parent = NodePath("../Levels")
 fade = NodePath("../ScreenFade")
+
+[node name="ForageSpawner" type="Node" parent="." unique_id=281067629 node_paths=PackedStringArray("entities")]
+script = ExtResource("15_k6gjt")
+entities = NodePath("../World/Entities")

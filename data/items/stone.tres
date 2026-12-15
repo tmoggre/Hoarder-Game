@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_1hbpy"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_xrale"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_41ps2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_am6s0"]
 atlas = ExtResource("1_am6s0")
 region = Rect2(16, 0, 16, 16)
 
@@ -13,5 +13,5 @@ script = ExtResource("3_xrale")
 id = &"stone"
 display_name = "Stone"
 description = "Plain stone."
-icon = SubResource("AtlasTexture_41ps2")
+icon = SubResource("AtlasTexture_am6s0")
 base_value = 1

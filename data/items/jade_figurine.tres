@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_ojbps"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_67ht7"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_xij5g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7r5b"]
+atlas = ExtResource("1_ojbps")
+region = Rect2(752, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_xij5g")
+id = &"jade_figurine"
+display_name = "Jade Figurine"
+description = "A small carved frog."
+icon = SubResource("AtlasTexture_d7r5b")
+category = 11
+rarity = 2
+base_value = 160

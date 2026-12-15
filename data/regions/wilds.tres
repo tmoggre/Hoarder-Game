@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/forage_wilds.tres" id="1_yrb76"]
+[ext_resource type="Script" path="res://scripts/resources/world/region_data.gd" id="2_f3d4r"]
+
+[resource]
+script = ExtResource("2_f3d4r")
+id = &"wilds"
+display_name = "The Wilds"
+rect_tiles = Rect2i(0, 0, 256, 192)
+forage_table = ExtResource("1_yrb76")
+forage_max = 4
+forage_interval = 10.0
+enemy_max_tier = 2

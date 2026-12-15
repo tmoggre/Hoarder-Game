@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_1dfd7"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_jyydu"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_f7e7h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un1yi"]
+atlas = ExtResource("1_1dfd7")
+region = Rect2(1008, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_f7e7h")
+id = &"bone_meal"
+display_name = "Bone Meal"
+description = "Ground bone."
+icon = SubResource("AtlasTexture_un1yi")
+base_value = 2

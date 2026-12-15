@@ -129,7 +129,7 @@ func _refresh_tracker() -> void:
 
 
 func _process(delta: float) -> void:
-	clock_label.text = "%s   Money %d" % [WorldTime.format(), GameState.wallet]
+	clock_label.text = "%s   Money %d   Net worth %d" % [WorldTime.format(), GameState.wallet, BaseManager.net_worth]
 	if _message_left > 0.0:
 		_message_left -= delta
 		message_label.visible = _message_left > 0.0

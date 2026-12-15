@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_2uuil"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_bcber"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ysdg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4tt0"]
 atlas = ExtResource("1_b4tt0")
 region = Rect2(48, 0, 16, 16)
 
@@ -13,6 +13,6 @@ script = ExtResource("3_bcber")
 id = &"iron_ingot"
 display_name = "Iron Ingot"
 description = "A bar of iron."
-icon = SubResource("AtlasTexture_6ysdg")
+icon = SubResource("AtlasTexture_b4tt0")
 rarity = 1
 base_value = 30

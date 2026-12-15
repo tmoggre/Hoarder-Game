@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_71n4y"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_fw604"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_sx8ur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjpjg"]
+atlas = ExtResource("1_71n4y")
+region = Rect2(640, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_sx8ur")
+id = &"flint"
+display_name = "Flint"
+description = "Hard and sharp-edged."
+icon = SubResource("AtlasTexture_fjpjg")
+base_value = 3

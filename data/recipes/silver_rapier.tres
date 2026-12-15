@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_ef7hw"]
+
+[resource]
+script = ExtResource("1_ef7hw")
+id = &"silver_rapier"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"silver_ingot"
+}, {
+"count": 1,
+"item_id": &"handle"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"silver_rapier"
+required_station = &"forge"

@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_i8um8"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_alhyx"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jx3tk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd802"]
 atlas = ExtResource("1_yd802")
 region = Rect2(368, 0, 16, 16)
 
@@ -13,7 +13,7 @@ script = ExtResource("3_alhyx")
 id = &"bass"
 display_name = "Bass"
 description = "A good meal."
-icon = SubResource("AtlasTexture_jx3tk")
+icon = SubResource("AtlasTexture_yd802")
 category = 1
 rarity = 1
 base_value = 18

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_gbvcd"]
+
+[resource]
+script = ExtResource("1_gbvcd")
+id = &"handle"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"stick"
+}, {
+"count": 1,
+"item_id": &"leather"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"handle"
+required_station = &"workbench"

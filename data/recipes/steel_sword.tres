@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_jinnv"]
+
+[resource]
+script = ExtResource("1_jinnv")
+id = &"steel_sword"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"steel_plate"
+}, {
+"count": 1,
+"item_id": &"handle"
+}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"steel_sword"
+required_station = &"forge"

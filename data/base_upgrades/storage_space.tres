@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_fluuk"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_v0tba"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_k8dcv"]
+
+[sub_resource type="Resource" id="Resource_edjgx"]
+script = ExtResource("2_v0tba")
+money = 150
+materials = Array[Dictionary]([{
+"count": 20,
+"item_id": &"plank"
+}])
+
+[sub_resource type="Resource" id="Resource_5t1vv"]
+script = ExtResource("1_fluuk")
+cost = SubResource("Resource_edjgx")
+storage_slots = 9
+
+[sub_resource type="Resource" id="Resource_u1qvl"]
+script = ExtResource("2_v0tba")
+money = 400
+materials = Array[Dictionary]([{
+"count": 30,
+"item_id": &"plank"
+}, {
+"count": 24,
+"item_id": &"nails"
+}])
+
+[sub_resource type="Resource" id="Resource_v6peb"]
+script = ExtResource("1_fluuk")
+cost = SubResource("Resource_u1qvl")
+storage_slots = 9
+
+[sub_resource type="Resource" id="Resource_yuhy0"]
+script = ExtResource("2_v0tba")
+money = 900
+materials = Array[Dictionary]([{
+"count": 6,
+"item_id": &"iron_plate"
+}])
+
+[sub_resource type="Resource" id="Resource_rb6wa"]
+script = ExtResource("1_fluuk")
+cost = SubResource("Resource_yuhy0")
+storage_slots = 9
+
+[sub_resource type="Resource" id="Resource_ptkss"]
+script = ExtResource("2_v0tba")
+money = 2000
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"steel_plate"
+}])
+
+[sub_resource type="Resource" id="Resource_ellpp"]
+script = ExtResource("1_fluuk")
+cost = SubResource("Resource_ptkss")
+storage_slots = 9
+
+[resource]
+script = ExtResource("3_k8dcv")
+id = &"storage_space"
+display_name = "Bigger Chests"
+description = "More slots in every storage chest."
+sort_order = 4
+levels = Array[ExtResource("1_fluuk")]([SubResource("Resource_5t1vv"), SubResource("Resource_v6peb"), SubResource("Resource_rb6wa"), SubResource("Resource_ellpp")])

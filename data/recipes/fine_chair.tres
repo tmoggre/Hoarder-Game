@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_17032"]
+
+[resource]
+script = ExtResource("1_17032")
+id = &"fine_chair"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"wooden_frame"
+}, {
+"count": 2,
+"item_id": &"padded_cloth"
+}, {
+"count": 1,
+"item_id": &"glue"
+}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"fine_chair"
+required_station = &"workbench"

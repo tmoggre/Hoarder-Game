@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_hhica"]
+
+[resource]
+script = ExtResource("1_hhica")
+id = &"leather"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"raw_hide"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"leather"
+required_station = &"workbench"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_ehue2"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_e360x"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_usxo0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28k2x"]
+atlas = ExtResource("1_ehue2")
+region = Rect2(720, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_usxo0")
+id = &"ancient_coin"
+display_name = "Ancient Coin"
+description = "Stamped with a forgotten king."
+icon = SubResource("AtlasTexture_28k2x")
+category = 11
+rarity = 1
+base_value = 40

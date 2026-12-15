@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_3ukad"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_fmjh5"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_rukul"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6i56"]
+atlas = ExtResource("1_3ukad")
+region = Rect2(1552, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_rukul")
+id = &"clockwork_core"
+display_name = "Clockwork Core"
+description = "Gears, springs and a circuit. The heart of fine machines."
+icon = SubResource("AtlasTexture_f6i56")
+rarity = 3
+base_value = 734

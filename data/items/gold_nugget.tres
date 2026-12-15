@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0rh5q"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_r17ky"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5vmtr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e8eg"]
 atlas = ExtResource("1_7e8eg")
 region = Rect2(256, 0, 16, 16)
 
@@ -13,7 +13,7 @@ script = ExtResource("3_r17ky")
 id = &"gold_nugget"
 display_name = "Gold Nugget"
 description = "Worth a lot. Keep it."
-icon = SubResource("AtlasTexture_5vmtr")
+icon = SubResource("AtlasTexture_7e8eg")
 category = 11
 rarity = 2
 base_value = 200

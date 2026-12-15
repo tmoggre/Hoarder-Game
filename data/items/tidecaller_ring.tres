@@ -4,17 +4,17 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_ls4ta"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_eol4q"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4nfwq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ubgt"]
 atlas = ExtResource("1_3ubgt")
 region = Rect2(464, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_m6itm"]
+[sub_resource type="Resource" id="Resource_ls4ta"]
 script = ExtResource("2_ls4ta")
 stat = &"swim_speed"
 kind = 1
 value = 0.4
 
-[sub_resource type="Resource" id="Resource_85e8j"]
+[sub_resource type="Resource" id="Resource_eol4q"]
 script = ExtResource("2_ls4ta")
 stat = &"max_hp"
 value = 15.0
@@ -24,9 +24,9 @@ script = ExtResource("3_eol4q")
 id = &"tidecaller_ring"
 display_name = "Tidecaller Ring"
 description = "The lake listens to you. Quest reward."
-icon = SubResource("AtlasTexture_4nfwq")
+icon = SubResource("AtlasTexture_3ubgt")
 category = 9
 rarity = 3
 base_value = 350
-modifiers = Array[ExtResource("2_ls4ta")]([SubResource("Resource_m6itm"), SubResource("Resource_85e8j")])
+modifiers = Array[ExtResource("2_ls4ta")]([SubResource("Resource_ls4ta"), SubResource("Resource_eol4q")])
 quest_only = true

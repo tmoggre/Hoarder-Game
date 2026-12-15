@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_w1nwy"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_21ecb"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qoxrt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rlcy"]
 atlas = ExtResource("1_8rlcy")
 region = Rect2(112, 0, 16, 16)
 
@@ -13,6 +13,6 @@ script = ExtResource("3_21ecb")
 id = &"bullet"
 display_name = "Bullet"
 description = "Ammo for guns."
-icon = SubResource("AtlasTexture_qoxrt")
+icon = SubResource("AtlasTexture_8rlcy")
 category = 2
 base_value = 2

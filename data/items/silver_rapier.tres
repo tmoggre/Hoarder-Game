@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_k7ipr"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_twea5"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_m2d51"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_vmep8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attbf"]
+atlas = ExtResource("1_k7ipr")
+region = Rect2(1344, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_u5xk5"]
+script = ExtResource("4_vmep8")
+damage = 9.0
+cooldown = 0.28
+knockback = 80.0
+arc_degrees = 70.0
+reach = 26.0
+
+[resource]
+script = ExtResource("3_m2d51")
+id = &"silver_rapier"
+display_name = "Silver Rapier"
+description = "Fast and narrow. 9 damage."
+icon = SubResource("AtlasTexture_attbf")
+category = 3
+rarity = 2
+base_value = 140
+weapon = SubResource("Resource_u5xk5")

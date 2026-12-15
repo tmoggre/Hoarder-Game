@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_yqe4n"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_dk11e"]
+
+[sub_resource type="Resource" id="Resource_eq71j"]
+script = ExtResource("1_yqe4n")
+item_id = &"iron_ore"
+weight = 5.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_emxw3"]
+script = ExtResource("1_yqe4n")
+item_id = &"copper_ore"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_rgpyb"]
+script = ExtResource("1_yqe4n")
+item_id = &"coal"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_v7jg2"]
+script = ExtResource("1_yqe4n")
+item_id = &"silver_ore"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_4hlph"]
+script = ExtResource("1_yqe4n")
+item_id = &"crystal_shard"
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_ocwyf"]
+script = ExtResource("1_yqe4n")
+item_id = &"flint"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_65pbc"]
+script = ExtResource("1_yqe4n")
+item_id = &"gold_nugget"
+weight = 0.6
+
+[sub_resource type="Resource" id="Resource_ksrm0"]
+script = ExtResource("1_yqe4n")
+item_id = &"fossil"
+weight = 0.6
+
+[sub_resource type="Resource" id="Resource_6t7tm"]
+script = ExtResource("1_yqe4n")
+item_id = &"silver_goblet"
+weight = 0.3
+
+[sub_resource type="Resource" id="Resource_7hbyy"]
+script = ExtResource("1_yqe4n")
+item_id = &"jade_figurine"
+weight = 0.2
+
+[sub_resource type="Resource" id="Resource_vn6so"]
+script = ExtResource("1_yqe4n")
+item_id = &"meteorite_fragment"
+weight = 0.08
+
+[resource]
+script = ExtResource("2_dk11e")
+id = &"forage_eastern_hills"
+entries = Array[ExtResource("1_yqe4n")]([SubResource("Resource_eq71j"), SubResource("Resource_emxw3"), SubResource("Resource_rgpyb"), SubResource("Resource_v7jg2"), SubResource("Resource_4hlph"), SubResource("Resource_ocwyf"), SubResource("Resource_65pbc"), SubResource("Resource_ksrm0"), SubResource("Resource_6t7tm"), SubResource("Resource_7hbyy"), SubResource("Resource_vn6so")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_8semn"]
+
+[resource]
+script = ExtResource("1_8semn")
+id = &"stick"
+pattern = Array[Dictionary]([{
+"count": 2,
+"item_id": &"plank"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+shaped = false
+output_id = &"stick"
+output_count = 4

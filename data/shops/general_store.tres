@@ -37,11 +37,35 @@ script = ExtResource("2_iac7g")
 item_id = &"minnow"
 restock_hours = 6
 
+[sub_resource type="Resource" id="Resource_41vot"]
+script = ExtResource("2_iac7g")
+item_id = &"plant_fiber"
+count = 40
+restock_hours = 6
+
+[sub_resource type="Resource" id="Resource_iac7g"]
+script = ExtResource("2_iac7g")
+item_id = &"coal"
+count = 30
+restock_hours = 6
+
+[sub_resource type="Resource" id="Resource_aitru"]
+script = ExtResource("2_iac7g")
+item_id = &"sand"
+count = 30
+restock_hours = 6
+
+[sub_resource type="Resource" id="Resource_bymqa"]
+script = ExtResource("2_iac7g")
+item_id = &"clay"
+count = 30
+restock_hours = 6
+
 [resource]
 script = ExtResource("1_41vot")
 id = &"general_store"
 display_name = "Pip's General Store"
-stock = Array[ExtResource("2_iac7g")]([SubResource("Resource_t0k2w"), SubResource("Resource_x45wp"), SubResource("Resource_ujkte"), SubResource("Resource_5itjm"), SubResource("Resource_3nb23"), SubResource("Resource_nmlny")])
+stock = Array[ExtResource("2_iac7g")]([SubResource("Resource_t0k2w"), SubResource("Resource_x45wp"), SubResource("Resource_ujkte"), SubResource("Resource_5itjm"), SubResource("Resource_3nb23"), SubResource("Resource_nmlny"), SubResource("Resource_41vot"), SubResource("Resource_iac7g"), SubResource("Resource_aitru"), SubResource("Resource_bymqa")])
 category_multipliers = Dictionary[int, float]({
 0: 1.2
 })

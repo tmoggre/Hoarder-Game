@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_kkv5l"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_dgtt5"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_itqot"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l727h"]
+atlas = ExtResource("1_kkv5l")
+region = Rect2(1424, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_d4iad"]
+script = ExtResource("2_dgtt5")
+stat = &"defense"
+value = 6.0
+
+[resource]
+script = ExtResource("3_itqot")
+id = &"steel_greaves"
+display_name = "Steel Greaves"
+description = "Steel leg guards."
+icon = SubResource("AtlasTexture_l727h")
+category = 7
+rarity = 2
+base_value = 1060
+modifiers = Array[ExtResource("2_dgtt5")]([SubResource("Resource_d4iad")])

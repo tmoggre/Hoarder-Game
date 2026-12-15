@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_rvhdb"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_hak6l"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_2bmqa"]
+
+[sub_resource type="Resource" id="Resource_yw1jn"]
+script = ExtResource("2_hak6l")
+money = 300
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"glass"
+}, {
+"count": 10,
+"item_id": &"herb"
+}])
+
+[sub_resource type="Resource" id="Resource_5gs1b"]
+script = ExtResource("1_rvhdb")
+cost = SubResource("Resource_yw1jn")
+unlock_station = &"alchemy_table"
+
+[resource]
+script = ExtResource("3_2bmqa")
+id = &"alchemy_table"
+display_name = "Alchemy Table"
+description = "Glue, pastes and stronger potions."
+sort_order = 2
+levels = Array[ExtResource("1_rvhdb")]([SubResource("Resource_5gs1b")])

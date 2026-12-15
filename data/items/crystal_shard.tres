@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_jroea"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0fa5u"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_abkkr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbw6w"]
+atlas = ExtResource("1_jroea")
+region = Rect2(672, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_abkkr")
+id = &"crystal_shard"
+display_name = "Crystal Shard"
+description = "Hums faintly in the light."
+icon = SubResource("AtlasTexture_dbw6w")
+rarity = 1
+base_value = 15

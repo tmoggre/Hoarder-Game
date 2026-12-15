@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_ceglj"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_4dobs"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_8xukv"]
+
+[sub_resource type="Resource" id="Resource_t5i72"]
+script = ExtResource("2_4dobs")
+money = 600
+materials = Array[Dictionary]([{
+"count": 30,
+"item_id": &"plank"
+}, {
+"count": 6,
+"item_id": &"iron_ingot"
+}, {
+"count": 4,
+"item_id": &"copper_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_y08fh"]
+script = ExtResource("1_ceglj")
+cost = SubResource("Resource_t5i72")
+unlock_station = &"workshop"
+
+[resource]
+script = ExtResource("3_8xukv")
+id = &"workshop"
+display_name = "Workshop"
+description = "Gears, springs, circuits, lenses and fine machines."
+sort_order = 3
+levels = Array[ExtResource("1_ceglj")]([SubResource("Resource_y08fh")])

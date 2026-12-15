@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hoarder Game"
-run/main_scene="res://scenes/world/overworld.tscn"
+run/main_scene="res://scenes/base/base.tscn"
 config/features=PackedStringArray("4.8")
 
 [autoload]
@@ -26,7 +26,9 @@ WorldTime="*res://autoload/world_time.gd"
 ShopDB="*res://autoload/shop_db.gd"
 QuestManager="*res://autoload/quest_manager.gd"
 GameState="*res://autoload/game_state.gd"
+BaseManager="*res://autoload/base_manager.gd"
 SaveManager="*res://autoload/save_manager.gd"
+Leaderboard="*res://autoload/leaderboard.gd"
 
 [display]
 
