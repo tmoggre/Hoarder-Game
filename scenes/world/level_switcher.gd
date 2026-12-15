@@ -90,6 +90,12 @@ func exit_level(teleport: bool = true) -> void:
 		if bounds.has_area():
 			player.set_camera_limits(bounds)
 		player.get_node(^"Camera2D").reset_smoothing()
+	# Items dropped on death down there come up with the players, so they are not lost.
+	for node: Node in get_tree().get_nodes_in_group(DeathBag.GROUP):
+		var bag: Node2D = node as Node2D
+		if bag != null and current_level.is_ancestor_of(bag):
+			bag.reparent(world_entities)
+			bag.global_position = return_position
 	level_parent.remove_child(current_level)
 	current_level.queue_free()
 	current_level = null

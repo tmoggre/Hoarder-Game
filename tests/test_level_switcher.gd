@@ -97,3 +97,14 @@ func test_save_underwater_stores_the_overworld_position_and_load_leaves() -> voi
 	await wait_frames(2)
 	assert_false(switcher.in_level())
 	assert_eq(player.get_parent(), entities)
+
+
+func test_death_bag_dropped_underwater_comes_back_up() -> void:
+	await switcher.enter_level(GROTTO, Vector2(500, 400))
+	var stacks: Array[ItemStack] = [ItemStack.new(&"wood", 3)]
+	var bag: DeathBag = DeathBag.spawn(switcher.current_level.call(&"entities"), Vector2(200, 200), stacks)
+	switcher.exit_level(false)
+	await wait_frames(2)
+	assert_true(is_instance_valid(bag) and not bag.is_queued_for_deletion())
+	assert_eq(bag.get_parent(), entities)
+	assert_eq(bag.global_position, Vector2(500, 400))
