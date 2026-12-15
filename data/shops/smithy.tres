@@ -54,11 +54,25 @@ script = ExtResource("2_pupmp")
 item_id = &"silver_ore"
 count = 6
 
+[sub_resource type="Resource" id="Resource_1k70e"]
+script = ExtResource("2_pupmp")
+item_id = &"steel_ingot"
+count = 6
+restock_hours = 24
+min_tier = 3
+
+[sub_resource type="Resource" id="Resource_oj78j"]
+script = ExtResource("2_pupmp")
+item_id = &"steel_sword"
+count = 1
+restock_hours = 48
+min_tier = 4
+
 [resource]
 script = ExtResource("1_dfvwa")
 id = &"smithy"
 display_name = "Brann's Smithy"
-stock = Array[ExtResource("2_pupmp")]([SubResource("Resource_cn43n"), SubResource("Resource_0uyak"), SubResource("Resource_5vy27"), SubResource("Resource_crnvq"), SubResource("Resource_v860m"), SubResource("Resource_35q5b"), SubResource("Resource_dfvwa"), SubResource("Resource_pupmp"), SubResource("Resource_ncy0c")])
+stock = Array[ExtResource("2_pupmp")]([SubResource("Resource_cn43n"), SubResource("Resource_0uyak"), SubResource("Resource_5vy27"), SubResource("Resource_crnvq"), SubResource("Resource_v860m"), SubResource("Resource_35q5b"), SubResource("Resource_dfvwa"), SubResource("Resource_pupmp"), SubResource("Resource_ncy0c"), SubResource("Resource_1k70e"), SubResource("Resource_oj78j")])
 category_multipliers = Dictionary[int, float]({
 3: 1.6,
 4: 1.6,

@@ -15,3 +15,4 @@ display_name = "Pip"
 dialogue = SubResource("Resource_wuj6g")
 shop_id = &"general_store"
 tint = Color(1.2, 1, 0.6, 1)
+faction_id = &"merchants"

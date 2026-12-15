@@ -17,6 +17,7 @@ Scripts run from the command line with Godot. Run them from the repository root.
 | `build_world_content.tscn` | Wrote the phase 5 content: fish, sea loot and quest-only items, underwater enemies, loot tables, shops, NPCs with dialogue, quests and activities. Runs as a scene. Re-running overwrites them, so edit the `.tres` files instead. |
 | `import_items.tscn` | **Phase 6: the item pipeline.** Items and recipes now live in `data_source/items.csv` and `data_source/recipes.csv` (column formats are documented at the top of `scripts/systems/content_csv.gd`). Edit the CSVs, then run this to regenerate `data/items/*.tres` and `data/recipes/*.tres`. `-- --check` exits with 1 if the `.tres` files are out of date (CI runs it, and `test_content_csv.gd` checks the same); `-- --export` rewrites the CSVs from the `.tres` files. New items need an icon column in `items.png`: add the id to `ICONS` (and a `SHAPES` entry or a `_draw_<id>` function) in `generate_item_icons.gd`. |
 | `build_base_content.tscn` | Wrote the phase 6 content: base config, base upgrade tracks, leaderboard rules, regions with forage loot tables, and new raw materials in enemy loot, chests and shops. Edit the `.tres` files afterwards. |
+| `build_faction_content.tscn` | Wrote the phase 7 content: factions and reputation rules (`data/factions/`), the economy config, supply sources and sinks (`data/economy/`), world events (`data/world_events/`), the mine and supplier quests, faction ids on NPCs and enemies, reputation rewards on quests and reputation-locked shop stock. Edit the `.tres` files afterwards. |
 | `build_base.tscn` | Builds `scenes/base/base.tscn` (room, chests, stations, board, gate, menus). Re-running overwrites it. |
 | `build_overworld.tscn` | Builds the world from the tables in `build_overworld.gd`: the 12 chunk scenes in `scenes/world/chunks/`, the underwater level `scenes/world/underwater/sunken_grotto.tscn`, the map `data/world/overworld_map.tres` (overview image and markers) and `scenes/world/overworld.tscn`. Re-running overwrites them. |
 
@@ -39,6 +40,7 @@ godot --headless --path . res://tools/build_overworld.tscn
 godot --headless --path . res://tools/import_items.tscn
 godot --headless --path . res://tools/build_base_content.tscn
 godot --headless --path . res://tools/build_base.tscn
+godot --headless --path . res://tools/build_faction_content.tscn
 ```
 
 Scripts run with `--script` cannot use the autoloads (`ItemDB`, `Events`, ...), so they must not reference classes that do, such as `Player` or `Enemy`. That is why `ItemData.ability` is typed as `Resource`.

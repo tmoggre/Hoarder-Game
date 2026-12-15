@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_wt733"]
+
+[resource]
+script = ExtResource("1_wt733")
+id = &"lumber_camp"
+display_name = "Woodcutters' camp"
+item_id = &"wood"
+per_hour = 4.0

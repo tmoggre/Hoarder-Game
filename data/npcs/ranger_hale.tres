@@ -14,3 +14,4 @@ id = &"ranger_hale"
 display_name = "Ranger Hale"
 dialogue = SubResource("Resource_xullb")
 tint = Color(0.6, 1.2, 0.6, 1)
+faction_id = &"merchants"

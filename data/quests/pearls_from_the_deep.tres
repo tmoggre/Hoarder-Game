@@ -26,4 +26,7 @@ reward_items = Array[Dictionary]([{
 "count": 1,
 "item_id": &"tidecaller_ring"
 }])
+reward_reputation = Dictionary[StringName, float]({
+&"merchants": 10.0
+})
 completion_text = "Real pearls! Here, this ring belonged to my mother."

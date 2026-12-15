@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySink" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_sink.gd" id="1_dshbr"]
+
+[resource]
+script = ExtResource("1_dshbr")
+id = &"fish_suppers"
+display_name = "Fish suppers (minnows)"
+item_id = &"minnow"
+per_hour = 3.0

@@ -14,3 +14,4 @@ id = &"mayor_odette"
 display_name = "Mayor Odette"
 dialogue = SubResource("Resource_f6lcn")
 tint = Color(1.3, 0.8, 1.2, 1)
+faction_id = &"merchants"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/factions/faction_data.gd" id="1_n43ek"]
+
+[resource]
+script = ExtResource("1_n43ek")
+id = &"ironhand"
+display_name = "Ironhand Miners"
+description = "Work the iron mine in the eastern hills and run the smithy. Their guards leave you alone unless you cross them."
+regions = Array[StringName]([&"eastern_hills"])
+shops = Array[StringName]([&"smithy"])
+allies = Array[StringName]([&"merchants"])
+enemies = Array[StringName]([&"bandits"])
+monopoly_items = Array[StringName]([&"iron_ingot", &"steel_ingot"])
+color = Color(0.7882353, 0.627451, 0.47843137, 1)

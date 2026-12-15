@@ -11,9 +11,9 @@ region = Rect2(0, 32, 32, 16)
 [resource]
 script = ExtResource("2_hpngl")
 id = &"shooter_t1"
-display_name = "Shooter"
+display_name = "Bandit Shooter"
 behavior = 1
-faction_id = &"wild"
+faction_id = &"bandits"
 max_hp = 20
 damage = 6.0
 knockback = 60.0

@@ -22,4 +22,7 @@ reward_items = Array[Dictionary]([{
 "count": 1,
 "item_id": &"hunters_badge"
 }])
+reward_reputation = Dictionary[StringName, float]({
+&"merchants": 5.0
+})
 completion_text = "Good hunting. Wear this badge with pride."

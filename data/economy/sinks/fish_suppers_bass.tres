@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SupplySink" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_sink.gd" id="1_dy6en"]
+
+[resource]
+script = ExtResource("1_dy6en")
+id = &"fish_suppers_bass"
+display_name = "Fish suppers (bass)"
+item_id = &"bass"

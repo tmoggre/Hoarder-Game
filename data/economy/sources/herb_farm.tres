@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_omsj8"]
+
+[resource]
+script = ExtResource("1_omsj8")
+id = &"herb_farm"
+display_name = "Farmland herb gardens"
+item_id = &"herb"
+per_hour = 2.0

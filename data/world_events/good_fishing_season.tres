@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WorldEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_effect.gd" id="1_6v76g"]
+[ext_resource type="Script" path="res://scripts/resources/economy/production_multiplier_effect.gd" id="2_ou2c7"]
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_data.gd" id="3_45ofp"]
+
+[sub_resource type="Resource" id="Resource_epqy2"]
+script = ExtResource("2_ou2c7")
+item_id = &"minnow"
+days = 2.0
+
+[sub_resource type="Resource" id="Resource_oh83w"]
+script = ExtResource("2_ou2c7")
+item_id = &"bass"
+days = 2.0
+
+[resource]
+script = ExtResource("3_45ofp")
+id = &"good_fishing_season"
+display_name = "Good fishing season"
+message = "The fish are biting: the lake fishery catches twice as much for two days."
+effects = Array[ExtResource("1_6v76g")]([SubResource("Resource_epqy2"), SubResource("Resource_oh83w")])
+repeatable = true

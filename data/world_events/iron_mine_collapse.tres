@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WorldEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_effect.gd" id="1_mtjtr"]
+[ext_resource type="Script" path="res://scripts/resources/economy/disable_source_effect.gd" id="2_1yn4o"]
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_data.gd" id="3_th33f"]
+
+[sub_resource type="Resource" id="Resource_dp80k"]
+script = ExtResource("2_1yn4o")
+source_id = &"iron_mine"
+
+[sub_resource type="Resource" id="Resource_605bk"]
+script = ExtResource("2_1yn4o")
+source_id = &"iron_smelter"
+
+[resource]
+script = ExtResource("3_th33f")
+id = &"iron_mine_collapse"
+display_name = "The iron mine collapses"
+message = "A blast shakes the eastern hills. The iron mine has collapsed: iron will get scarce."
+effects = Array[ExtResource("1_mtjtr")]([SubResource("Resource_dp80k"), SubResource("Resource_605bk")])

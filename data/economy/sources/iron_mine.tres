@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_5pe6e"]
+
+[resource]
+script = ExtResource("1_5pe6e")
+id = &"iron_mine"
+display_name = "Ironhand iron mine"
+item_id = &"iron_ore"
+per_hour = 2.5

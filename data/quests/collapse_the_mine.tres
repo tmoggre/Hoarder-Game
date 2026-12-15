@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_eg67t"]
+[ext_resource type="Script" path="res://scripts/resources/quests/gather_objective.gd" id="2_yy8ls"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_x4l6m"]
+
+[sub_resource type="Resource" id="Resource_m2mua"]
+script = ExtResource("2_yy8ls")
+item_id = &"coal"
+count = 6
+
+[sub_resource type="Resource" id="Resource_hpdvm"]
+script = ExtResource("2_yy8ls")
+item_id = &"flint"
+count = 3
+
+[sub_resource type="Resource" id="Resource_bau8p"]
+script = ExtResource("2_yy8ls")
+item_id = &"rope"
+count = 2
+
+[resource]
+script = ExtResource("3_x4l6m")
+id = &"collapse_the_mine"
+display_name = "Collapse the Old Mine"
+description = "The Ironhand mine is poisoning the woods' streams. Bring me what I need for a blasting charge and I will bring the tunnels down."
+giver_npc_id = &"ranger_hale"
+objectives = Array[ExtResource("1_eg67t")]([SubResource("Resource_m2mua"), SubResource("Resource_hpdvm"), SubResource("Resource_bau8p")])
+reward_money = 250
+reward_reputation = Dictionary[StringName, float]({
+&"ironhand": -25.0,
+&"merchants": 10.0
+})
+world_event_id = &"iron_mine_collapse"
+completion_text = "Stand back... There. That mine will not dig again. Iron will be dear for a while."

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_jocha"]
+[ext_resource type="Script" path="res://scripts/resources/quests/gather_objective.gd" id="2_6wwwj"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_b40hr"]
+
+[sub_resource type="Resource" id="Resource_5445r"]
+script = ExtResource("2_6wwwj")
+item_id = &"copper_ore"
+count = 12
+
+[sub_resource type="Resource" id="Resource_2n8an"]
+script = ExtResource("2_6wwwj")
+item_id = &"coal"
+count = 6
+
+[resource]
+script = ExtResource("3_b40hr")
+id = &"a_new_supplier"
+display_name = "A New Supplier"
+description = "The Ironhand charge what they like for iron. Bring me copper ore and coal to pay a supplier from the coast, and I will stock iron myself."
+giver_npc_id = &"pip"
+objectives = Array[ExtResource("1_jocha")]([SubResource("Resource_5445r"), SubResource("Resource_2n8an")])
+reward_money = 120
+reward_reputation = Dictionary[StringName, float]({
+&"ironhand": -10.0,
+&"merchants": 5.0
+})
+world_event_id = &"general_store_iron"
+completion_text = "Iron ingots on my own shelves! The Ironhand won't like it."
