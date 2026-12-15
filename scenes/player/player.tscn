@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/components/stats.gd" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/components/state_machine.gd" id="4_sm"]
+[ext_resource type="Script" path="res://scenes/player/states/idle_state.gd" id="5_idle"]
+[ext_resource type="Script" path="res://scenes/player/states/walk_state.gd" id="6_walk"]
+[ext_resource type="Script" path="res://scenes/player/states/sprint_state.gd" id="7_sprint"]
+[ext_resource type="Script" path="res://scenes/player/states/dash_state.gd" id="8_dash"]
+[ext_resource type="Script" path="res://scenes/player/states/swim_state.gd" id="9_swim"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(8, 5)
+
+[node name="Player" type="CharacterBody2D" groups=["players"]]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -11)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -8)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("3_stats")
+base_values = Dictionary[StringName, float]({
+&"max_stamina": 100.0,
+&"move_speed": 80.0,
+&"sprint_multiplier": 1.6,
+&"stamina_regen": 25.0,
+&"swim_speed": 50.0
+})
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("5_idle")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("6_walk")
+
+[node name="Sprint" type="Node" parent="StateMachine"]
+script = ExtResource("7_sprint")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("8_dash")
+
+[node name="Swim" type="Node" parent="StateMachine"]
+script = ExtResource("9_swim")
