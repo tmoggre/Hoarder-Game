@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_7e8eg"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_0rh5q"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_r17ky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vmtr"]
+atlas = ExtResource("1_7e8eg")
+region = Rect2(256, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_r17ky")
+id = &"gold_nugget"
+display_name = "Gold Nugget"
+description = "Worth a lot. Keep it."
+icon = SubResource("AtlasTexture_5vmtr")
+category = 11
+rarity = 2
+base_value = 200

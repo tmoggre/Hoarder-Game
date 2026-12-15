@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.8")
 
 Events="*res://autoload/events.gd"
 InputDevice="*res://autoload/input_device.gd"
+ItemDB="*res://autoload/item_db.gd"
+RecipeBook="*res://autoload/recipe_book.gd"
+GameState="*res://autoload/game_state.gd"
+SaveManager="*res://autoload/save_manager.gd"
 
 [display]
 

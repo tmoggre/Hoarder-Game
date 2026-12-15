@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_owhq0"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_5pt56"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_4e1qy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg2v5"]
+atlas = ExtResource("1_owhq0")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_kksnv"]
+script = ExtResource("2_5pt56")
+stat = &"defense"
+value = 2.0
+
+[resource]
+script = ExtResource("3_4e1qy")
+id = &"leather_legs"
+display_name = "Leather Pants"
+description = "Light leg armor."
+icon = SubResource("AtlasTexture_pg2v5")
+category = 7
+base_value = 30
+modifiers = Array[ExtResource("2_5pt56")]([SubResource("Resource_kksnv")])

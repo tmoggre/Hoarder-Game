@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_8uchs"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_sylbr"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_qaoec"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lugnw"]
+atlas = ExtResource("1_8uchs")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_rpwec"]
+script = ExtResource("2_sylbr")
+stat = &"defense"
+value = 1.0
+
+[sub_resource type="Resource" id="Resource_4jh42"]
+script = ExtResource("2_sylbr")
+stat = &"move_speed"
+kind = 1
+value = 0.05
+
+[resource]
+script = ExtResource("3_qaoec")
+id = &"leather_boots"
+display_name = "Leather Boots"
+description = "Light and quick."
+icon = SubResource("AtlasTexture_lugnw")
+category = 8
+base_value = 30
+modifiers = Array[ExtResource("2_sylbr")]([SubResource("Resource_rpwec"), SubResource("Resource_4jh42")])

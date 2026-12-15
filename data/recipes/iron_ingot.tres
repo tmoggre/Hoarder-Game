@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_mi06s"]
+
+[resource]
+script = ExtResource("1_mi06s")
+id = &"iron_ingot"
+pattern = Array[Dictionary]([{
+"count": 5,
+"item_id": &"iron_ore"
+}, {}, {}, {}, {}, {}, {}, {}, {}])
+output_id = &"iron_ingot"

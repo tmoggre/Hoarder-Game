@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_am6s0"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_1hbpy"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_xrale"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41ps2"]
+atlas = ExtResource("1_am6s0")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_xrale")
+id = &"stone"
+display_name = "Stone"
+description = "Plain stone."
+icon = SubResource("AtlasTexture_41ps2")
+base_value = 1

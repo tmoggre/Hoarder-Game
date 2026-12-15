@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_bplht"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_fr2ra"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_582sm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5551"]
+atlas = ExtResource("1_bplht")
+region = Rect2(240, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_582sm")
+id = &"old_map"
+display_name = "Old Map"
+description = "Someone in town may want this."
+icon = SubResource("AtlasTexture_s5551")
+category = 10
+rarity = 2
