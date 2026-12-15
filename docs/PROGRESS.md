@@ -1,5 +1,37 @@
 # Progress
 
+## Phase 3: Combat and accessories — done (awaiting owner's manual checks)
+- Built:
+  - Damage components: `Health` (HP, 0.5 s invincibility after a hit on the player, `dodging` flag set by the dash), `Hurtbox` (applies `DamageMath` with defense from `Stats`), `Hitbox` (each hurtbox hit once per activation, optional re-hit interval and target limit), `HitFlash`, `HitInfo`, `CollisionLayers`. Damage formula `max(1, round(attack * 100 / (100 + defense)))` in `DamageMath`, with crits (`crit_chance`, x2) and knockback resistance.
+  - Aiming: `Player.get_aim_direction()` uses `AimMath.aim_direction()`: toward the mouse cursor with keyboard and mouse, the right stick on a controller, the facing direction when the stick is centered. Melee and ranged both use it, and facing follows the aim while attacking.
+  - Player states `Attack`, `Hurt` (knockback) and `Dead`. Holding `attack` keeps attacking with the held weapon.
+  - Melee: `WeaponData` on the item (`damage`, `cooldown`, `arc_degrees`, `reach`, `knockback`, `active_time`). The swing is a round hitbox filtered to the arc (`AimMath.in_arc`), with a slash effect. Iron Sword: 8 damage, 0.4 s, 110°.
+  - Ranged: `scenes/projectiles/projectile.tscn` (`speed`, `range`, `pierce`), takes one `ammo_id` from the ammo slots per shot; with none it plays a click and does not fire. Controller aim assist bends shots up to 10° toward the nearest enemy in a 40° cone. Wooden Bow: 7 damage, arrows.
+  - While held, a weapon's `damage` is added to `melee_damage` or `ranged_damage` with source `held`, so percent bonuses and upgrades scale it and the stats panel shows it.
+  - Enemies: `EnemyData`, `scenes/enemies/enemy.tscn` with Idle (wander), Chase, Attack (windup flash, hit or shot, recovery), Hurt (stagger) and Dead states, targeting the nearest living player. 4 types (brute, runner, shooter, tank) in 3 tiers each (`data/enemies/`), HP and damage rising per tier. Tier label and HP bar over each enemy. `Events.enemy_killed` credits the player who landed the last hit, also with projectiles. `EnemySpawner` respawns after a kill.
+  - Loot: `LootTable` (`entries` with weight/min/max, `nothing_weight`, `guaranteed`) and `LootEntry`; enemies roll `loot_rolls` times (their tier) and drop pickups.
+  - Accessories: `ItemData.ability` (an `AccessoryAbility` resource, one copy per equipped item) with hooks `on_hit`, `on_kill`, `on_dash`, `on_damaged`, `on_enter_water`, `on_tick`. Six accessories: Lucky Charm (+15% crit), Vampire Fang (heal 6 per kill), Ember Anklet (burning dash trail), Swim Fins (+50% swim speed), Quiver Clasp (20% chance not to use ammo, new stat `ammo_save_chance`), Thorn Bracelet (+2 defense, reflects 40% of damage taken).
+  - Death: carried items except weapons, armor and accessories go into a `DeathBag` at the death position; equipment is kept. Respawn after 1.5 s at the first node in group `player_spawn` (or the starting position) with full HP. The bag lasts 5 minutes of play time (pauses with the game), shows its countdown over itself and on the HUD, gives everything back on `interact` (leftovers stay), and is saved with the game. Players now have an `InteractArea` and `Interactable` base class for later NPCs and doors.
+  - Health potion: select it and attack to drink (heals 40, not used at full HP).
+  - HUD: health bar with numbers and the dropped-items countdown.
+  - `scenes/world/test_arena.tscn`: spawners for every type (columns: brute, runner, shooter, tank) and tier (rows: tier 1 nearest the spawn, tier 3 farthest), walls with gaps between tiers, a pond, and the weapons, arrows, potions, armor and all six accessories next to the spawn point.
+  - Saves: player HP and death bags.
+  - Tests: damage formula, aiming and aim assist, loot distribution (10,000 rolls within 2%), death drop (weapons, armor and accessories kept), health, hitboxes and projectiles, player combat with simulated controller input (melee arc, ranged ammo, no ammo, ammo saver, dash dodge, knockback, potion, death, bag recovery and expiry), enemies (chase and hit, shoot, stagger, kill credit, loot, respawn), accessories and every hook, content checks, death bag save round trip. 207 tests pass headless.
+- Deviations from the guide:
+  - Branch is `claude/project-thread-gwm569` instead of `phase-3/...`, because the session could only push to that branch.
+  - `AccessoryAbility` is a `Resource` (not a `Script`), so each item's `.tres` can tune its numbers; the player duplicates it per equipped item. `ItemData.ability` is typed `Resource` with an `AccessoryAbility` hint, so the `--script` tools still compile (see `tools/README.md`).
+  - `on_damaged` also gets the attacker, for thorns. The ammo saver is a stat (`ammo_save_chance`) rather than an ability, since firing has no hook.
+  - Enemies have no invincibility frames (`Health.invincibility_time` is 0 on enemies, 0.5 on the player), so fast weapons are not capped; each swing or shot still hits an enemy at most once.
+  - Hits stagger enemies only outside their attack, and tanks (85% knockback resistance) never stagger, so enemies cannot be stun-locked.
+  - Attacking is only possible on land (not while swimming).
+  - The `test_item_content` item count bound went from 10..20 to 10..60 because there are now 22 items.
+  - The map marker for the death bag waits for the map in phase 5.
+- Known issues:
+  - Placeholder art and sound; only the dry-fire click has a sound.
+  - Enemies walk straight at their target with no pathfinding, so walls can block them.
+  - The arena's main scene is still the phase 1 test map; open `scenes/world/test_arena.tscn` and press F6 to fight.
+- PR: (see the pull request for this branch)
+
 ## Phase 2: Inventory, crafting and equipment — done (awaiting owner's manual checks)
 - Built:
   - `StatModifier` resource and the section 5.3 formula in `StatBlock` (`RefCounted`), wrapped by the `Stats` component (`add_modifier`, `remove_modifiers_from`, `replace_source`). All 11 stat names have base values on the player.
