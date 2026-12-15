@@ -3,23 +3,26 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_fe1x0"]
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_s3sab"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_1adq7"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_s3sab"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qnia6"]
 atlas = ExtResource("1_fe1x0")
 region = Rect2(128, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_c48jb"]
-script = ExtResource("2_s3sab")
-stat = &"melee_damage"
-value = 8.0
+[sub_resource type="Resource" id="Resource_s3sab"]
+script = ExtResource("4_s3sab")
+damage = 8.0
+cooldown = 0.4
+knockback = 140.0
+arc_degrees = 110.0
 
 [resource]
 script = ExtResource("3_1adq7")
 id = &"iron_sword"
 display_name = "Iron Sword"
-description = "A sturdy blade."
+description = "A sturdy blade. 8 damage."
 icon = SubResource("AtlasTexture_qnia6")
 category = 3
 rarity = 1
 base_value = 120
-modifiers = Array[ExtResource("2_s3sab")]([SubResource("Resource_c48jb")])
+weapon = SubResource("Resource_s3sab")

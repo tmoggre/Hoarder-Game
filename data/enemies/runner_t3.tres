@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/runner.tres" id="1_j6esp"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_l32rv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_q5j1l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjpce"]
+atlas = ExtResource("3_q5j1l")
+region = Rect2(0, 16, 32, 16)
+
+[resource]
+script = ExtResource("2_l32rv")
+id = &"runner_t3"
+display_name = "Elite Runner"
+tier = 3
+faction_id = &"wild"
+max_hp = 55
+damage = 13.0
+defense = 1.0
+knockback = 80.0
+speed = 95.0
+detection_range = 130.0
+attack_range = 14.0
+attack_cooldown = 0.8
+attack_windup = 0.25
+attack_radius = 8.0
+loot_table = ExtResource("1_j6esp")
+loot_rolls = 3
+texture = SubResource("AtlasTexture_jjpce")
+tint = Color(1.4, 0.65, 0.6, 1)
+sprite_scale = 0.9
+body_radius = 4.0

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/shooter.tres" id="1_vbeqm"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_n61hg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_ertgc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0120"]
+atlas = ExtResource("3_ertgc")
+region = Rect2(0, 32, 32, 16)
+
+[resource]
+script = ExtResource("2_n61hg")
+id = &"shooter_t3"
+display_name = "Elite Shooter"
+behavior = 1
+tier = 3
+faction_id = &"wild"
+max_hp = 65
+damage = 16.0
+defense = 3.0
+knockback = 60.0
+knockback_resistance = 0.1
+speed = 40.0
+detection_range = 160.0
+attack_range = 120.0
+leash_range = 260.0
+attack_cooldown = 1.6
+attack_windup = 0.45
+attack_radius = 8.0
+projectile_speed = 170.0
+projectile_range = 200.0
+loot_table = ExtResource("1_vbeqm")
+loot_rolls = 3
+texture = SubResource("AtlasTexture_m0120")
+tint = Color(1.4, 0.65, 0.6, 1)

@@ -3,22 +3,27 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_1qp0d"]
 [ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_805d1"]
 [ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_85who"]
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="4_805d1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_li5rw"]
 atlas = ExtResource("1_1qp0d")
 region = Rect2(144, 0, 16, 16)
 
-[sub_resource type="Resource" id="Resource_t8wa7"]
-script = ExtResource("2_805d1")
-stat = &"ranged_damage"
-value = 5.0
+[sub_resource type="Resource" id="Resource_805d1"]
+script = ExtResource("4_805d1")
+damage = 7.0
+cooldown = 0.45
+knockback = 60.0
+projectile_speed = 260.0
+max_range = 220.0
+ammo_id = &"arrow"
 
 [resource]
 script = ExtResource("3_85who")
 id = &"wooden_bow"
 display_name = "Wooden Bow"
-description = "Shoots arrows."
+description = "Shoots arrows. 7 damage."
 icon = SubResource("AtlasTexture_li5rw")
 category = 4
 base_value = 60
-modifiers = Array[ExtResource("2_805d1")]([SubResource("Resource_t8wa7")])
+weapon = SubResource("Resource_805d1")

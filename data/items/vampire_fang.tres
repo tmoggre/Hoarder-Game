@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/abilities/life_steal_ability.gd" id="1_beyh2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="2_xbhh0"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="3_qclhu"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="4_amqbb"]
+
+[sub_resource type="Resource" id="Resource_beyh2"]
+script = ExtResource("1_beyh2")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbhh0"]
+atlas = ExtResource("2_xbhh0")
+region = Rect2(272, 0, 16, 16)
+
+[resource]
+script = ExtResource("4_amqbb")
+id = &"vampire_fang"
+display_name = "Vampire Fang"
+description = "Heal 6 HP for every kill."
+icon = SubResource("AtlasTexture_xbhh0")
+category = 9
+rarity = 2
+base_value = 180
+ability = SubResource("Resource_beyh2")

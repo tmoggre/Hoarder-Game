@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_u6ksd"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_fbxx3"]
+
+[sub_resource type="Resource" id="Resource_2rj7b"]
+script = ExtResource("1_u6ksd")
+item_id = &"iron_ore"
+weight = 4.0
+min_count = 2
+max_count = 5
+
+[sub_resource type="Resource" id="Resource_2vl6c"]
+script = ExtResource("1_u6ksd")
+item_id = &"iron_ingot"
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_55c24"]
+script = ExtResource("1_u6ksd")
+item_id = &"gold_nugget"
+
+[sub_resource type="Resource" id="Resource_xtdlv"]
+script = ExtResource("1_u6ksd")
+item_id = &"iron_ore"
+max_count = 2
+
+[resource]
+script = ExtResource("2_fbxx3")
+id = &"tank"
+entries = Array[ExtResource("1_u6ksd")]([SubResource("Resource_2rj7b"), SubResource("Resource_2vl6c"), SubResource("Resource_55c24")])
+nothing_weight = 1.0
+guaranteed = Array[ExtResource("1_u6ksd")]([SubResource("Resource_xtdlv")])

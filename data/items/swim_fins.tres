@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_o1d7j"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_v82vi"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_vrhkf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1d7j"]
+atlas = ExtResource("1_o1d7j")
+region = Rect2(304, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_v82vi"]
+script = ExtResource("2_v82vi")
+stat = &"swim_speed"
+kind = 1
+value = 0.5
+
+[resource]
+script = ExtResource("3_vrhkf")
+id = &"swim_fins"
+display_name = "Swim Fins"
+description = "+50% swim speed."
+icon = SubResource("AtlasTexture_o1d7j")
+category = 9
+rarity = 1
+base_value = 90
+modifiers = Array[ExtResource("2_v82vi")]([SubResource("Resource_v82vi")])

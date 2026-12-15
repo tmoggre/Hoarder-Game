@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_6lfa4"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_qeijo"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_ja1iw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lfa4"]
+atlas = ExtResource("1_6lfa4")
+region = Rect2(320, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_qeijo"]
+script = ExtResource("2_qeijo")
+stat = &"ammo_save_chance"
+value = 0.2
+
+[resource]
+script = ExtResource("3_ja1iw")
+id = &"quiver_clasp"
+display_name = "Quiver Clasp"
+description = "20% chance not to use ammo."
+icon = SubResource("AtlasTexture_6lfa4")
+category = 9
+rarity = 1
+base_value = 120
+modifiers = Array[ExtResource("2_qeijo")]([SubResource("Resource_qeijo")])

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/abilities/thorns_ability.gd" id="1_hsk35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="2_pkou8"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="3_4j1k3"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="4_jpdcn"]
+
+[sub_resource type="Resource" id="Resource_hsk35"]
+script = ExtResource("1_hsk35")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkou8"]
+atlas = ExtResource("2_pkou8")
+region = Rect2(336, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_4j1k3"]
+script = ExtResource("3_4j1k3")
+stat = &"defense"
+value = 2.0
+
+[resource]
+script = ExtResource("4_jpdcn")
+id = &"thorn_bracelet"
+display_name = "Thorn Bracelet"
+description = "+2 defense. Attackers take 40% of the damage they deal."
+icon = SubResource("AtlasTexture_pkou8")
+category = 9
+rarity = 2
+base_value = 160
+modifiers = Array[ExtResource("3_4j1k3")]([SubResource("Resource_4j1k3")])
+ability = SubResource("Resource_hsk35")

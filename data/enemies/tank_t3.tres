@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/tank.tres" id="1_jkso0"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_t35gf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_8qry6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ip8w"]
+atlas = ExtResource("3_8qry6")
+region = Rect2(0, 48, 32, 16)
+
+[resource]
+script = ExtResource("2_t35gf")
+id = &"tank_t3"
+display_name = "Elite Tank"
+tier = 3
+faction_id = &"wild"
+max_hp = 220
+damage = 30.0
+defense = 18.0
+knockback = 200.0
+knockback_resistance = 0.85
+speed = 28.0
+detection_range = 100.0
+attack_range = 22.0
+attack_cooldown = 1.8
+attack_windup = 0.6
+attack_radius = 13.0
+loot_table = ExtResource("1_jkso0")
+loot_rolls = 3
+texture = SubResource("AtlasTexture_5ip8w")
+tint = Color(1.4, 0.65, 0.6, 1)
+sprite_scale = 1.5
+body_radius = 7.0
