@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/dialogue_data.gd" id="1_xq630"]
+[ext_resource type="Script" path="res://scripts/resources/world/npc_data.gd" id="2_qh2qs"]
+
+[sub_resource type="Resource" id="Resource_hkl30"]
+script = ExtResource("1_xq630")
+id = &"fisher_wen"
+pages = Array[String](["Nothing like a quiet day on the dock.", "They say the whirlpool in the middle of the lake leads somewhere. Bring me pearls from down there."])
+
+[resource]
+script = ExtResource("2_qh2qs")
+id = &"fisher_wen"
+display_name = "Old Wen"
+dialogue = SubResource("Resource_hkl30")
+activity_id = &"fishing"
+tint = Color(0.8, 0.9, 1, 1)

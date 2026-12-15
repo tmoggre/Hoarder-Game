@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sea_creature.tres" id="1_1uplx"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_rf8lq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_egs06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbtod"]
+atlas = ExtResource("3_egs06")
+region = Rect2(0, 32, 32, 16)
+
+[resource]
+script = ExtResource("2_rf8lq")
+id = &"puffer_t1"
+display_name = "Puffer"
+behavior = 1
+faction_id = &"sea"
+max_hp = 18
+damage = 6.0
+knockback = 60.0
+knockback_resistance = 0.1
+speed = 40.0
+detection_range = 160.0
+attack_range = 120.0
+leash_range = 260.0
+attack_cooldown = 1.6
+attack_windup = 0.45
+attack_radius = 8.0
+projectile_speed = 130.0
+projectile_range = 200.0
+loot_table = ExtResource("1_1uplx")
+texture = SubResource("AtlasTexture_kbtod")
+tint = Color(1.5, 1.4, 0.5, 1)

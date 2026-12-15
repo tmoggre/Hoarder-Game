@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_al5kc"]
+[ext_resource type="Script" path="res://scripts/resources/quests/gather_objective.gd" id="2_o8r40"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_sw5qq"]
+
+[sub_resource type="Resource" id="Resource_vub75"]
+script = ExtResource("2_o8r40")
+item_id = &"wood"
+count = 20
+
+[sub_resource type="Resource" id="Resource_crf38"]
+script = ExtResource("2_o8r40")
+item_id = &"stone"
+count = 10
+
+[resource]
+script = ExtResource("3_sw5qq")
+id = &"stock_the_storehouse"
+display_name = "Stock the Storehouse"
+description = "Bring 20 wood and 10 stone for the town storehouse."
+giver_npc_id = &"mayor_odette"
+objectives = Array[ExtResource("1_al5kc")]([SubResource("Resource_vub75"), SubResource("Resource_crf38")])
+reward_money = 150
+reward_items = Array[Dictionary]([{
+"count": 1,
+"item_id": &"captains_compass"
+}])
+completion_text = "Splendid! Take my old compass, it served me well."

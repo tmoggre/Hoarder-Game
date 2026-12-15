@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/dialogue_data.gd" id="1_ye58o"]
+[ext_resource type="Script" path="res://scripts/resources/world/npc_data.gd" id="2_24cuk"]
+
+[sub_resource type="Resource" id="Resource_wuj6g"]
+script = ExtResource("1_ye58o")
+id = &"pip"
+pages = Array[String](["Welcome to Pip's! Wood, stone, arrows, the basics.", "I pay a bit extra for raw materials."])
+
+[resource]
+script = ExtResource("2_24cuk")
+id = &"pip"
+display_name = "Pip"
+dialogue = SubResource("Resource_wuj6g")
+shop_id = &"general_store"
+tint = Color(1.2, 1, 0.6, 1)

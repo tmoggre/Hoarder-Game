@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DeliveryActivity" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/delivery_activity.gd" id="1_bmoge"]
+
+[resource]
+script = ExtResource("1_bmoge")
+destination_marker_id = &"farm"
+time_limit = 50.0
+id = &"delivery_run"
+display_name = "Run a delivery"
+description = "Take a parcel to the farm north-west of town before the time runs out."
+scene_path = "res://scenes/minigames/delivery_minigame.tscn"
+cooldown_hours = 1

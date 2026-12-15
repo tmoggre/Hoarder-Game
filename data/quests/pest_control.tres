@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_8vxhr"]
+[ext_resource type="Script" path="res://scripts/resources/quests/kill_objective.gd" id="2_dx53a"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_1jp1m"]
+
+[sub_resource type="Resource" id="Resource_e60gk"]
+script = ExtResource("2_dx53a")
+enemy_ids = Array[StringName]([&"runner_t1", &"runner_t2"])
+target_name = "Runners"
+count = 3
+
+[resource]
+script = ExtResource("3_1jp1m")
+id = &"pest_control"
+display_name = "Pest Control"
+description = "Runners keep coming back. Defeat 3 more. (Repeatable)"
+giver_npc_id = &"ranger_hale"
+objectives = Array[ExtResource("1_8vxhr")]([SubResource("Resource_e60gk")])
+reward_money = 60
+repeatable = true
+requires_quest_id = &"thin_the_woods"
+completion_text = "Thanks. Come back any time."

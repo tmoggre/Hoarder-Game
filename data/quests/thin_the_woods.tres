@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_cxa8k"]
+[ext_resource type="Script" path="res://scripts/resources/quests/kill_objective.gd" id="2_ls1l0"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_h6e7t"]
+
+[sub_resource type="Resource" id="Resource_l4x58"]
+script = ExtResource("2_ls1l0")
+enemy_ids = Array[StringName]([&"brute_t1", &"runner_t1"])
+target_name = "Brutes or runners"
+count = 6
+
+[resource]
+script = ExtResource("3_h6e7t")
+id = &"thin_the_woods"
+display_name = "Thin the Woods"
+description = "Defeat 6 brutes or runners in the western woods."
+giver_npc_id = &"ranger_hale"
+objectives = Array[ExtResource("1_cxa8k")]([SubResource("Resource_l4x58")])
+reward_money = 120
+reward_items = Array[Dictionary]([{
+"count": 1,
+"item_id": &"hunters_badge"
+}])
+completion_text = "Good hunting. Wear this badge with pride."

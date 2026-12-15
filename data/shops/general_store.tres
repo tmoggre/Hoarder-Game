@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shop_data.gd" id="1_41vot"]
+[ext_resource type="Script" path="res://scripts/resources/shop_stock_entry.gd" id="2_iac7g"]
+
+[sub_resource type="Resource" id="Resource_t0k2w"]
+script = ExtResource("2_iac7g")
+item_id = &"wood"
+count = 50
+restock_hours = 6
+
+[sub_resource type="Resource" id="Resource_x45wp"]
+script = ExtResource("2_iac7g")
+item_id = &"stone"
+count = 50
+restock_hours = 6
+
+[sub_resource type="Resource" id="Resource_ujkte"]
+script = ExtResource("2_iac7g")
+item_id = &"herb"
+count = 20
+restock_hours = 8
+
+[sub_resource type="Resource" id="Resource_5itjm"]
+script = ExtResource("2_iac7g")
+item_id = &"arrow"
+count = 500
+restock_hours = 4
+
+[sub_resource type="Resource" id="Resource_3nb23"]
+script = ExtResource("2_iac7g")
+item_id = &"health_potion"
+count = 6
+
+[sub_resource type="Resource" id="Resource_nmlny"]
+script = ExtResource("2_iac7g")
+item_id = &"minnow"
+restock_hours = 6
+
+[resource]
+script = ExtResource("1_41vot")
+id = &"general_store"
+display_name = "Pip's General Store"
+stock = Array[ExtResource("2_iac7g")]([SubResource("Resource_t0k2w"), SubResource("Resource_x45wp"), SubResource("Resource_ujkte"), SubResource("Resource_5itjm"), SubResource("Resource_3nb23"), SubResource("Resource_nmlny")])
+category_multipliers = Dictionary[int, float]({
+0: 1.2
+})

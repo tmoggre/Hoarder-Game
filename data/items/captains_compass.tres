@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_sf8hl"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_3yioh"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_mcc4v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3j6o"]
+atlas = ExtResource("1_sf8hl")
+region = Rect2(448, 0, 16, 16)
+
+[sub_resource type="Resource" id="Resource_545i1"]
+script = ExtResource("2_3yioh")
+stat = &"move_speed"
+kind = 1
+value = 0.12
+
+[resource]
+script = ExtResource("3_mcc4v")
+id = &"captains_compass"
+display_name = "Captain's Compass"
+description = "Always points somewhere better. Quest reward."
+icon = SubResource("AtlasTexture_w3j6o")
+category = 9
+rarity = 3
+base_value = 400
+modifiers = Array[ExtResource("2_3yioh")]([SubResource("Resource_545i1")])
+quest_only = true

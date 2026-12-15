@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_23ggb"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_kbecx"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_nokyw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbxcn"]
+atlas = ExtResource("1_23ggb")
+region = Rect2(352, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_nokyw")
+id = &"minnow"
+display_name = "Minnow"
+description = "A small fish. Eat it for a little health."
+icon = SubResource("AtlasTexture_kbxcn")
+category = 1
+base_value = 6
+heal_amount = 8

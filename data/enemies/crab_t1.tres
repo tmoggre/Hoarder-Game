@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sea_creature.tres" id="1_jxope"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_0nsik"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_d2w3u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb5cd"]
+atlas = ExtResource("3_d2w3u")
+region = Rect2(0, 0, 32, 16)
+
+[resource]
+script = ExtResource("2_0nsik")
+id = &"crab_t1"
+display_name = "Crab"
+faction_id = &"sea"
+max_hp = 26
+damage = 7.0
+knockback = 140.0
+knockback_resistance = 0.2
+attack_windup = 0.4
+loot_table = ExtResource("1_jxope")
+texture = SubResource("AtlasTexture_vb5cd")
+tint = Color(1.5, 0.7, 0.45, 1)

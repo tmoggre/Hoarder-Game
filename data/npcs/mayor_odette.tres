@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/dialogue_data.gd" id="1_gsdl4"]
+[ext_resource type="Script" path="res://scripts/resources/world/npc_data.gd" id="2_wiaws"]
+
+[sub_resource type="Resource" id="Resource_f6lcn"]
+script = ExtResource("1_gsdl4")
+id = &"mayor_odette"
+pages = Array[String](["Ah, a new face! This town could use a hand.", "Our roads are full of monsters and our storehouse is empty."])
+
+[resource]
+script = ExtResource("2_wiaws")
+id = &"mayor_odette"
+display_name = "Mayor Odette"
+dialogue = SubResource("Resource_f6lcn")
+tint = Color(1.3, 0.8, 1.2, 1)

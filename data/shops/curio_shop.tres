@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shop_data.gd" id="1_7au4k"]
+[ext_resource type="Script" path="res://scripts/resources/shop_stock_entry.gd" id="2_qm8yx"]
+
+[sub_resource type="Resource" id="Resource_n118n"]
+script = ExtResource("2_qm8yx")
+item_id = &"lucky_charm"
+count = 1
+restock_hours = 48
+
+[sub_resource type="Resource" id="Resource_3ihdq"]
+script = ExtResource("2_qm8yx")
+item_id = &"swim_fins"
+count = 1
+restock_hours = 48
+
+[sub_resource type="Resource" id="Resource_ps6gi"]
+script = ExtResource("2_qm8yx")
+item_id = &"bass"
+count = 5
+restock_hours = 8
+
+[resource]
+script = ExtResource("1_7au4k")
+id = &"curio_shop"
+display_name = "Marina's Curios"
+stock = Array[ExtResource("2_qm8yx")]([SubResource("Resource_n118n"), SubResource("Resource_3ihdq"), SubResource("Resource_ps6gi")])
+category_multipliers = Dictionary[int, float]({
+1: 1.3,
+9: 1.4,
+11: 1.6
+})

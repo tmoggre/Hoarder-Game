@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_gsm8q"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_llfwv"]
+
+[sub_resource type="Resource" id="Resource_img6i"]
+script = ExtResource("1_gsm8q")
+item_id = &"iron_ingot"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_6rtpm"]
+script = ExtResource("1_gsm8q")
+item_id = &"gold_nugget"
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_rq0hs"]
+script = ExtResource("1_gsm8q")
+item_id = &"health_potion"
+weight = 2.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_xvf0x"]
+script = ExtResource("1_gsm8q")
+item_id = &"lucky_charm"
+weight = 0.3
+
+[resource]
+script = ExtResource("2_llfwv")
+id = &"chest_rare"
+entries = Array[ExtResource("1_gsm8q")]([SubResource("Resource_img6i"), SubResource("Resource_6rtpm"), SubResource("Resource_rq0hs"), SubResource("Resource_xvf0x")])

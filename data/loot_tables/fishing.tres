@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_3sojw"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_pfiwr"]
+
+[sub_resource type="Resource" id="Resource_q5w33"]
+script = ExtResource("1_3sojw")
+item_id = &"minnow"
+weight = 6.0
+
+[sub_resource type="Resource" id="Resource_eowgs"]
+script = ExtResource("1_3sojw")
+item_id = &"bass"
+weight = 3.0
+
+[sub_resource type="Resource" id="Resource_i34xv"]
+script = ExtResource("1_3sojw")
+item_id = &"golden_carp"
+weight = 0.6
+
+[sub_resource type="Resource" id="Resource_hp62p"]
+script = ExtResource("1_3sojw")
+item_id = &"sea_glass"
+max_count = 2
+
+[resource]
+script = ExtResource("2_pfiwr")
+id = &"fishing"
+entries = Array[ExtResource("1_3sojw")]([SubResource("Resource_q5w33"), SubResource("Resource_eowgs"), SubResource("Resource_i34xv"), SubResource("Resource_hp62p")])

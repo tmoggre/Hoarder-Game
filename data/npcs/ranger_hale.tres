@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/dialogue_data.gd" id="1_lqmxk"]
+[ext_resource type="Script" path="res://scripts/resources/world/npc_data.gd" id="2_50tha"]
+
+[sub_resource type="Resource" id="Resource_xullb"]
+script = ExtResource("1_lqmxk")
+id = &"ranger_hale"
+pages = Array[String](["The western woods are crawling with brutes and runners.", "Thin them out and I'll make it worth your while."])
+
+[resource]
+script = ExtResource("2_50tha")
+id = &"ranger_hale"
+display_name = "Ranger Hale"
+dialogue = SubResource("Resource_xullb")
+tint = Color(0.6, 1.2, 0.6, 1)

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_30h1i"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_dkt3f"]
+
+[sub_resource type="Resource" id="Resource_x8v4p"]
+script = ExtResource("1_30h1i")
+item_id = &"wood"
+weight = 3.0
+min_count = 3
+max_count = 8
+
+[sub_resource type="Resource" id="Resource_74drx"]
+script = ExtResource("1_30h1i")
+item_id = &"stone"
+weight = 3.0
+min_count = 3
+max_count = 8
+
+[sub_resource type="Resource" id="Resource_wajaq"]
+script = ExtResource("1_30h1i")
+item_id = &"herb"
+weight = 3.0
+min_count = 2
+max_count = 4
+
+[sub_resource type="Resource" id="Resource_84q1u"]
+script = ExtResource("1_30h1i")
+item_id = &"arrow"
+weight = 2.0
+min_count = 10
+max_count = 30
+
+[sub_resource type="Resource" id="Resource_1aiqy"]
+script = ExtResource("1_30h1i")
+item_id = &"health_potion"
+max_count = 2
+
+[resource]
+script = ExtResource("2_dkt3f")
+id = &"chest_common"
+entries = Array[ExtResource("1_30h1i")]([SubResource("Resource_x8v4p"), SubResource("Resource_74drx"), SubResource("Resource_wajaq"), SubResource("Resource_84q1u"), SubResource("Resource_1aiqy")])
