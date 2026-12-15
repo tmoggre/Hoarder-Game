@@ -32,4 +32,11 @@ func describe() -> String:
 	var label: String = String(stat).replace("_", " ")
 	if kind == Kind.PERCENT:
 		return "%+d%% %s" % [roundi(value * 100.0), label]
-	return "%+g %s" % [value, label]
+	return "%s%s %s" % ["+" if value >= 0.0 else "", format_number(value), label]
+
+
+## A number with up to 2 decimals and no trailing zeros: 8, 0.05, 1.5.
+static func format_number(number: float) -> String:
+	if absf(number - roundf(number)) < 0.005:
+		return str(roundi(number))
+	return ("%.2f" % number).rstrip("0")

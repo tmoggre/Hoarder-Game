@@ -80,3 +80,16 @@ func test_equipment_slots_filter_by_category() -> void:
 	assert_eq(equipment.slot_for(&"ring"), equipment.slot_index(&"accessory_2"))
 	assert_eq(equipment.slot_for(&"wood"), -1)
 	assert_eq(Equipment.source_for(helmet), &"equip_helmet")
+
+
+func test_modifier_description() -> void:
+	assert_eq(StatModifier.create(&"melee_damage", FLAT, 8.0).describe(), "+8 melee damage")
+	assert_eq(StatModifier.create(&"move_speed", PERCENT, 0.05).describe(), "+5% move speed")
+	assert_eq(StatModifier.create(&"defense", FLAT, -1.5).describe(), "-1.5 defense")
+
+
+func test_format_number() -> void:
+	assert_eq(StatModifier.format_number(0.0), "0")
+	assert_eq(StatModifier.format_number(10.0), "10")
+	assert_eq(StatModifier.format_number(1.5), "1.5")
+	assert_eq(StatModifier.format_number(0.05), "0.05")
