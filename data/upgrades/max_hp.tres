@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="1_4fvyv"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="2_udamh"]
+
+[sub_resource type="Resource" id="Resource_2aiu2"]
+script = ExtResource("1_4fvyv")
+money = 50
+
+[sub_resource type="Resource" id="Resource_kwl76"]
+script = ExtResource("1_4fvyv")
+materials = Array[Dictionary]([{
+"count": 5,
+"item_id": &"herb"
+}])
+
+[sub_resource type="Resource" id="Resource_oayrj"]
+script = ExtResource("1_4fvyv")
+money = 105
+
+[sub_resource type="Resource" id="Resource_a5fjl"]
+script = ExtResource("1_4fvyv")
+money = 150
+materials = Array[Dictionary]([{
+"count": 2,
+"item_id": &"health_potion"
+}])
+
+[sub_resource type="Resource" id="Resource_hg74l"]
+script = ExtResource("1_4fvyv")
+money = 220
+
+[sub_resource type="Resource" id="Resource_7dhkq"]
+script = ExtResource("1_4fvyv")
+materials = Array[Dictionary]([{
+"count": 10,
+"item_id": &"herb"
+}])
+
+[sub_resource type="Resource" id="Resource_jkvlh"]
+script = ExtResource("1_4fvyv")
+money = 465
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"health_potion"
+}])
+
+[sub_resource type="Resource" id="Resource_7ucrr"]
+script = ExtResource("1_4fvyv")
+money = 675
+
+[sub_resource type="Resource" id="Resource_8brp5"]
+script = ExtResource("1_4fvyv")
+money = 975
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"health_potion"
+}])
+
+[sub_resource type="Resource" id="Resource_4jmwj"]
+script = ExtResource("1_4fvyv")
+money = 1415
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"health_potion"
+}])
+
+[resource]
+script = ExtResource("2_udamh")
+id = &"max_hp"
+display_name = "Vitality"
+description = "More maximum health."
+stat = &"max_hp"
+value_per_level = 10.0
+costs = Array[ExtResource("1_4fvyv")]([SubResource("Resource_2aiu2"), SubResource("Resource_kwl76"), SubResource("Resource_oayrj"), SubResource("Resource_a5fjl"), SubResource("Resource_hg74l"), SubResource("Resource_7dhkq"), SubResource("Resource_jkvlh"), SubResource("Resource_7ucrr"), SubResource("Resource_8brp5"), SubResource("Resource_4jmwj")])
+sort_order = 3

@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="1_kfqo4"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="2_vlunq"]
+
+[sub_resource type="Resource" id="Resource_cyavx"]
+script = ExtResource("1_kfqo4")
+money = 30
+
+[sub_resource type="Resource" id="Resource_m7xvn"]
+script = ExtResource("1_kfqo4")
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"herb"
+}])
+
+[sub_resource type="Resource" id="Resource_hpd5c"]
+script = ExtResource("1_kfqo4")
+money = 65
+
+[sub_resource type="Resource" id="Resource_r4w17"]
+script = ExtResource("1_kfqo4")
+money = 90
+materials = Array[Dictionary]([{
+"count": 20,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_62hro"]
+script = ExtResource("1_kfqo4")
+money = 135
+
+[sub_resource type="Resource" id="Resource_rbu32"]
+script = ExtResource("1_kfqo4")
+materials = Array[Dictionary]([{
+"count": 8,
+"item_id": &"herb"
+}])
+
+[sub_resource type="Resource" id="Resource_jkrhq"]
+script = ExtResource("1_kfqo4")
+money = 280
+materials = Array[Dictionary]([{
+"count": 30,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_d5myr"]
+script = ExtResource("1_kfqo4")
+money = 405
+
+[sub_resource type="Resource" id="Resource_not7y"]
+script = ExtResource("1_kfqo4")
+money = 585
+materials = Array[Dictionary]([{
+"count": 30,
+"item_id": &"wood"
+}])
+
+[sub_resource type="Resource" id="Resource_rryya"]
+script = ExtResource("1_kfqo4")
+money = 850
+materials = Array[Dictionary]([{
+"count": 40,
+"item_id": &"wood"
+}])
+
+[resource]
+script = ExtResource("2_vlunq")
+id = &"max_stamina"
+display_name = "Endurance"
+description = "More maximum stamina for sprinting."
+stat = &"max_stamina"
+value_per_level = 10.0
+costs = Array[ExtResource("1_kfqo4")]([SubResource("Resource_cyavx"), SubResource("Resource_m7xvn"), SubResource("Resource_hpd5c"), SubResource("Resource_r4w17"), SubResource("Resource_62hro"), SubResource("Resource_rbu32"), SubResource("Resource_jkrhq"), SubResource("Resource_d5myr"), SubResource("Resource_not7y"), SubResource("Resource_rryya")])
+sort_order = 4
