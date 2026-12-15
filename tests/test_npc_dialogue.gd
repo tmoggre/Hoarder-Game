@@ -13,6 +13,8 @@ var wallet_before: int
 
 func before_each() -> void:
 	QuestManager.reset()
+	Economy.reset()
+	FactionManager.reset()
 	wallet_before = GameState.wallet
 	player = PLAYER_SCENE.instantiate()
 	player.position = Vector2(100, 100)
@@ -29,6 +31,8 @@ func after_each() -> void:
 	box.close_menu()
 	get_tree().paused = false
 	QuestManager.reset()
+	Economy.reset()
+	FactionManager.reset()
 	GameState.wallet = wallet_before
 
 

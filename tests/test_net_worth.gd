@@ -49,6 +49,7 @@ func test_base_manager_counts_storage_players_and_wallet_and_signals_changes() -
 	var saved_base: Dictionary = BaseManager.to_save_dict()
 	var saved_wallet: int = GameState.wallet
 	BaseManager.reset()
+	Economy.reset()
 	GameState.wallet = 0
 	var player: Player = preload("res://scenes/player/player.tscn").instantiate()
 	add_child_autofree(player)
