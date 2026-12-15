@@ -8,7 +8,8 @@ enum Behavior { MELEE, RANGED }
 @export var display_name: String = ""
 @export var behavior: Behavior = Behavior.MELEE
 @export var tier: int = 1
-## Used by factions in phase 7.
+## The FactionData this enemy belongs to. Kills change reputation with it, its allies and its
+## enemies, and members of a faction attack on sight only where the player is Hostile with it.
 @export var faction_id: StringName = &""
 
 @export_group("Combat")

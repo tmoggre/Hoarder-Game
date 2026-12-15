@@ -147,3 +147,5 @@ func test_world_time_restocks_shops_through_shop_db() -> void:
 		WorldTime.clock.advance_minutes(60.0)
 	assert_eq(shop.stock_of(entry.item_id), entry.count)
 	ShopDB.reset()
+	Economy.reset()
+	FactionManager.reset()

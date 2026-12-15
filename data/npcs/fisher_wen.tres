@@ -15,3 +15,4 @@ display_name = "Old Wen"
 dialogue = SubResource("Resource_hkl30")
 activity_id = &"fishing"
 tint = Color(0.8, 0.9, 1, 1)
+faction_id = &"merchants"

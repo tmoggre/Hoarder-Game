@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_effect.gd" id="1_11twa"]
+[ext_resource type="Script" path="res://scripts/resources/economy/add_shop_stock_effect.gd" id="2_habov"]
+[ext_resource type="Script" path="res://scripts/resources/economy/world_event_data.gd" id="3_ykhdy"]
+
+[sub_resource type="Resource" id="Resource_3iek6"]
+script = ExtResource("2_habov")
+shop_id = &"general_store"
+item_id = &"iron_ingot"
+count = 8
+restock_hours = 24
+
+[resource]
+script = ExtResource("3_ykhdy")
+id = &"general_store_iron"
+display_name = "Pip finds an iron supplier"
+message = "Pip's General Store now sells iron ingots. The Ironhand monopoly is broken."
+effects = Array[ExtResource("1_11twa")]([SubResource("Resource_3iek6")])

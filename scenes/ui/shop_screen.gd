@@ -3,6 +3,10 @@ extends MenuScreen
 ## A shop's buy and sell tabs (Events.shop_requested). Buy: pick a stocked item, choose a count, Buy.
 ## Sell: pick a stack from the inventory (or drag it onto the sell area), choose a count, Sell.
 ## `hotbar_next` / `hotbar_prev` switch tabs. Prices come from ShopState (ShopPricing).
+## Phase 7: the header shows the player's standing with the shop's faction. Hostile factions refuse
+## to trade; stock that needs a better reputation is hidden (with a count); monopoly items are
+## marked. Hovering a row shows a price graph tooltip, and the selected item's graph is shown under
+## the detail line, so controller players see it too.
 
 var player: Player
 var shop: ShopState
@@ -13,6 +17,8 @@ var quantity: int = 1
 var tabs: TabContainer
 var title_label: Label
 var money_label: Label
+var reputation_label: Label
+var price_graph: PriceGraph
 var buy_list: VBoxContainer
 var sell_grid: GridContainer
 var sell_area: _SellArea
@@ -36,6 +42,8 @@ func _init() -> void:
 	header.add_child(title_label)
 	money_label = make_label()
 	header.add_child(money_label)
+	reputation_label = make_label("", Color("c9ccd6"))
+	box.add_child(reputation_label)
 	tabs = TabContainer.new()
 	tabs.custom_minimum_size = Vector2(0, 150)
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -60,8 +68,17 @@ func _init() -> void:
 	sell_area.custom_minimum_size = Vector2(70, 60)
 	sell_area.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	sell_box.add_child(sell_area)
+	var detail_row := HBoxContainer.new()
+	detail_row.add_theme_constant_override(&"separation", 4)
+	box.add_child(detail_row)
 	detail_label = make_label()
-	box.add_child(detail_label)
+	detail_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail_row.add_child(detail_label)
+	price_graph = PriceGraph.new()
+	price_graph.custom_minimum_size = Vector2(90, 28)
+	price_graph.visible = false
+	detail_row.add_child(price_graph)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 3)
 	box.add_child(row)
@@ -114,6 +131,8 @@ func open_shop(p_player: Player, shop_id: StringName, p_wallet: Wallet = GameSta
 	wallet = p_wallet
 	title_label.text = shop.data.display_name
 	status_label.text = ""
+	if not shop.can_trade():
+		_show_status(ShopState.result_text(ShopState.Result.REFUSED), false)
 	_build_sell_slots()
 	tabs.current_tab = 0
 	_on_tab_changed()
@@ -160,10 +179,14 @@ func confirm() -> ShopState.Result:
 		result = shop.sell(selected_item, quantity, player.inventory, wallet)
 		if result == ShopState.Result.OK:
 			Events.item_sold.emit(player, selected_item, quantity, shop.id())
-	status_label.text = ShopState.result_text(result)
-	status_label.add_theme_color_override(&"font_color", Color("9fd8a0") if result == ShopState.Result.OK else Color("e07a6a"))
+	_show_status(ShopState.result_text(result), result == ShopState.Result.OK)
 	_refresh_all()
 	return result
+
+
+func _show_status(text: String, ok: bool) -> void:
+	status_label.text = text
+	status_label.add_theme_color_override(&"font_color", Color("9fd8a0") if ok else Color("e07a6a"))
 
 
 ## Sells a whole stack dropped on the sell area.
@@ -188,6 +211,8 @@ func _refresh_all() -> void:
 	if shop == null:
 		return
 	money_label.text = "Money: %d" % wallet.amount
+	reputation_label.text = describe_standing(shop)
+	reputation_label.add_theme_color_override(&"font_color", Reputation.tier_color(shop.tier()))
 	_refresh_buy_list()
 	for view: ItemSlotView in _sell_views:
 		view.refresh()
@@ -207,11 +232,20 @@ func _refresh_buy_list() -> void:
 	for child: Node in buy_list.get_children():
 		buy_list.remove_child(child)
 		child.queue_free()
-	for entry: ShopStockEntry in shop.data.stock:
+	if not shop.can_trade():
+		buy_list.add_child(make_label("%s will not trade with you." % _faction_name(), Color("e07a6a")))
+		return
+	for entry: ShopStockEntry in shop.visible_entries():
 		var item: ItemData = ItemDB.get_item(entry.item_id)
 		if item == null:
 			continue
-		var button: Button = make_button("%s   %d each   (%d left)" % [item.display_name, shop.buy_price(entry.item_id), shop.stock_of(entry.item_id)])
+		var monopoly: String = "  [monopoly]" if shop.has_monopoly(entry.item_id) else ""
+		var button := _PriceButton.new()
+		button.text = "%s   %d each   (%d left)%s" % [item.display_name, shop.buy_price(entry.item_id), shop.stock_of(entry.item_id), monopoly]
+		button.custom_minimum_size = Vector2(0, 14)
+		button.shop = shop
+		button.item_id = entry.item_id
+		button.tooltip_text = item.display_name
 		button.icon = item.icon
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.disabled = shop.stock_of(entry.item_id) <= 0
@@ -222,6 +256,9 @@ func _refresh_buy_list() -> void:
 		if item_id == selected_item:
 			button.modulate = Color(1.0, 0.95, 0.55)
 		buy_list.add_child(button)
+	var locked: int = shop.locked_count()
+	if locked > 0:
+		buy_list.add_child(make_label("%d more item%s for a better reputation with %s" % [locked, "" if locked == 1 else "s", _faction_name()], Color("8a8aa0")))
 	if focused_index >= 0:
 		_focus_index.call_deferred(focused_index)
 
@@ -237,14 +274,33 @@ func _focus_index(index: int) -> void:
 		_sell_views[0].grab_focus()
 
 
+## "Ironhand Miners: Neutral (prices x1.00)", or "" for shops with no faction.
+static func describe_standing(state: ShopState) -> String:
+	if state.faction == null or state.factions == null:
+		return ""
+	var tier: Reputation.Tier = state.tier()
+	var value: int = roundi(state.factions.value_of(state.faction.id))
+	if not Reputation.can_trade(tier):
+		return "%s: %s (%d). They refuse to trade." % [state.faction.display_name, Reputation.tier_name(tier), value]
+	return "%s: %s (%d), prices x%.2f" % [state.faction.display_name, Reputation.tier_name(tier), value, Reputation.price_multiplier(tier, state.factions.rules)]
+
+
+func _faction_name() -> String:
+	return shop.faction.display_name if shop != null and shop.faction != null else shop.data.display_name
+
+
 func _refresh_detail() -> void:
 	quantity_label.text = str(quantity)
+	price_graph.visible = selected_item != &"" and shop != null
+	if price_graph.visible:
+		price_graph.set_values(Economy.market.history_of(selected_item), shop.market_price(selected_item))
 	if selected_item == &"" or shop == null:
 		detail_label.text = "Pick an item to buy." if is_buying() else "Pick or drag an item to sell. Specialties pay more."
 		return
 	var item: ItemData = ItemDB.get_item(selected_item)
 	if is_buying():
-		detail_label.text = "%s: %d each, %d total" % [item.display_name, shop.buy_price(selected_item), shop.buy_price(selected_item) * quantity]
+		var monopoly: String = "  (monopoly x%.1f)" % shop.factions.rules.monopoly_markup if shop.has_monopoly(selected_item) and shop.factions != null else ""
+		detail_label.text = "%s: %d each, %d total%s" % [item.display_name, shop.buy_price(selected_item), shop.buy_price(selected_item) * quantity, monopoly]
 	else:
 		var multiplier: float = shop.data.category_multiplier(item.category)
 		var bonus: String = "  (specialty x%.1f)" % multiplier if multiplier > 1.0 else ""
@@ -266,6 +322,23 @@ func _build_sell_slots() -> void:
 					_refresh_all())
 			sell_grid.add_child(view)
 			_sell_views.append(view)
+
+
+## A buy row whose tooltip is the item's price graph.
+class _PriceButton:
+	extends Button
+	var shop: ShopState
+	var item_id: StringName
+
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		var box := VBoxContainer.new()
+		var item: ItemData = ItemDB.get_item(item_id)
+		box.add_child(MenuScreen.make_label(item.display_name if item != null else String(item_id)))
+		var graph := PriceGraph.new()
+		graph.custom_minimum_size = Vector2(110, 36)
+		graph.set_values(Economy.market.history_of(item_id), shop.market_price(item_id) if shop != null else 0.0)
+		box.add_child(graph)
+		return box
 
 
 ## An inventory slot that can be dragged onto the sell area.

@@ -61,11 +61,25 @@ item_id = &"clay"
 count = 30
 restock_hours = 6
 
+[sub_resource type="Resource" id="Resource_egiws"]
+script = ExtResource("2_iac7g")
+item_id = &"greater_health_potion"
+count = 4
+restock_hours = 24
+min_tier = 3
+
+[sub_resource type="Resource" id="Resource_u3s64"]
+script = ExtResource("2_iac7g")
+item_id = &"old_map"
+count = 1
+restock_hours = 72
+min_tier = 4
+
 [resource]
 script = ExtResource("1_41vot")
 id = &"general_store"
 display_name = "Pip's General Store"
-stock = Array[ExtResource("2_iac7g")]([SubResource("Resource_t0k2w"), SubResource("Resource_x45wp"), SubResource("Resource_ujkte"), SubResource("Resource_5itjm"), SubResource("Resource_3nb23"), SubResource("Resource_nmlny"), SubResource("Resource_41vot"), SubResource("Resource_iac7g"), SubResource("Resource_aitru"), SubResource("Resource_bymqa")])
+stock = Array[ExtResource("2_iac7g")]([SubResource("Resource_t0k2w"), SubResource("Resource_x45wp"), SubResource("Resource_ujkte"), SubResource("Resource_5itjm"), SubResource("Resource_3nb23"), SubResource("Resource_nmlny"), SubResource("Resource_41vot"), SubResource("Resource_iac7g"), SubResource("Resource_aitru"), SubResource("Resource_bymqa"), SubResource("Resource_egiws"), SubResource("Resource_u3s64")])
 category_multipliers = Dictionary[int, float]({
 0: 1.2
 })

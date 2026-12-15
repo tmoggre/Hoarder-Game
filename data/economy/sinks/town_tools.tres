@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySink" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_sink.gd" id="1_pm0da"]
+
+[resource]
+script = ExtResource("1_pm0da")
+id = &"town_tools"
+display_name = "Tools and nails for the town"
+item_id = &"iron_ingot"
+per_hour = 0.8

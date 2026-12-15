@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_q5mwb"]
+
+[resource]
+script = ExtResource("1_q5mwb")
+id = &"iron_smelter"
+display_name = "Ironhand smelter"
+item_id = &"iron_ingot"
+per_hour = 0.8

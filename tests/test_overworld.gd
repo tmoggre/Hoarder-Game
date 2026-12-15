@@ -17,6 +17,8 @@ func before_each() -> void:
 	SaveManager.save_dir = TEST_DIR
 	QuestManager.reset()
 	ShopDB.reset()
+	Economy.reset()
+	FactionManager.reset()
 	overworld = OVERWORLD.instantiate()
 	add_child_autofree(overworld)
 	player = overworld.entities.get_node(^"Player")
@@ -29,6 +31,8 @@ func after_each() -> void:
 	GameState.load_save_dict(original_state)
 	QuestManager.reset()
 	ShopDB.reset()
+	Economy.reset()
+	FactionManager.reset()
 	if DirAccess.dir_exists_absolute(TEST_DIR):
 		for file: String in DirAccess.get_files_at(TEST_DIR):
 			DirAccess.remove_absolute(TEST_DIR.path_join(file))
@@ -107,6 +111,8 @@ func test_save_and_load_world_progress() -> void:
 
 	QuestManager.reset()
 	ShopDB.reset()
+	Economy.reset()
+	FactionManager.reset()
 	WorldTime.clock.advance_minutes(600.0)
 	assert_eq(SaveManager.load_slot(3), OK)
 	assert_eq(QuestManager.quest_log.objective_progress(&"thin_the_woods", 0, null), 1)

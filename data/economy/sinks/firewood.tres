@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySink" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_sink.gd" id="1_qecty"]
+
+[resource]
+script = ExtResource("1_qecty")
+id = &"firewood"
+display_name = "Firewood and building"
+item_id = &"wood"
+per_hour = 4.0

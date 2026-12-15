@@ -6,15 +6,15 @@
 
 [sub_resource type="Resource" id="Resource_r2v3y"]
 script = ExtResource("2_rb0se")
-enemy_ids = Array[StringName]([&"shooter_t2", &"tank_t2"])
-target_name = "East road shooters or tanks"
+enemy_ids = Array[StringName]([&"shooter_t2", &"brute_t2"])
+target_name = "East road bandits or brutes"
 count = 4
 
 [resource]
 script = ExtResource("3_o7ftm")
 id = &"clear_the_east_road"
 display_name = "Clear the East Road"
-description = "Shooters and tanks block the east road. Defeat 4 of them."
+description = "Bandit shooters and brutes block the east road. Defeat 4 of them. Leave the Ironhand guards alone."
 giver_npc_id = &"mayor_odette"
 objectives = Array[ExtResource("1_cdtjo")]([SubResource("Resource_r2v3y")])
 reward_money = 400
@@ -22,5 +22,10 @@ reward_items = Array[Dictionary]([{
 "count": 1,
 "item_id": &"gold_nugget"
 }])
+reward_reputation = Dictionary[StringName, float]({
+&"bandits": -10.0,
+&"ironhand": 10.0,
+&"merchants": 15.0
+})
 requires_quest_id = &"stock_the_storehouse"
 completion_text = "The road is open again. The town owes you."

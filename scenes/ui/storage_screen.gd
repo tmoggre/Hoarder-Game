@@ -162,7 +162,7 @@ func _add_view(parent: Control, inventory: Inventory, index: int) -> void:
 func _show_detail(view: ItemSlotView) -> void:
 	var stack: ItemStack = view.inventory.stack_at(view.index)
 	var item: ItemData = null if stack == null else storage.catalog.get_item(stack.item_id)
-	detail_label.text = "" if item == null else "%s x%d  |  worth %d" % [item.display_name, stack.count, item.base_value * stack.count]
+	detail_label.text = "" if item == null else "%s x%d  |  worth %d" % [item.display_name, stack.count, Economy.value_of(item) * stack.count]
 
 
 func _refresh() -> void:
@@ -175,4 +175,4 @@ func _refresh() -> void:
 		if chest().stack_at(i) != null:
 			used += 1
 	title_label.text = "Chest %d  (%d/%d slots)" % [container_index + 1, used, chest().size()]
-	value_label.text = "Stored worth %d" % NetWorth.items_value(storage.containers, storage.catalog)
+	value_label.text = "Stored worth %d" % NetWorth.items_value(storage.containers, storage.catalog, func(id: StringName) -> int: return Economy.value_of(storage.catalog.get_item(id)))

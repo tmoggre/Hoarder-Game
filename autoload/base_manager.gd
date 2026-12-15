@@ -64,7 +64,8 @@ func buy_upgrade(track_id: StringName, player: Player, wallet: Wallet = GameStat
 	return true
 
 
-## Net worth parts for every player together: {"wallet", "carried", "equipped", "stored", "total"}.
+## Net worth parts for every player together, valued at the economy's 3-day average prices
+## (docs/BUILD_GUIDE.md phase 7, step 8): {"wallet", "carried", "equipped", "stored", "total"}.
 func breakdown() -> Dictionary:
 	var carried: Array[Inventory] = []
 	var equipped: Array[Inventory] = []
@@ -73,7 +74,7 @@ func breakdown() -> Dictionary:
 		if player != null and player.inventory != null:
 			carried.append_array(player.inventory.sections())
 			equipped.append(player.equipment)
-	return NetWorth.breakdown(carried, equipped, storage.containers, GameState.wallet, ItemDB.catalog)
+	return NetWorth.breakdown(carried, equipped, storage.containers, GameState.wallet, ItemDB.catalog, Economy.net_worth_value)
 
 
 ## Recalculates net worth and fires Events.net_worth_changed if it changed. Returns it.

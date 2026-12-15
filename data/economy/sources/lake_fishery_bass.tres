@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_umvsf"]
+
+[resource]
+script = ExtResource("1_umvsf")
+id = &"lake_fishery_bass"
+display_name = "Lake fishery (bass)"
+item_id = &"bass"

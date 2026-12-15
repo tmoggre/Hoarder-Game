@@ -92,7 +92,8 @@ static func describe(item: ItemData, count: int) -> String:
 	var lines: PackedStringArray = []
 	lines.append(item.display_name + ("  x%d" % count if count > 1 else ""))
 	lines.append("%s, %s" % [ItemData.rarity_name(item.rarity), ItemData.category_name(item.category)])
-	lines.append("Value: %d" % item.base_value + (" (stack %d)" % (item.base_value * count) if count > 1 else ""))
+	var value: int = Economy.value_of(item)
+	lines.append("Value: %d" % value + (" (stack %d)" % (value * count) if count > 1 else ""))
 	for modifier: StatModifier in item.modifiers:
 		lines.append(modifier.describe())
 	if item.description != "":

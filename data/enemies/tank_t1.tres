@@ -11,8 +11,8 @@ region = Rect2(0, 48, 32, 16)
 [resource]
 script = ExtResource("2_pchgi")
 id = &"tank_t1"
-display_name = "Tank"
-faction_id = &"wild"
+display_name = "Ironhand Guard"
+faction_id = &"ironhand"
 max_hp = 70
 damage = 12.0
 defense = 5.0

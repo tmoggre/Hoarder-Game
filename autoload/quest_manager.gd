@@ -19,13 +19,23 @@ func _init() -> void:
 
 func _ready() -> void:
 	Events.enemy_killed.connect(_on_enemy_killed)
-	quest_log.quest_completed.connect(Events.quest_completed.emit)
+	quest_log.quest_completed.connect(_on_quest_completed)
 
 
 func _on_enemy_killed(player: Node, enemy_id: StringName, _faction_id: StringName) -> void:
 	# Only kills credited to a player count.
 	if player != null:
 		quest_log.record_kill(enemy_id)
+
+
+## Phase 7: reputation rewards and the quest's world event, then Events.quest_completed.
+func _on_quest_completed(quest_id: StringName) -> void:
+	var quest: QuestData = get_quest(quest_id)
+	if quest != null:
+		FactionManager.apply_rewards(quest.reward_reputation)
+		if quest.world_event_id != &"":
+			Events.world_event.emit(quest.world_event_id)
+	Events.quest_completed.emit(quest_id)
 
 
 func get_quest(quest_id: StringName) -> QuestData:

@@ -148,6 +148,8 @@ func test_load_skips_unknown_quests_and_clamps_counts() -> void:
 
 func test_quest_manager_counts_player_kills_from_events() -> void:
 	QuestManager.reset()
+	Economy.reset()
+	FactionManager.reset()
 	var quest_id: StringName = &""
 	var enemy_id: StringName = &""
 	for resource: Resource in QuestManager.catalog.entries():
@@ -165,3 +167,5 @@ func test_quest_manager_counts_player_kills_from_events() -> void:
 	Events.enemy_killed.emit(player, enemy_id, &"")
 	assert_eq(QuestManager.quest_log.objective_progress(quest_id, 0, null), 1)
 	QuestManager.reset()
+	Economy.reset()
+	FactionManager.reset()

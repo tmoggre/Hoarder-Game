@@ -151,6 +151,8 @@ func build_save_data() -> Dictionary:
 		"world_time": WorldTime.to_save_dict(),
 		"quests": QuestManager.to_save_dict(),
 		"shops": ShopDB.to_save_dict(),
+		"economy": Economy.to_save_dict(),
+		"factions": FactionManager.to_save_dict(),
 		"world": _world_to_save(),
 	}
 
@@ -167,6 +169,8 @@ func apply_save_data(data: Dictionary) -> void:
 	_load_death_bags(data.get("death_bags", []))
 	WorldTime.load_save_dict(data.get("world_time", {}))
 	QuestManager.load_save_dict(data.get("quests", {}))
+	Economy.load_save_dict(data.get("economy", {}))
+	FactionManager.load_save_dict(data.get("factions", {}))
 	ShopDB.load_save_dict(data.get("shops", {}))
 	_load_world(data.get("world", {}))
 

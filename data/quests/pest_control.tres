@@ -18,6 +18,9 @@ description = "Runners keep coming back. Defeat 3 more. (Repeatable)"
 giver_npc_id = &"ranger_hale"
 objectives = Array[ExtResource("1_8vxhr")]([SubResource("Resource_e60gk")])
 reward_money = 60
+reward_reputation = Dictionary[StringName, float]({
+&"merchants": 5.0
+})
 repeatable = true
 requires_quest_id = &"thin_the_woods"
 completion_text = "Thanks. Come back any time."

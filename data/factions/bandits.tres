@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/factions/faction_data.gd" id="1_ui6k3"]
+
+[resource]
+script = ExtResource("1_ui6k3")
+id = &"bandits"
+display_name = "Dust Road Bandits"
+description = "Shooters who rob travellers on every road."
+enemies = Array[StringName]([&"merchants", &"ironhand"])
+starting_reputation = -80.0
+color = Color(0.8784314, 0.47843137, 0.41568628, 1)

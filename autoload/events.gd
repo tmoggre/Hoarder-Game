@@ -30,4 +30,6 @@ signal storage_requested(player: Node, container_index: int)
 signal station_requested(player: Node, station_id: StringName)
 signal board_requested(player: Node)
 signal leaderboard_submitted(ok: bool, reason: String)
+# Phase 7: factions and the economy.
+signal reputation_tier_changed(faction_id: StringName, tier: int)
 @warning_ignore_restore("unused_signal")

@@ -9,6 +9,8 @@ var wallet: Wallet
 
 
 func before_each() -> void:
+	Economy.reset()
+	FactionManager.reset()
 	ShopDB.reset()
 	player = PLAYER_SCENE.instantiate()
 	add_child_autofree(player)
@@ -21,13 +23,18 @@ func after_each() -> void:
 	screen.close_menu()
 	get_tree().paused = false
 	ShopDB.reset()
+	Economy.reset()
+	FactionManager.reset()
 
 
 func test_shop_requested_opens_the_screen() -> void:
 	Events.shop_requested.emit(player, &"general_store")
 	assert_true(screen.is_open)
 	assert_eq(screen.title_label.text, "Pip's General Store")
-	assert_eq(screen.buy_list.get_child_count(), ShopDB.get_shop(&"general_store").stock.size())
+	# One row per item a Neutral player can buy, then a line counting the reputation-locked items.
+	var shop: ShopState = ShopDB.state(&"general_store")
+	assert_gt(shop.locked_count(), 0)
+	assert_eq(screen.buy_list.get_child_count(), shop.visible_entries().size() + 1)
 
 
 func test_buy_through_the_screen() -> void:
@@ -46,7 +53,10 @@ func test_quantity_is_capped_by_money() -> void:
 	screen.open_shop(player, &"smithy", Wallet.new(100))
 	screen.select(&"iron_ingot")
 	screen.set_quantity(99)
-	assert_eq(screen.quantity, 100 / ShopPricing.buy_price(ItemDB.get_item(&"iron_ingot"), ShopDB.get_shop(&"smithy")))
+	# Iron ingots are an Ironhand monopoly, so the smithy charges the monopoly markup.
+	var price: int = screen.shop.buy_price(&"iron_ingot")
+	assert_gt(price, ShopPricing.buy_price(ItemDB.get_item(&"iron_ingot"), ShopDB.get_shop(&"smithy")))
+	assert_eq(screen.quantity, 100 / price)
 
 
 func test_sell_at_two_shops_and_the_specialist_pays_more() -> void:
@@ -62,10 +72,14 @@ func test_sell_at_two_shops_and_the_specialist_pays_more() -> void:
 	screen.tabs.current_tab = 1
 	screen.select(&"gold_nugget")
 	assert_string_contains(screen.detail_label.text, "specialty")
+	# The first sale added one nugget to the economy's supply, so the price dipped a little.
+	var price_now: float = Economy.price(&"gold_nugget")
+	assert_lt(price_now, 200.0, "selling raised supply and lowered the price")
 	assert_eq(screen.confirm(), ShopState.Result.OK)
 	var curio_gain: int = wallet.amount - before
 	assert_eq(general_gain, 100, "200 * 1.0 * 0.5")
-	assert_eq(curio_gain, 160, "200 * 1.6 * 0.5")
+	assert_eq(curio_gain, floori(price_now * 1.6 * 0.5 + 0.0001), "price * 1.6 * 0.5")
+	assert_gt(curio_gain, general_gain)
 
 
 func test_drag_a_stack_onto_the_sell_area() -> void:

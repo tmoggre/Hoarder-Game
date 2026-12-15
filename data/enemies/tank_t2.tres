@@ -11,9 +11,9 @@ region = Rect2(0, 48, 32, 16)
 [resource]
 script = ExtResource("2_wq53j")
 id = &"tank_t2"
-display_name = "Veteran Tank"
+display_name = "Ironhand Guard"
 tier = 2
-faction_id = &"wild"
+faction_id = &"ironhand"
 max_hp = 125
 damage = 19.0
 defense = 10.0

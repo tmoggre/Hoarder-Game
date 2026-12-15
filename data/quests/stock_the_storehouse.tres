@@ -26,4 +26,7 @@ reward_items = Array[Dictionary]([{
 "count": 1,
 "item_id": &"captains_compass"
 }])
+reward_reputation = Dictionary[StringName, float]({
+&"merchants": 10.0
+})
 completion_text = "Splendid! Take my old compass, it served me well."

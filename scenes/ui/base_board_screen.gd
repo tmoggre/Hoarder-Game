@@ -193,3 +193,4 @@ func _show_leaderboard() -> void:
 	var rank: int = await Leaderboard.current_rank()
 	leaderboard_box.add_child(make_label("Your rank: %s" % (str(rank) if rank > 0 else "not ranked yet")))
 	leaderboard_box.add_child(make_label("Rules: net worth may rise at most %d per hour of play." % Leaderboard.rules.max_rise_per_hour, Color("c9ccd6")))
+	leaderboard_box.add_child(make_label("Items count at their %d-day average price, so one price spike does not swing the board." % Economy.config.average_days, Color("c9ccd6")))

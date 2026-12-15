@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SupplySource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy/supply_source.gd" id="1_0tm5y"]
+
+[resource]
+script = ExtResource("1_0tm5y")
+id = &"lake_fishery"
+display_name = "Lake fishery (minnows)"
+item_id = &"minnow"
+per_hour = 3.0

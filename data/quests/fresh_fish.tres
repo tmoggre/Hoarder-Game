@@ -21,5 +21,9 @@ reward_items = Array[Dictionary]([{
 "count": 1,
 "item_id": &"health_potion"
 }])
+reward_reputation = Dictionary[StringName, float]({
+&"merchants": 3.0
+})
+world_event_id = &"good_fishing_season"
 repeatable = true
 completion_text = "Lovely. Dinner is sorted."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/factions/faction_data.gd" id="1_k6syg"]
+
+[resource]
+script = ExtResource("1_k6syg")
+id = &"merchants"
+display_name = "Meadow Merchants' Guild"
+description = "Runs the town's general store and curio shop. Likes trade and safe roads."
+regions = Array[StringName]([&"town_meadow", &"lake_shore", &"northern_farmland"])
+shops = Array[StringName]([&"general_store", &"curio_shop"])
+allies = Array[StringName]([&"ironhand"])
+enemies = Array[StringName]([&"bandits", &"wild"])
+monopoly_items = Array[StringName]([&"crystal_shard"])
+color = Color(0.56078434, 0.84705883, 0.8156863, 1)
