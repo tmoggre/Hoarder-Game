@@ -1,7 +1,7 @@
 extends SceneTree
 ## Builds resources that are tedious to write by hand from the placeholder PNGs:
 ##   assets/sprites/player_frames.tres  (SpriteFrames for the player)
-##   assets/tilesets/terrain_tileset.tres  (TileSet with collision and the is_water custom data)
+##   assets/tilesets/terrain_tileset.tres  (TileSet with collision and the is_water / is_deep custom data)
 ##   scenes/world/test_map.tscn  (60x40 test map with grass, walls and a lake)
 ## Run after generate_placeholder_art.gd and an import:
 ##   godot --headless --path . --script res://tools/build_test_content.gd
@@ -24,6 +24,10 @@ const GRASS_FLOWERS := Vector2i(1, 0)
 const WALL := Vector2i(2, 0)
 const WATER := Vector2i(3, 0)
 const SAND := Vector2i(4, 0)
+const FLOOR := Vector2i(5, 0)
+const DEEP_WATER := Vector2i(6, 0)
+const SEABED := Vector2i(7, 0)
+const PATH := Vector2i(8, 0)
 
 const MAP_SIZE := Vector2i(60, 40)
 ## item id, count. Placed in two rows south of the spawn point, west of the long wall.
@@ -70,17 +74,23 @@ func _build_tileset() -> void:
 	tileset.add_custom_data_layer()
 	tileset.set_custom_data_layer_name(0, "is_water")
 	tileset.set_custom_data_layer_type(0, TYPE_BOOL)
+	# Deep water: whirlpools may only be placed there (phase 5).
+	tileset.add_custom_data_layer()
+	tileset.set_custom_data_layer_name(1, "is_deep")
+	tileset.set_custom_data_layer_type(1, TYPE_BOOL)
 
 	var source := TileSetAtlasSource.new()
 	source.texture = load(TERRAIN_SHEET)
 	source.texture_region_size = Vector2i(16, 16)
 	tileset.add_source(source, TERRAIN_SOURCE_ID)
-	for coords: Vector2i in [GRASS, GRASS_FLOWERS, WALL, WATER, SAND]:
+	for coords: Vector2i in [GRASS, GRASS_FLOWERS, WALL, WATER, SAND, FLOOR, DEEP_WATER, SEABED, PATH]:
 		source.create_tile(coords)
 	var wall_data: TileData = source.get_tile_data(WALL, 0)
 	wall_data.add_collision_polygon(0)
 	wall_data.set_collision_polygon_points(0, 0, PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)]))
 	source.get_tile_data(WATER, 0).set_custom_data("is_water", true)
+	source.get_tile_data(DEEP_WATER, 0).set_custom_data("is_water", true)
+	source.get_tile_data(DEEP_WATER, 0).set_custom_data("is_deep", true)
 	print("%s: %s" % [TILESET_PATH, error_string(ResourceSaver.save(tileset, TILESET_PATH))])
 
 

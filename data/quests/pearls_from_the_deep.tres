@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_rjoht"]
+[ext_resource type="Script" path="res://scripts/resources/quests/gather_objective.gd" id="2_tqk27"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_n3c1q"]
+
+[sub_resource type="Resource" id="Resource_t2gak"]
+script = ExtResource("2_tqk27")
+item_id = &"pearl"
+count = 3
+
+[sub_resource type="Resource" id="Resource_3e54u"]
+script = ExtResource("2_tqk27")
+item_id = &"coral"
+count = 2
+
+[resource]
+script = ExtResource("3_n3c1q")
+id = &"pearls_from_the_deep"
+display_name = "Pearls from the Deep"
+description = "Dive through the whirlpool and bring back 3 pearls, plus 2 coral for luck."
+giver_npc_id = &"fisher_wen"
+objectives = Array[ExtResource("1_rjoht")]([SubResource("Resource_t2gak"), SubResource("Resource_3e54u")])
+reward_money = 100
+reward_items = Array[Dictionary]([{
+"count": 1,
+"item_id": &"tidecaller_ring"
+}])
+completion_text = "Real pearls! Here, this ring belonged to my mother."

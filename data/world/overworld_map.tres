@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="WorldMapData" format=4]
+
+[ext_resource type="Script" path="res://scripts/resources/world/map_marker_data.gd" id="1_fpgmx"]
+[ext_resource type="Script" path="res://scripts/resources/world/world_map_data.gd" id="2_qdqqp"]
+
+[sub_resource type="Resource" id="Resource_4c03v"]
+script = ExtResource("1_fpgmx")
+id = &"npc_pip"
+label = "Pip"
+position = Vector2(1184, 1360)
+ref_id = &"pip"
+
+[sub_resource type="Resource" id="Resource_wkmkf"]
+script = ExtResource("1_fpgmx")
+id = &"shop_general_store"
+kind = 1
+label = "Pip's General Store"
+position = Vector2(1184, 1376)
+ref_id = &"general_store"
+
+[sub_resource type="Resource" id="Resource_he2hp"]
+script = ExtResource("1_fpgmx")
+id = &"npc_brann"
+label = "Brann"
+position = Vector2(1408, 1360)
+ref_id = &"brann"
+
+[sub_resource type="Resource" id="Resource_nxhom"]
+script = ExtResource("1_fpgmx")
+id = &"shop_smithy"
+kind = 1
+label = "Brann's Smithy"
+position = Vector2(1408, 1376)
+ref_id = &"smithy"
+
+[sub_resource type="Resource" id="Resource_a4dgh"]
+script = ExtResource("1_fpgmx")
+id = &"npc_marina"
+label = "Marina"
+position = Vector2(1696, 1360)
+ref_id = &"marina"
+
+[sub_resource type="Resource" id="Resource_5l2uv"]
+script = ExtResource("1_fpgmx")
+id = &"shop_curio_shop"
+kind = 1
+label = "Marina's Curios"
+position = Vector2(1696, 1376)
+ref_id = &"curio_shop"
+
+[sub_resource type="Resource" id="Resource_h3l6e"]
+script = ExtResource("1_fpgmx")
+id = &"npc_mayor_odette"
+label = "Mayor Odette"
+position = Vector2(1232, 1744)
+ref_id = &"mayor_odette"
+
+[sub_resource type="Resource" id="Resource_0epk8"]
+script = ExtResource("1_fpgmx")
+id = &"town"
+kind = 0
+label = "Town"
+position = Vector2(1480, 1544)
+
+[sub_resource type="Resource" id="Resource_au40b"]
+script = ExtResource("1_fpgmx")
+id = &"whirlpool"
+kind = 3
+label = "Whirlpool"
+position = Vector2(2648, 2168)
+
+[sub_resource type="Resource" id="Resource_hdpv6"]
+script = ExtResource("1_fpgmx")
+id = &"fishing_dock"
+kind = 5
+label = "Fishing"
+position = Vector2(2392, 2168)
+ref_id = &"fishing"
+
+[sub_resource type="Resource" id="Resource_q0iyu"]
+script = ExtResource("1_fpgmx")
+id = &"farm"
+kind = 6
+label = "Farm"
+position = Vector2(472, 392)
+
+[sub_resource type="Resource" id="Resource_eanl2"]
+script = ExtResource("1_fpgmx")
+id = &"npc_ranger_hale"
+label = "Ranger Hale"
+position = Vector2(1032, 1592)
+ref_id = &"ranger_hale"
+
+[sub_resource type="Resource" id="Resource_o8r44"]
+script = ExtResource("1_fpgmx")
+id = &"npc_courier_tamsin"
+label = "Tamsin"
+position = Vector2(1608, 1576)
+ref_id = &"courier_tamsin"
+
+[sub_resource type="Resource" id="Resource_wad1s"]
+script = ExtResource("1_fpgmx")
+id = &"npc_fisher_wen"
+label = "Old Wen"
+position = Vector2(2200, 2120)
+ref_id = &"fisher_wen"
+
+[sub_resource type="Resource" id="Resource_kpu1c"]
+script = ExtResource("1_fpgmx")
+id = &"west_woods"
+kind = 4
+label = "Western woods"
+position = Vector2(520, 1928)
+enemy_ids = Array[StringName]([&"brute_t1", &"runner_t1"])
+
+[sub_resource type="Resource" id="Resource_8lron"]
+script = ExtResource("1_fpgmx")
+id = &"east_road"
+kind = 4
+label = "East road"
+position = Vector2(3560, 1608)
+enemy_ids = Array[StringName]([&"shooter_t2", &"tank_t2", &"brute_t2", &"runner_t2"])
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_mxq6w"]
+_data = PackedByteArray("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")
+size_override = Vector2(256, 192)
+keep_compressed_buffer = true
+
+[resource]
+script = ExtResource("2_qdqqp")
+id = &"overworld"
+size_pixels = Vector2(4096, 3072)
+texture = SubResource("PortableCompressedTexture2D_mxq6w")
+markers = Array[ExtResource("1_fpgmx")]([SubResource("Resource_4c03v"), SubResource("Resource_wkmkf"), SubResource("Resource_he2hp"), SubResource("Resource_nxhom"), SubResource("Resource_a4dgh"), SubResource("Resource_5l2uv"), SubResource("Resource_h3l6e"), SubResource("Resource_0epk8"), SubResource("Resource_au40b"), SubResource("Resource_hdpv6"), SubResource("Resource_q0iyu"), SubResource("Resource_eanl2"), SubResource("Resource_o8r44"), SubResource("Resource_wad1s"), SubResource("Resource_kpu1c"), SubResource("Resource_8lron")])

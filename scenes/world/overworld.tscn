@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/overworld.gd" id="1_yfnw3"]
+[ext_resource type="Resource" path="res://data/world/overworld_map.tres" id="2_ic2ev"]
+[ext_resource type="Script" path="res://scenes/world/chunk_manager.gd" id="3_bppwh"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_nf88s"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_koevj"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_screen.tscn" id="6_mrb77"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7_hu3i1"]
+[ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="8_nwxhm"]
+[ext_resource type="Script" path="res://scenes/ui/shop_screen.gd" id="9_nmeri"]
+[ext_resource type="Script" path="res://scenes/ui/map_screen.gd" id="10_mupvu"]
+[ext_resource type="Script" path="res://scenes/minigames/minigame_host.gd" id="11_h7ehk"]
+[ext_resource type="Script" path="res://scenes/ui/screen_fade.gd" id="12_40iui"]
+[ext_resource type="Script" path="res://scenes/world/level_switcher.gd" id="13_6e3sj"]
+
+[node name="Overworld" type="Node2D" unique_id=1806803120]
+script = ExtResource("1_yfnw3")
+world_map = ExtResource("2_ic2ev")
+
+[node name="World" type="Node2D" parent="." unique_id=216429753]
+
+[node name="Chunks" type="Node2D" parent="World" unique_id=1269386113]
+script = ExtResource("3_bppwh")
+
+[node name="Entities" type="Node2D" parent="World" unique_id=1595233533]
+
+[node name="PlayerSpawn" type="Marker2D" parent="World/Entities" unique_id=1296444113 groups=["player_spawn"]]
+position = Vector2(1480, 1624)
+
+[node name="Player" parent="World/Entities" unique_id=2080380746 instance=ExtResource("4_nf88s")]
+position = Vector2(1480, 1624)
+
+[node name="Levels" type="Node2D" parent="." unique_id=1306021174]
+
+[node name="HUD" parent="." unique_id=1036489125 instance=ExtResource("5_koevj")]
+
+[node name="InventoryScreen" parent="." unique_id=1177592764 instance=ExtResource("6_mrb77")]
+
+[node name="PauseMenu" parent="." unique_id=859663393 instance=ExtResource("7_hu3i1")]
+
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=515440357]
+process_mode = 3
+layer = 10
+script = ExtResource("8_nwxhm")
+
+[node name="ShopScreen" type="CanvasLayer" parent="." unique_id=466875542]
+process_mode = 3
+layer = 10
+script = ExtResource("9_nmeri")
+
+[node name="MapScreen" type="CanvasLayer" parent="." unique_id=461024333]
+process_mode = 3
+layer = 10
+script = ExtResource("10_mupvu")
+
+[node name="MinigameHost" type="Node" parent="." unique_id=1850565328]
+script = ExtResource("11_h7ehk")
+
+[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=786881365]
+script = ExtResource("12_40iui")
+
+[node name="LevelSwitcher" type="Node" parent="." unique_id=1590102958 node_paths=PackedStringArray("world", "world_entities", "level_parent", "fade")]
+script = ExtResource("13_6e3sj")
+world = NodePath("../World")
+world_entities = NodePath("../World/Entities")
+level_parent = NodePath("../Levels")
+fade = NodePath("../ScreenFade")

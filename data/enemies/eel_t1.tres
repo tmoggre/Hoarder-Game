@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/sea_creature.tres" id="1_1nvhn"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_xhs1x"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies.png" id="3_dw5e1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x8l3"]
+atlas = ExtResource("3_dw5e1")
+region = Rect2(0, 16, 32, 16)
+
+[resource]
+script = ExtResource("2_xhs1x")
+id = &"eel_t1"
+display_name = "Eel"
+faction_id = &"sea"
+max_hp = 14
+damage = 5.0
+knockback = 80.0
+speed = 95.0
+detection_range = 130.0
+attack_range = 14.0
+attack_cooldown = 0.8
+attack_windup = 0.25
+attack_radius = 8.0
+loot_table = ExtResource("1_1nvhn")
+texture = SubResource("AtlasTexture_7x8l3")
+tint = Color(0.5, 1.4, 0.8, 1)
+sprite_scale = 0.9
+body_radius = 4.0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FishingActivity" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/fishing.tres" id="1_in3qp"]
+[ext_resource type="Script" path="res://scripts/resources/world/fishing_activity.gd" id="2_mfqdn"]
+
+[resource]
+script = ExtResource("2_mfqdn")
+loot_table = ExtResource("1_in3qp")
+id = &"fishing"
+display_name = "Go fishing"
+description = "Press interact when the marker is in the green zone. 3 catches win, 3 misses lose."
+scene_path = "res://scenes/minigames/fishing_minigame.tscn"

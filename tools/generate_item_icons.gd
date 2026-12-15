@@ -9,6 +9,8 @@ const ICONS: Array[String] = [
 	"iron_sword", "wooden_bow", "iron_helmet", "leather_chest", "leather_legs", "leather_boots",
 	"lucky_charm", "old_map", "gold_nugget",
 	"vampire_fang", "ember_anklet", "swim_fins", "quiver_clasp", "thorn_bracelet",
+	"minnow", "bass", "golden_carp", "pearl", "coral", "sea_glass",
+	"captains_compass", "tidecaller_ring", "hunters_badge",
 ]
 const OUTLINE := Color("1b1b2a")
 const WOOD := Color("9a6532")
@@ -26,6 +28,10 @@ const BONE := Color("f0ead8")
 const ORANGE := Color("f08a2c")
 const TEAL := Color("3fb7b0")
 const THORN := Color("4f8a3a")
+const FISH := Color("8fb3c9")
+const FISH_DARK := Color("4f7590")
+const CORAL := Color("ef6f6c")
+const GLASS := Color("7fe0c8")
 
 var img: Image
 var ox: int = 0
@@ -206,3 +212,72 @@ func _draw_thorn_bracelet() -> void:
 	for a: int in range(0, 360, 60):
 		var r: float = deg_to_rad(a)
 		_line(Vector2i(roundi(8.0 + cos(r) * 5.0), roundi(8.0 + sin(r) * 5.0)), Vector2i(roundi(8.0 + cos(r) * 7.0), roundi(8.0 + sin(r) * 7.0)), BONE)
+
+
+## A fish facing left: oval body and a tail on the right.
+func _fish(length: float, height: float, body: Color, belly: Color) -> void:
+	var cx: float = 7.0
+	for py: int in SIZE:
+		for px: int in SIZE:
+			var d: float = Vector2((px + 0.5 - cx) / length, (py + 0.5 - 8.0) / height).length()
+			if d <= 1.0:
+				_px(px, py, body if d < 0.8 else OUTLINE)
+				if d < 0.8 and py > 8:
+					_px(px, py, belly)
+	for i: int in 4:
+		_line(Vector2i(roundi(cx + length) - 1, 8), Vector2i(roundi(cx + length) + 3, 5 + i * 2), body.darkened(0.2))
+	_px(roundi(cx - length * 0.6), 7, OUTLINE)
+
+
+func _draw_minnow() -> void:
+	_fish(4.0, 2.0, FISH, FISH.lightened(0.3))
+
+
+func _draw_bass() -> void:
+	_fish(5.5, 3.5, GREEN.darkened(0.2), PAPER)
+
+
+func _draw_golden_carp() -> void:
+	_fish(5.5, 3.5, GOLD, ORANGE)
+
+
+func _draw_pearl() -> void:
+	_disc(8.0, 8.5, 4.5, BONE)
+	_px(6, 6, Color.WHITE)
+	_px(7, 6, Color.WHITE)
+
+
+func _draw_coral() -> void:
+	_line(Vector2i(8, 14), Vector2i(8, 4), CORAL)
+	_line(Vector2i(8, 10), Vector2i(4, 6), CORAL)
+	_line(Vector2i(4, 6), Vector2i(4, 3), CORAL)
+	_line(Vector2i(8, 9), Vector2i(12, 5), CORAL)
+	_line(Vector2i(12, 5), Vector2i(12, 2), CORAL)
+	_line(Vector2i(9, 14), Vector2i(9, 7), CORAL.darkened(0.25))
+
+
+func _draw_sea_glass() -> void:
+	_box(4, 5, 8, 7, GLASS)
+	_px(6, 7, Color.WHITE)
+
+
+func _draw_captains_compass() -> void:
+	_disc(8.0, 8.0, 6.0, GOLD)
+	_disc(8.0, 8.0, 4.0, PAPER)
+	_line(Vector2i(8, 5), Vector2i(8, 8), RED)
+	_line(Vector2i(8, 8), Vector2i(8, 11), IRON_DARK)
+
+
+func _draw_tidecaller_ring() -> void:
+	for a: int in range(0, 360, 10):
+		var r: float = deg_to_rad(a)
+		_px(roundi(8.0 + cos(r) * 4.5), roundi(9.0 + sin(r) * 4.5), IRON)
+	_disc(8.0, 4.0, 2.5, TEAL)
+
+
+func _draw_hunters_badge() -> void:
+	_disc(8.0, 9.0, 5.0, IRON)
+	_line(Vector2i(5, 9), Vector2i(11, 9), RED)
+	_line(Vector2i(8, 6), Vector2i(8, 12), RED)
+	_line(Vector2i(6, 1), Vector2i(8, 4), RED.darkened(0.3))
+	_line(Vector2i(10, 1), Vector2i(8, 4), RED.darkened(0.3))

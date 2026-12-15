@@ -14,4 +14,13 @@ signal quest_completed(quest_id: StringName)
 signal world_event(event_id: StringName)
 signal wallet_changed(new_amount: int)
 signal upgrade_bought(player: Node, upgrade_id: StringName, level: int)
+# Phase 5: NPCs, shops, quests, activities and levels.
+signal dialogue_requested(player: Node, npc: Resource)
+signal shop_requested(player: Node, shop_id: StringName)
+signal activity_requested(player: Node, activity_id: StringName)
+signal activity_finished(player: Node, activity_id: StringName, success: bool)
+signal quest_accepted(quest_id: StringName)
+signal level_changed(level_id: StringName)
+## A short message for the HUD, for example a minigame result.
+signal message_posted(text: String)
 @warning_ignore_restore("unused_signal")

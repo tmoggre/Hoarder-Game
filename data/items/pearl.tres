@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="1_7toii"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2_po7bo"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="3_g7lmp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn051"]
+atlas = ExtResource("1_7toii")
+region = Rect2(400, 0, 16, 16)
+
+[resource]
+script = ExtResource("3_g7lmp")
+id = &"pearl"
+display_name = "Pearl"
+description = "Found deep under the lake."
+icon = SubResource("AtlasTexture_fn051")
+category = 11
+rarity = 1
+base_value = 60

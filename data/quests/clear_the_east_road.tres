@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_cdtjo"]
+[ext_resource type="Script" path="res://scripts/resources/quests/kill_objective.gd" id="2_rb0se"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_o7ftm"]
+
+[sub_resource type="Resource" id="Resource_r2v3y"]
+script = ExtResource("2_rb0se")
+enemy_ids = Array[StringName]([&"shooter_t2", &"tank_t2"])
+target_name = "East road shooters or tanks"
+count = 4
+
+[resource]
+script = ExtResource("3_o7ftm")
+id = &"clear_the_east_road"
+display_name = "Clear the East Road"
+description = "Shooters and tanks block the east road. Defeat 4 of them."
+giver_npc_id = &"mayor_odette"
+objectives = Array[ExtResource("1_cdtjo")]([SubResource("Resource_r2v3y")])
+reward_money = 400
+reward_items = Array[Dictionary]([{
+"count": 1,
+"item_id": &"gold_nugget"
+}])
+requires_quest_id = &"stock_the_storehouse"
+completion_text = "The road is open again. The town owes you."

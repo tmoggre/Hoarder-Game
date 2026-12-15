@@ -40,6 +40,8 @@ const STACK_SINGLE: int = 1
 @export_custom(PROPERTY_HINT_RESOURCE_TYPE, "AccessoryAbility") var ability: Resource
 ## HP restored when a CONSUMABLE is used (attack with it held). 0 means it does nothing yet.
 @export var heal_amount: int = 0
+## Special loot that only quests give: no loot table, shop or activity may hand it out (content test).
+@export var quest_only: bool = false
 
 ## Derived from the category (locked decision: 99, 5000 for ammo, 1 for weapons and gear).
 var max_stack: int:

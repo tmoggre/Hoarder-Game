@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_objective.gd" id="1_cuvwt"]
+[ext_resource type="Script" path="res://scripts/resources/quests/gather_objective.gd" id="2_oeo3f"]
+[ext_resource type="Script" path="res://scripts/resources/quests/quest_data.gd" id="3_o2an0"]
+
+[sub_resource type="Resource" id="Resource_dyj7i"]
+script = ExtResource("2_oeo3f")
+item_id = &"bass"
+count = 2
+
+[resource]
+script = ExtResource("3_o2an0")
+id = &"fresh_fish"
+display_name = "Fresh Fish"
+description = "My old hands are slow. Bring me 2 bass. (Repeatable)"
+giver_npc_id = &"fisher_wen"
+objectives = Array[ExtResource("1_cuvwt")]([SubResource("Resource_dyj7i")])
+reward_money = 40
+reward_items = Array[Dictionary]([{
+"count": 1,
+"item_id": &"health_potion"
+}])
+repeatable = true
+completion_text = "Lovely. Dinner is sorted."

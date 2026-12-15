@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world/dialogue_data.gd" id="1_ubhj2"]
+[ext_resource type="Script" path="res://scripts/resources/world/npc_data.gd" id="2_wd3t2"]
+
+[sub_resource type="Resource" id="Resource_or7im"]
+script = ExtResource("1_ubhj2")
+id = &"courier_tamsin"
+pages = Array[String](["I run parcels to the farm up north.", "Want to try? Get there before the timer runs out."])
+
+[resource]
+script = ExtResource("2_wd3t2")
+id = &"courier_tamsin"
+display_name = "Tamsin"
+dialogue = SubResource("Resource_or7im")
+activity_id = &"delivery_run"
+tint = Color(1.3, 1.1, 0.8, 1)
