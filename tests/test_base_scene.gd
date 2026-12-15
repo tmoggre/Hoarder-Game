@@ -50,7 +50,8 @@ func test_base_has_a_gate_chests_stations_and_a_board() -> void:
 func test_hud_shows_net_worth() -> void:
 	BaseManager.storage.add(&"gold_nugget", 1)
 	BaseManager.recalculate()
-	await wait_frames(1)
+	await wait_process_frames(3)
+	assert_gte(BaseManager.net_worth, ItemDB.get_item(&"gold_nugget").base_value)
 	assert_string_contains(base.hud.clock_label.text, "Net worth %d" % BaseManager.net_worth)
 
 

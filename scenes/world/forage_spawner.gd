@@ -34,6 +34,9 @@ func _physics_process(delta: float) -> void:
 	if entities == null:
 		return
 	var players: Array[Player] = _overworld_players()
+	for key: Node in _timers.keys():
+		if not is_instance_valid(key) or not players.has(key):
+			_timers.erase(key)
 	for player: Player in players:
 		var region: RegionData = region_map.region_at(player.global_position)
 		if region == null or region.forage_table == null:
