@@ -27,6 +27,8 @@ func save_slot(slot: int) -> Error:
 
 
 func load_slot(slot: int) -> Error:
+	if not has_save(slot):
+		return ERR_FILE_NOT_FOUND
 	var data: Dictionary = SaveFile.migrate(SaveFile.read(slot_path(slot)))
 	if data.is_empty():
 		return ERR_FILE_CANT_READ
