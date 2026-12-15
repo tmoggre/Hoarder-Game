@@ -12,7 +12,7 @@ const TILE: int = 16
 const COLUMNS: int = 4
 const ANIMATIONS: Array[String] = ["idle", "walk", "sprint", "dash", "swim"]
 const FACINGS: Array[String] = ["down", "up", "left", "right"]
-const TILES: Array[String] = ["grass", "grass_flowers", "wall", "water", "sand"]
+const TILES: Array[String] = ["grass", "grass_flowers", "wall", "water", "sand", "floor", "deep_water", "seabed", "path"]
 
 const OUTLINE := Color("1b1b2a")
 const SKIN := Color("f2c79b")
@@ -171,4 +171,25 @@ func _terrain_pixel(kind: String, x: int, y: int, rng: RandomNumberGenerator) ->
 			return c
 		"sand":
 			return Color("e0c98a") if rng.randf() > 0.12 else Color("cdb375")
+		"floor":
+			# Wooden planks: building floors and docks.
+			if y % 5 == 4:
+				return Color("5e3b20")
+			if (x + (y / 5) * 7) % 16 == 0:
+				return Color("6b4423")
+			return Color("a8743f") if rng.randf() > 0.15 else Color("98683a")
+		"deep_water":
+			var c := Color("24508f")
+			if (x * 3 + y) % 13 == 0 or (x + y * 5) % 17 == 0:
+				c = Color("2e5fa3")
+			if y % 8 == 5 and x % 8 < 2:
+				c = Color("5a8fd0")
+			return c
+		"seabed":
+			var c := Color("3d6f86") if rng.randf() > 0.15 else Color("35617a")
+			if rng.randf() < 0.03:
+				c = Color("8fb9c4")
+			return c
+		"path":
+			return Color("b08a5a") if rng.randf() > 0.2 else Color("9c784c")
 	return Color.MAGENTA
