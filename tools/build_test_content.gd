@@ -26,11 +26,17 @@ const WATER := Vector2i(3, 0)
 const SAND := Vector2i(4, 0)
 
 const MAP_SIZE := Vector2i(60, 40)
+## item id, count. Placed in two rows south of the spawn point, west of the long wall.
+const DEMO_PICKUPS: Array = [
+	["wood", 150], ["arrow", 6000], ["iron_ore", 12], ["stone", 20], ["herb", 9],
+	["iron_sword", 1], ["wooden_bow", 1], ["iron_helmet", 1], ["leather_chest", 1],
+	["leather_legs", 1], ["leather_boots", 1], ["lucky_charm", 1], ["gold_nugget", 2], ["old_map", 1],
+]
 const TERRAIN_SOURCE_ID: int = 0
 const WORLD_LAYER_BIT: int = 1  # collision layer 1, "world"
 
 
-func _init() -> void:
+func _initialize() -> void:
 	_build_frames()
 	_build_tileset()
 	_build_map()
@@ -131,6 +137,27 @@ func _build_map() -> void:
 	hud.name = "HUD"
 	root.add_child(hud)
 	hud.owner = root
+
+	for ui_path: String in ["res://scenes/ui/inventory_screen.tscn", "res://scenes/ui/pause_menu.tscn"]:
+		var ui: Node = (load(ui_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		root.add_child(ui)
+		ui.owner = root
+
+	# Phase 2 demo pickups in two rows south of the spawn point.
+	var pickups := Node2D.new()
+	pickups.name = "Pickups"
+	root.add_child(pickups)
+	pickups.owner = root
+	var pickup_scene: PackedScene = load("res://scenes/items/pickup.tscn")
+	for i: int in DEMO_PICKUPS.size():
+		var pickup: Node2D = pickup_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		pickup.name = "Pickup_%s" % DEMO_PICKUPS[i][0]
+		pickup.set(&"item_id", StringName(DEMO_PICKUPS[i][0]))
+		pickup.set(&"count", DEMO_PICKUPS[i][1])
+		@warning_ignore("integer_division")
+		pickup.position = Vector2((3 + (i % 7) * 2) * 16 + 8, (15 + (i / 7) * 3) * 16 + 8)
+		pickups.add_child(pickup)
+		pickup.owner = root
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

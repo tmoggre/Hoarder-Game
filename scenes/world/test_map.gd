@@ -1,8 +1,9 @@
 extends Node2D
-## Test map for phase 1. Binds the HUD to the local player and sets camera limits to the map.
+## Test map. Binds the HUD and the inventory screen to the local player and sets camera limits to the map.
 
 @onready var ground: TileMapLayer = $Ground
 @onready var hud: Hud = $HUD
+@onready var inventory_screen: InventoryScreen = $InventoryScreen
 
 
 func _ready() -> void:
@@ -17,3 +18,4 @@ func _ready() -> void:
 		# Single local HUD for now; split-screen co-op will give each local player its own.
 		if hud.player == null:
 			hud.bind_player(player)
+			inventory_screen.bind_player(player)
