@@ -26,6 +26,9 @@ const STATE_DEAD: StringName = &"Dead"
 const HELD_SOURCE: StringName = &"held"
 ## Nodes in this group mark where players respawn. Without one, players respawn where they started.
 const SPAWN_GROUP: StringName = &"player_spawn"
+## A node in this group with on_player_respawned(player) decides where respawned players go
+## (the overworld sends them home to the base, locked decision "Death").
+const RESPAWN_HANDLER_GROUP: StringName = &"respawn_handler"
 
 @export_group("Movement")
 @export var acceleration: float = 800.0
@@ -382,6 +385,9 @@ func respawn() -> void:
 	$Camera2D.reset_smoothing()
 	state_machine.transition_to(STATE_IDLE)
 	respawned.emit()
+	var handler: Node = get_tree().get_first_node_in_group(RESPAWN_HANDLER_GROUP)
+	if handler != null:
+		handler.call(&"on_player_respawned", self)
 
 
 ## Buys the next level of an upgrade with the save's wallet and this player's carried materials.

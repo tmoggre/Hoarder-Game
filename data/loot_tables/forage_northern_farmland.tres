@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_af3df"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_n61c3"]
+
+[sub_resource type="Resource" id="Resource_pm11n"]
+script = ExtResource("1_af3df")
+item_id = &"plant_fiber"
+weight = 5.0
+min_count = 2
+max_count = 4
+
+[sub_resource type="Resource" id="Resource_6v30o"]
+script = ExtResource("1_af3df")
+item_id = &"wood"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_t1ebw"]
+script = ExtResource("1_af3df")
+item_id = &"clay"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_37352"]
+script = ExtResource("1_af3df")
+item_id = &"feather"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_b0qgm"]
+script = ExtResource("1_af3df")
+item_id = &"herb"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_fvqle"]
+script = ExtResource("1_af3df")
+item_id = &"copper_ore"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_y2fgh"]
+script = ExtResource("1_af3df")
+item_id = &"ancient_coin"
+weight = 0.3
+
+[resource]
+script = ExtResource("2_n61c3")
+id = &"forage_northern_farmland"
+entries = Array[ExtResource("1_af3df")]([SubResource("Resource_pm11n"), SubResource("Resource_6v30o"), SubResource("Resource_t1ebw"), SubResource("Resource_37352"), SubResource("Resource_b0qgm"), SubResource("Resource_fvqle"), SubResource("Resource_y2fgh")])

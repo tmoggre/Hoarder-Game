@@ -23,4 +23,11 @@ signal quest_accepted(quest_id: StringName)
 signal level_changed(level_id: StringName)
 ## A short message for the HUD, for example a minigame result.
 signal message_posted(text: String)
+# Phase 6: base, storage, stations, net worth and the leaderboard.
+signal net_worth_changed(new_value: int)
+signal base_upgrade_bought(upgrade_id: StringName, level: int)
+signal storage_requested(player: Node, container_index: int)
+signal station_requested(player: Node, station_id: StringName)
+signal board_requested(player: Node)
+signal leaderboard_submitted(ok: bool, reason: String)
 @warning_ignore_restore("unused_signal")

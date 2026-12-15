@@ -20,7 +20,16 @@ max_count = 4
 script = ExtResource("1_jv4ix")
 item_id = &"gold_nugget"
 
+[sub_resource type="Resource" id="Resource_jv4ix"]
+script = ExtResource("1_jv4ix")
+item_id = &"amber"
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_uw77b"]
+script = ExtResource("1_jv4ix")
+item_id = &"silver_goblet"
+
 [resource]
 script = ExtResource("2_uw77b")
 id = &"chest_sunken"
-entries = Array[ExtResource("1_jv4ix")]([SubResource("Resource_jklcy"), SubResource("Resource_7o1td"), SubResource("Resource_04cyp")])
+entries = Array[ExtResource("1_jv4ix")]([SubResource("Resource_jklcy"), SubResource("Resource_7o1td"), SubResource("Resource_04cyp"), SubResource("Resource_jv4ix"), SubResource("Resource_uw77b")])

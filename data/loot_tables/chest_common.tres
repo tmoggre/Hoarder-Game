@@ -36,7 +36,27 @@ script = ExtResource("1_30h1i")
 item_id = &"health_potion"
 max_count = 2
 
+[sub_resource type="Resource" id="Resource_30h1i"]
+script = ExtResource("1_30h1i")
+item_id = &"ancient_coin"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_dkt3f"]
+script = ExtResource("1_30h1i")
+item_id = &"copper_ore"
+weight = 3.0
+min_count = 2
+max_count = 5
+
+[sub_resource type="Resource" id="Resource_ylg07"]
+script = ExtResource("1_30h1i")
+item_id = &"coal"
+weight = 3.0
+min_count = 2
+max_count = 5
+
 [resource]
 script = ExtResource("2_dkt3f")
 id = &"chest_common"
-entries = Array[ExtResource("1_30h1i")]([SubResource("Resource_x8v4p"), SubResource("Resource_74drx"), SubResource("Resource_wajaq"), SubResource("Resource_84q1u"), SubResource("Resource_1aiqy")])
+entries = Array[ExtResource("1_30h1i")]([SubResource("Resource_x8v4p"), SubResource("Resource_74drx"), SubResource("Resource_wajaq"), SubResource("Resource_84q1u"), SubResource("Resource_1aiqy"), SubResource("Resource_30h1i"), SubResource("Resource_dkt3f"), SubResource("Resource_ylg07")])

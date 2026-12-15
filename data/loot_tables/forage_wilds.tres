@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_cch4m"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_2cl8i"]
+
+[sub_resource type="Resource" id="Resource_yfgpv"]
+script = ExtResource("1_cch4m")
+item_id = &"wood"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_gtly4"]
+script = ExtResource("1_cch4m")
+item_id = &"stone"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_gx6is"]
+script = ExtResource("1_cch4m")
+item_id = &"plant_fiber"
+weight = 4.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_7phsh"]
+script = ExtResource("1_cch4m")
+item_id = &"herb"
+weight = 2.0
+max_count = 2
+
+[resource]
+script = ExtResource("2_2cl8i")
+id = &"forage_wilds"
+entries = Array[ExtResource("1_cch4m")]([SubResource("Resource_yfgpv"), SubResource("Resource_gtly4"), SubResource("Resource_gx6is"), SubResource("Resource_7phsh")])

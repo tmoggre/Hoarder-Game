@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_wwrmi"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_dhs3n"]
+
+[sub_resource type="Resource" id="Resource_i65eq"]
+script = ExtResource("1_wwrmi")
+item_id = &"wood"
+weight = 5.0
+min_count = 2
+max_count = 4
+
+[sub_resource type="Resource" id="Resource_gsw60"]
+script = ExtResource("1_wwrmi")
+item_id = &"resin"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_es0yl"]
+script = ExtResource("1_wwrmi")
+item_id = &"mushroom"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_h8qky"]
+script = ExtResource("1_wwrmi")
+item_id = &"plant_fiber"
+weight = 2.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_wwmb1"]
+script = ExtResource("1_wwrmi")
+item_id = &"raw_hide"
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_5gce6"]
+script = ExtResource("1_wwrmi")
+item_id = &"coal"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_lv5bp"]
+script = ExtResource("1_wwrmi")
+item_id = &"copper_ore"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_5k7on"]
+script = ExtResource("1_wwrmi")
+item_id = &"bone"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_xsgof"]
+script = ExtResource("1_wwrmi")
+item_id = &"slime_gel"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_porvy"]
+script = ExtResource("1_wwrmi")
+item_id = &"amber"
+weight = 0.4
+
+[sub_resource type="Resource" id="Resource_0d1pj"]
+script = ExtResource("1_wwrmi")
+item_id = &"ancient_coin"
+weight = 0.4
+
+[resource]
+script = ExtResource("2_dhs3n")
+id = &"forage_western_woods"
+entries = Array[ExtResource("1_wwrmi")]([SubResource("Resource_i65eq"), SubResource("Resource_gsw60"), SubResource("Resource_es0yl"), SubResource("Resource_h8qky"), SubResource("Resource_wwmb1"), SubResource("Resource_5gce6"), SubResource("Resource_lv5bp"), SubResource("Resource_5k7on"), SubResource("Resource_xsgof"), SubResource("Resource_porvy"), SubResource("Resource_0d1pj")])

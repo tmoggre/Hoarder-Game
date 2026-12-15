@@ -10,6 +10,10 @@ extends Node2D
 @export var discovery_cell_tiles: int = 4
 ## Money put in an empty wallet at the start (loading a save replaces it). 0 in the real game.
 @export var starting_money: int = 100
+## The base scene, loaded by the base entrance and when a player respawns (locked decision "Death").
+@export_file("*.tscn") var base_scene: String = "res://scenes/base/base.tscn"
+## Arrival point in the base for respawned players.
+@export var respawn_arrival: StringName = &"respawn"
 
 var discovery: DiscoveryMap
 
@@ -26,8 +30,8 @@ var discovery: DiscoveryMap
 func _ready() -> void:
 	add_to_group(&"world_map")
 	add_to_group(SaveManager.WORLD_GROUP)
-	if GameState.wallet == 0 and starting_money > 0:
-		GameState.add_money(starting_money)
+	add_to_group(BaseScene.GROUP_GAME_SCENES)
+	add_to_group(Player.RESPAWN_HANDLER_GROUP)
 	var bounds: Rect2i = camera_bounds()
 	var cell_pixels: float = float(discovery_cell_tiles * chunks.tile_size)
 	discovery = DiscoveryMap.new(Vector2i((Vector2(bounds.size) / cell_pixels).ceil()), cell_pixels)
@@ -45,6 +49,19 @@ func _ready() -> void:
 			inventory_screen.bind_player(player)
 			map_screen.setup(world_map, discovery, player)
 	reveal()
+	if not SaveManager.arrive():
+		BaseScene.give_starting_money(starting_money)
+
+
+## Players who died here wake up in the base. Death bags stay in the overworld (and come up
+## from an underwater level first).
+func on_player_respawned(_player: Player) -> void:
+	if SaveManager.is_traveling() or base_scene == "" or not ResourceLoader.exists(base_scene):
+		return
+	if level_switcher.in_level():
+		level_switcher.exit_level(false)
+	Events.message_posted.emit("You wake up in your base.")
+	SaveManager.travel_to(base_scene, respawn_arrival)
 
 
 func camera_bounds() -> Rect2i:

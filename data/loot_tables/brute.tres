@@ -27,8 +27,20 @@ script = ExtResource("1_3200l")
 item_id = &"gold_nugget"
 weight = 0.5
 
+[sub_resource type="Resource" id="Resource_3200l"]
+script = ExtResource("1_3200l")
+item_id = &"bone"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_k45qh"]
+script = ExtResource("1_3200l")
+item_id = &"raw_hide"
+weight = 2.0
+max_count = 2
+
 [resource]
 script = ExtResource("2_k45qh")
 id = &"brute"
-entries = Array[ExtResource("1_3200l")]([SubResource("Resource_yjl52"), SubResource("Resource_vx522"), SubResource("Resource_7ab8a"), SubResource("Resource_ecnd0")])
+entries = Array[ExtResource("1_3200l")]([SubResource("Resource_yjl52"), SubResource("Resource_vx522"), SubResource("Resource_7ab8a"), SubResource("Resource_ecnd0"), SubResource("Resource_3200l"), SubResource("Resource_k45qh")])
 nothing_weight = 3.0

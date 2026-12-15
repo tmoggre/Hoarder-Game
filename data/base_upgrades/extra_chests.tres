@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BaseUpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_level.gd" id="1_6pxae"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="2_1ftas"]
+[ext_resource type="Script" path="res://scripts/resources/base/base_upgrade_data.gd" id="3_ipnm2"]
+
+[sub_resource type="Resource" id="Resource_kgpdp"]
+script = ExtResource("2_1ftas")
+money = 300
+materials = Array[Dictionary]([{
+"count": 40,
+"item_id": &"wood"
+}, {
+"count": 4,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_f10m4"]
+script = ExtResource("1_6pxae")
+cost = SubResource("Resource_kgpdp")
+containers = 1
+
+[sub_resource type="Resource" id="Resource_xwkl3"]
+script = ExtResource("2_1ftas")
+money = 800
+materials = Array[Dictionary]([{
+"count": 40,
+"item_id": &"plank"
+}, {
+"count": 32,
+"item_id": &"nails"
+}])
+
+[sub_resource type="Resource" id="Resource_ixnwj"]
+script = ExtResource("1_6pxae")
+cost = SubResource("Resource_xwkl3")
+containers = 1
+
+[sub_resource type="Resource" id="Resource_pywiu"]
+script = ExtResource("2_1ftas")
+money = 1800
+materials = Array[Dictionary]([{
+"count": 8,
+"item_id": &"iron_plate"
+}, {
+"count": 20,
+"item_id": &"brick"
+}])
+
+[sub_resource type="Resource" id="Resource_4k3xb"]
+script = ExtResource("1_6pxae")
+cost = SubResource("Resource_pywiu")
+containers = 1
+
+[resource]
+script = ExtResource("3_ipnm2")
+id = &"extra_chests"
+display_name = "More Chests"
+description = "Another storage chest in the base."
+sort_order = 5
+levels = Array[ExtResource("1_6pxae")]([SubResource("Resource_f10m4"), SubResource("Resource_ixnwj"), SubResource("Resource_4k3xb")])

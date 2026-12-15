@@ -20,8 +20,20 @@ script = ExtResource("1_1hve0")
 item_id = &"pearl"
 weight = 1.5
 
+[sub_resource type="Resource" id="Resource_1hve0"]
+script = ExtResource("1_1hve0")
+item_id = &"sand"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_w0rqx"]
+script = ExtResource("1_1hve0")
+item_id = &"slime_gel"
+weight = 2.0
+max_count = 2
+
 [resource]
 script = ExtResource("2_w0rqx")
 id = &"sea_creature"
-entries = Array[ExtResource("1_1hve0")]([SubResource("Resource_2lth8"), SubResource("Resource_gf1wv"), SubResource("Resource_3mgkn")])
+entries = Array[ExtResource("1_1hve0")]([SubResource("Resource_2lth8"), SubResource("Resource_gf1wv"), SubResource("Resource_3mgkn"), SubResource("Resource_1hve0"), SubResource("Resource_w0rqx")])
 nothing_weight = 2.0

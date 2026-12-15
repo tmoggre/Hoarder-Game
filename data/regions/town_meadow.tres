@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Resource" path="res://data/loot_tables/forage_town_meadow.tres" id="1_0mccj"]
+[ext_resource type="Script" path="res://scripts/resources/world/region_data.gd" id="2_0ik4p"]
+
+[resource]
+script = ExtResource("2_0ik4p")
+id = &"town_meadow"
+display_name = "Town Meadow"
+rect_tiles = Rect2i(56, 72, 80, 56)
+forage_table = ExtResource("1_0mccj")
+forage_max = 5
+forage_interval = 9.0

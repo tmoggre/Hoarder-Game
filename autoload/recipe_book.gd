@@ -4,6 +4,7 @@ extends Node
 const RECIPES_PATH: String = "res://data/recipes"
 
 var recipes: Array[Recipe] = []
+var _index: RecipeIndex
 
 
 func _init() -> void:
@@ -17,6 +18,13 @@ func find_match(grid: Inventory, station: StringName = &"") -> Recipe:
 		if recipe.required_station == station:
 			available.append(recipe)
 	return Crafting.find_match(available, grid)
+
+
+## How to make and what uses each item (built on first use).
+func index() -> RecipeIndex:
+	if _index == null:
+		_index = RecipeIndex.new(ItemDB.catalog, recipes)
+	return _index
 
 
 func _load_folder(path: String) -> void:

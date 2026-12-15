@@ -35,6 +35,8 @@ const TILE_COLORS: Array[Color] = [
 ]
 
 const SPAWN := Vector2i(92, 101)
+## The door to the base (phase 6), north of the town crossroads; players from the base arrive below it.
+const BASE_ENTRANCE := Vector2i(92, 96)
 const LAKE_CENTER := Vector2(165, 135)
 const LAKE_RADIUS := Vector2(24, 18)
 
@@ -148,7 +150,7 @@ func _lay_out_world() -> void:
 		_put(0, y, WALL)
 		_put(SIZE.x - 1, y, WALL)
 
-	markers.append(MapMarkerData.create(&"town", MapMarkerData.Kind.TOWN, "Town", _center(Vector2i(92, 96))))
+	markers.append(MapMarkerData.create(&"town", MapMarkerData.Kind.TOWN, "Town and base door", _center(Vector2i(92, 96))))
 	markers.append(MapMarkerData.create(&"whirlpool", MapMarkerData.Kind.WHIRLPOOL, "Whirlpool", _center(Vector2i(LAKE_CENTER))))
 	markers.append(MapMarkerData.create(&"fishing_dock", MapMarkerData.Kind.ACTIVITY, "Fishing", _center(Vector2i(149, 135)), &"fishing"))
 	markers.append(MapMarkerData.create(&"farm", MapMarkerData.Kind.DELIVERY, "Farm", _center(Vector2i(29, 24))))
@@ -424,6 +426,31 @@ func _build_overworld() -> Node2D:
 	player.name = "Player"
 	player.position = _center(SPAWN)
 	_add(entities, player)
+	var arrival := Marker2D.new()
+	arrival.name = "ArrivalBaseEntrance"
+	arrival.position = _center(BASE_ENTRANCE + Vector2i(0, 2))
+	arrival.set_meta(&"arrival_id", &"base_entrance")
+	arrival.add_to_group(&"arrivals", true)
+	_add(entities, arrival)
+	var door := Area2D.new()
+	door.name = "BaseEntrance"
+	door.set_script(load("res://scenes/base/travel_door.gd"))
+	door.position = _center(BASE_ENTRANCE)
+	door.collision_layer = 1 << 8
+	door.collision_mask = 0
+	door.monitoring = false
+	door.set(&"target_scene", "res://scenes/base/base.tscn")
+	door.set(&"arrival_id", &"gate")
+	door.set(&"prompt_text", "Go home to your base")
+	door.set(&"size", Vector2(24, 16))
+	door.set(&"color", Color("4f6fb0"))
+	_add(entities, door)
+	var door_shape := CollisionShape2D.new()
+	door_shape.name = "CollisionShape2D"
+	var door_rect := RectangleShape2D.new()
+	door_rect.size = Vector2(24, 16)
+	door_shape.shape = door_rect
+	_add(door, door_shape)
 	var levels := Node2D.new()
 	levels.name = "Levels"
 	_add(root, levels)
@@ -444,6 +471,11 @@ func _build_overworld() -> Node2D:
 		node.set_script(load(entry[2]))
 		_add(root, node)
 		made[entry[0]] = node
+	var forager := Node.new()
+	forager.name = "ForageSpawner"
+	forager.set_script(load("res://scenes/world/forage_spawner.gd"))
+	_add(root, forager)
+	forager.set(&"entities", entities)
 	var switcher: Node = made["LevelSwitcher"]
 	switcher.set(&"world", world)
 	switcher.set(&"world_entities", entities)

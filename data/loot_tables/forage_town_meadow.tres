@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/loot_entry.gd" id="1_eviaq"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="2_tfas0"]
+
+[sub_resource type="Resource" id="Resource_al4sh"]
+script = ExtResource("1_eviaq")
+item_id = &"plant_fiber"
+weight = 5.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_moqfj"]
+script = ExtResource("1_eviaq")
+item_id = &"herb"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_kltvo"]
+script = ExtResource("1_eviaq")
+item_id = &"wood"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_324ck"]
+script = ExtResource("1_eviaq")
+item_id = &"stone"
+weight = 3.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_olebl"]
+script = ExtResource("1_eviaq")
+item_id = &"mushroom"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_iihmd"]
+script = ExtResource("1_eviaq")
+item_id = &"clay"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_qhfho"]
+script = ExtResource("1_eviaq")
+item_id = &"feather"
+weight = 2.0
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_1voyq"]
+script = ExtResource("1_eviaq")
+item_id = &"flint"
+
+[resource]
+script = ExtResource("2_tfas0")
+id = &"forage_town_meadow"
+entries = Array[ExtResource("1_eviaq")]([SubResource("Resource_al4sh"), SubResource("Resource_moqfj"), SubResource("Resource_kltvo"), SubResource("Resource_324ck"), SubResource("Resource_olebl"), SubResource("Resource_iihmd"), SubResource("Resource_qhfho"), SubResource("Resource_1voyq")])

@@ -19,6 +19,23 @@ weight = 2.0
 script = ExtResource("1_u6ksd")
 item_id = &"gold_nugget"
 
+[sub_resource type="Resource" id="Resource_u6ksd"]
+script = ExtResource("1_u6ksd")
+item_id = &"bone"
+weight = 3.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_fbxx3"]
+script = ExtResource("1_u6ksd")
+item_id = &"slime_gel"
+weight = 2.0
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_11at5"]
+script = ExtResource("1_u6ksd")
+item_id = &"silver_ore"
+max_count = 2
+
 [sub_resource type="Resource" id="Resource_xtdlv"]
 script = ExtResource("1_u6ksd")
 item_id = &"iron_ore"
@@ -27,6 +44,6 @@ max_count = 2
 [resource]
 script = ExtResource("2_fbxx3")
 id = &"tank"
-entries = Array[ExtResource("1_u6ksd")]([SubResource("Resource_2rj7b"), SubResource("Resource_2vl6c"), SubResource("Resource_55c24")])
+entries = Array[ExtResource("1_u6ksd")]([SubResource("Resource_2rj7b"), SubResource("Resource_2vl6c"), SubResource("Resource_55c24"), SubResource("Resource_u6ksd"), SubResource("Resource_fbxx3"), SubResource("Resource_11at5")])
 nothing_weight = 1.0
 guaranteed = Array[ExtResource("1_u6ksd")]([SubResource("Resource_xtdlv")])
