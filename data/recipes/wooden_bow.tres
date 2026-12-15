@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_foytr"]
+
+[resource]
+script = ExtResource("1_foytr")
+id = &"wooden_bow"
+pattern = Array[Dictionary]([{}, {
+"count": 1,
+"item_id": &"wood"
+}, {
+"count": 1,
+"item_id": &"herb"
+}, {
+"count": 1,
+"item_id": &"wood"
+}, {}, {
+"count": 1,
+"item_id": &"herb"
+}, {}, {
+"count": 1,
+"item_id": &"wood"
+}, {
+"count": 1,
+"item_id": &"herb"
+}])
+output_id = &"wooden_bow"

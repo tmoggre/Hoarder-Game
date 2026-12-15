@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/recipe.gd" id="1_b6kfg"]
+
+[resource]
+script = ExtResource("1_b6kfg")
+id = &"iron_helmet"
+pattern = Array[Dictionary]([{
+"count": 1,
+"item_id": &"iron_ingot"
+}, {
+"count": 1,
+"item_id": &"iron_ingot"
+}, {
+"count": 1,
+"item_id": &"iron_ingot"
+}, {
+"count": 1,
+"item_id": &"iron_ingot"
+}, {}, {
+"count": 1,
+"item_id": &"iron_ingot"
+}, {}, {}, {}])
+output_id = &"iron_helmet"

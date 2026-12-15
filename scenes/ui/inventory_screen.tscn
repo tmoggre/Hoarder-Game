@@ -1,0 +1,158 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/inventory_screen.gd" id="1_screen"]
+[ext_resource type="Theme" path="res://scenes/ui/ui_theme.tres" id="2_theme"]
+
+[node name="InventoryScreen" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_screen")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -168.0
+offset_right = 300.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Tabs" type="TabContainer" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+
+[node name="Inventory" type="VBoxContainer" parent="Panel/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 4
+metadata/_tab_index = 0
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Tabs/Inventory"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Left" type="VBoxContainer" parent="Panel/Tabs/Inventory/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="EquipmentTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Left"]
+layout_mode = 2
+text = "Equipment"
+
+[node name="EquipmentGrid" type="GridContainer" parent="Panel/Tabs/Inventory/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="StatsTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Left"]
+layout_mode = 2
+text = "Stats"
+
+[node name="StatsLabel" type="Label" parent="Panel/Tabs/Inventory/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+
+[node name="Middle" type="VBoxContainer" parent="Panel/Tabs/Inventory/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Middle"]
+layout_mode = 2
+text = "Inventory"
+
+[node name="MainGrid" type="GridContainer" parent="Panel/Tabs/Inventory/Columns/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 9
+
+[node name="HotbarTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Middle"]
+layout_mode = 2
+text = "Hotbar"
+
+[node name="HotbarRow" type="GridContainer" parent="Panel/Tabs/Inventory/Columns/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 9
+
+[node name="Ammo" type="VBoxContainer" parent="Panel/Tabs/Inventory/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="AmmoTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Ammo"]
+layout_mode = 2
+text = "Ammo"
+
+[node name="AmmoColumn" type="VBoxContainer" parent="Panel/Tabs/Inventory/Columns/Ammo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Right" type="VBoxContainer" parent="Panel/Tabs/Inventory/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CraftingTitle" type="Label" parent="Panel/Tabs/Inventory/Columns/Right"]
+layout_mode = 2
+text = "Crafting"
+
+[node name="CraftingRow" type="HBoxContainer" parent="Panel/Tabs/Inventory/Columns/Right"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CraftingGrid" type="GridContainer" parent="Panel/Tabs/Inventory/Columns/Right/CraftingRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 3
+
+[node name="Arrow" type="Label" parent="Panel/Tabs/Inventory/Columns/Right/CraftingRow"]
+layout_mode = 2
+text = ">"
+
+[node name="OutputHolder" type="CenterContainer" parent="Panel/Tabs/Inventory/Columns/Right/CraftingRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Help" type="Label" parent="Panel/Tabs/Inventory/Columns/Right"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+text = "Take the output to craft once. Quick-move it to craft as many as fit."
+autowrap_mode = 3
+
+[node name="DetailsLabel" type="Label" parent="Panel/Tabs/Inventory"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Upgrades" type="VBoxContainer" parent="Panel/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Placeholder" type="Label" parent="Panel/Tabs/Upgrades"]
+layout_mode = 2
+text = "Character upgrades arrive in phase 4."
