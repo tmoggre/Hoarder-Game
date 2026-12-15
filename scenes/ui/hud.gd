@@ -1,10 +1,15 @@
 class_name Hud
 extends CanvasLayer
-## HUD: stamina bar (hidden when full), dash cooldown bar (hidden when ready)
-## and the hotbar with the selected slot.
+## HUD: health bar, stamina bar (hidden when full), dash cooldown bar (hidden when ready),
+## the hotbar with the selected slot, and the countdown of the soonest-expiring death bag.
 
 var player: Player
 
+@export var bag_warning_time: float = 30.0
+
+@onready var health_bar: ProgressBar = %HealthBar
+@onready var health_label: Label = %HealthLabel
+@onready var bag_label: Label = %BagLabel
 @onready var stamina_bar: ProgressBar = %StaminaBar
 @onready var dash_bar: ProgressBar = %DashBar
 @onready var hotbar: HBoxContainer = %Hotbar
@@ -26,11 +31,13 @@ func _ready() -> void:
 func bind_player(p_player: Player) -> void:
 	if player != null:
 		player.stamina_changed.disconnect(_on_stamina_changed)
+		player.health_changed.disconnect(_on_health_changed)
 		player.dash_cooldown_changed.disconnect(_on_dash_cooldown_changed)
 		player.inventory.hotbar.changed.disconnect(_refresh_hotbar)
 		player.inventory.selection_changed.disconnect(_on_selection_changed)
 	player = p_player
 	player.stamina_changed.connect(_on_stamina_changed)
+	player.health_changed.connect(_on_health_changed)
 	player.dash_cooldown_changed.connect(_on_dash_cooldown_changed)
 	player.inventory.hotbar.changed.connect(_refresh_hotbar)
 	player.inventory.selection_changed.connect(_on_selection_changed)
@@ -38,7 +45,26 @@ func bind_player(p_player: Player) -> void:
 		_hotbar_slots[i].setup(player.inventory.hotbar, i)
 	_refresh_hotbar()
 	_on_stamina_changed(player.stamina.current, player.stamina.maximum)
+	_on_health_changed(player.health.current, player.health.max_hp)
 	_on_dash_cooldown_changed(player.dash_cooldown.progress())
+
+
+func _process(_delta: float) -> void:
+	var soonest: DeathBag = null
+	for node: Node in get_tree().get_nodes_in_group(DeathBag.GROUP):
+		var bag: DeathBag = node as DeathBag
+		if bag != null and not bag.is_queued_for_deletion() and (soonest == null or bag.time_left < soonest.time_left):
+			soonest = bag
+	bag_label.visible = soonest != null
+	if soonest != null:
+		bag_label.text = "Dropped items %s" % DeathBag.format_time(soonest.time_left)
+		bag_label.modulate = Color("d0453f") if soonest.time_left <= bag_warning_time else Color.WHITE
+
+
+func _on_health_changed(current: int, maximum: int) -> void:
+	health_bar.max_value = maximum
+	health_bar.value = current
+	health_label.text = "%d/%d" % [current, maximum]
 
 
 func _on_stamina_changed(current: float, maximum: float) -> void:

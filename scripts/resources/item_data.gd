@@ -32,6 +32,14 @@ const STACK_SINGLE: int = 1
 @export var rarity: Rarity = Rarity.COMMON
 @export var base_value: int = 0
 @export var modifiers: Array[StatModifier] = []
+## Attack data for MELEE_WEAPON and RANGED_WEAPON items.
+@export var weapon: WeaponData
+## Optional behavior while equipped (accessories): an AccessoryAbility.
+## Typed as Resource so ItemData does not depend on Player (which AccessoryAbility uses); this keeps
+## the command-line tools in tools/ compiling, since they run before the autoloads exist.
+@export_custom(PROPERTY_HINT_RESOURCE_TYPE, "AccessoryAbility") var ability: Resource
+## HP restored when a CONSUMABLE is used (attack with it held). 0 means it does nothing yet.
+@export var heal_amount: int = 0
 
 ## Derived from the category (locked decision: 99, 5000 for ammo, 1 for weapons and gear).
 var max_stack: int:
@@ -52,6 +60,16 @@ static func max_stack_for(p_category: Category) -> int:
 
 func is_weapon() -> bool:
 	return category == Category.MELEE_WEAPON or category == Category.RANGED_WEAPON
+
+
+## Modifiers that apply while the item is held: its own, plus a weapon's damage added
+## to `melee_damage` or `ranged_damage`.
+func held_modifiers() -> Array[StatModifier]:
+	var result: Array[StatModifier] = modifiers.duplicate()
+	if weapon != null and is_weapon():
+		var stat: StringName = &"melee_damage" if category == Category.MELEE_WEAPON else &"ranged_damage"
+		result.append(StatModifier.create(stat, StatModifier.Kind.FLAT, weapon.damage))
+	return result
 
 
 func is_equipment() -> bool:

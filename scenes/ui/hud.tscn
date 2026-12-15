@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
 [ext_resource type="Theme" path="res://scenes/ui/ui_theme.tres" id="2_theme"]
@@ -14,6 +14,9 @@ border_color = Color(0.105882, 0.105882, 0.164706, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina"]
 bg_color = Color(0.517647, 0.858824, 0.345098, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.815686, 0.270588, 0.247059, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dash"]
 bg_color = Color(0.384314, 0.803922, 0.92549, 1)
 
@@ -25,12 +28,29 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
-offset_top = -24.0
+offset_top = -40.0
 offset_right = 88.0
 offset_bottom = -8.0
 grow_vertical = 0
 alignment = 2
 theme_override_constants/separation = 2
+
+[node name="HealthLabel" type="Label" parent="Bars"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.105882, 0.105882, 0.164706, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "100/100"
+
+[node name="HealthBar" type="ProgressBar" parent="Bars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 6)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+value = 100.0
+show_percentage = false
 
 [node name="StaminaBar" type="ProgressBar" parent="Bars"]
 unique_name_in_owner = true
@@ -70,3 +90,20 @@ mouse_filter = 2
 theme = ExtResource("2_theme")
 theme_override_constants/separation = 2
 alignment = 1
+
+[node name="BagLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 18.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0.105882, 0.105882, 0.164706, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Dropped items 5:00"
+horizontal_alignment = 2
