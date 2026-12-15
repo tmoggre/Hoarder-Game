@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_cost.gd" id="1_simrv"]
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="2_qlnit"]
+
+[sub_resource type="Resource" id="Resource_2kdtu"]
+script = ExtResource("1_simrv")
+money = 50
+
+[sub_resource type="Resource" id="Resource_ob4a2"]
+script = ExtResource("1_simrv")
+materials = Array[Dictionary]([{
+"count": 10,
+"item_id": &"stone"
+}])
+
+[sub_resource type="Resource" id="Resource_g0el3"]
+script = ExtResource("1_simrv")
+money = 105
+
+[sub_resource type="Resource" id="Resource_7nt0t"]
+script = ExtResource("1_simrv")
+money = 150
+materials = Array[Dictionary]([{
+"count": 2,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_kpd3o"]
+script = ExtResource("1_simrv")
+money = 220
+
+[sub_resource type="Resource" id="Resource_wgsn3"]
+script = ExtResource("1_simrv")
+materials = Array[Dictionary]([{
+"count": 20,
+"item_id": &"stone"
+}])
+
+[sub_resource type="Resource" id="Resource_scf5h"]
+script = ExtResource("1_simrv")
+money = 465
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_e8fbl"]
+script = ExtResource("1_simrv")
+money = 675
+
+[sub_resource type="Resource" id="Resource_yxho5"]
+script = ExtResource("1_simrv")
+money = 975
+materials = Array[Dictionary]([{
+"count": 3,
+"item_id": &"iron_ingot"
+}])
+
+[sub_resource type="Resource" id="Resource_vywjr"]
+script = ExtResource("1_simrv")
+money = 1415
+materials = Array[Dictionary]([{
+"count": 4,
+"item_id": &"iron_ingot"
+}])
+
+[resource]
+script = ExtResource("2_qlnit")
+id = &"armor"
+display_name = "Toughness"
+description = "Take less damage, on top of your armor."
+stat = &"defense"
+value_per_level = 1.0
+costs = Array[ExtResource("1_simrv")]([SubResource("Resource_2kdtu"), SubResource("Resource_ob4a2"), SubResource("Resource_g0el3"), SubResource("Resource_7nt0t"), SubResource("Resource_kpd3o"), SubResource("Resource_wgsn3"), SubResource("Resource_scf5h"), SubResource("Resource_e8fbl"), SubResource("Resource_yxho5"), SubResource("Resource_vywjr")])
+sort_order = 2

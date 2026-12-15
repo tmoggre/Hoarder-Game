@@ -6,6 +6,9 @@ extends CanvasLayer
 var player: Player
 
 @export var bag_warning_time: float = 30.0
+## The stamina bar is this many pixels wide per point of max stamina, so upgrades make it longer.
+@export var stamina_bar_pixels_per_point: float = 0.8
+@export var stamina_bar_max_width: float = 240.0
 
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var health_label: Label = %HealthLabel
@@ -69,6 +72,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_bar.max_value = maximum
+	stamina_bar.custom_minimum_size.x = minf(maximum * stamina_bar_pixels_per_point, stamina_bar_max_width)
 	stamina_bar.value = current
 	stamina_bar.visible = current < maximum
 

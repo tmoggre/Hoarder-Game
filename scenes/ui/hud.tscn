@@ -56,6 +56,7 @@ show_percentage = false
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 6)
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_stamina")
 value = 100.0
