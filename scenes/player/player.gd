@@ -13,6 +13,7 @@ signal attacked(kind: StringName, direction: Vector2)
 signal out_of_ammo
 signal died
 signal respawned
+signal upgrade_bought(upgrade_id: StringName, level: int)
 
 const STATE_IDLE: StringName = &"Idle"
 const STATE_WALK: StringName = &"Walk"
@@ -75,6 +76,8 @@ var dash_cooldown: Cooldown
 ## Carried items (hotbar, main, ammo) and worn equipment. Created in _ready().
 var inventory: PlayerInventory
 var equipment: Equipment
+## Permanent upgrade levels; their modifiers live in `stats` with source `upgrade_<id>`. Kept on death.
+var upgrades: PlayerUpgrades
 var attack_cooldown: Cooldown
 ## Direction of the current or last attack.
 var attack_aim: Vector2 = Vector2.DOWN
@@ -116,6 +119,8 @@ func _ready() -> void:
 	inventory.hotbar.changed.connect(_refresh_held_modifiers)
 	equipment.changed.connect(_refresh_equipment_modifiers)
 	equipment.changed.connect(_refresh_abilities)
+	upgrades = PlayerUpgrades.new(UpgradeDB.catalog)
+	upgrades.bind_stats(stats.block)
 	attack_cooldown = Cooldown.new(0.0)
 	rng.randomize()
 	_start_position = global_position
@@ -372,6 +377,21 @@ func respawn() -> void:
 	respawned.emit()
 
 
+## Buys the next level of an upgrade with the save's wallet and this player's carried materials.
+## Returns false and takes nothing if the cost is not covered or the upgrade is maxed.
+func buy_upgrade(upgrade_id: StringName, wallet: Wallet = GameState.money) -> bool:
+	if not upgrades.buy(upgrade_id, wallet, inventory):
+		return false
+	var level: int = upgrades.level_of(upgrade_id)
+	upgrade_bought.emit(upgrade_id, level)
+	Events.upgrade_bought.emit(self, upgrade_id, level)
+	return true
+
+
+func can_buy_upgrade(upgrade_id: StringName, wallet: Wallet = GameState.money) -> bool:
+	return upgrades.can_buy(upgrade_id, wallet, inventory)
+
+
 ## Uses the nearest Interactable in reach. Returns true if there was one.
 func try_interact() -> bool:
 	if health.is_dead():
@@ -467,6 +487,7 @@ func to_save_dict() -> Dictionary:
 		"position": [global_position.x, global_position.y],
 		"inventory": inventory.to_save_dict(),
 		"equipment": equipment.to_save_dict(),
+		"upgrades": upgrades.to_save_dict(),
 		"hp": health.current,
 	}
 
@@ -479,6 +500,7 @@ func load_save_dict(data: Dictionary) -> void:
 		$Camera2D.reset_smoothing()
 	inventory.load_save_dict(data.get("inventory", {}))
 	equipment.load_save_dict(data.get("equipment", {}))
+	upgrades.load_save_dict(data.get("upgrades", {}))
 	health.max_hp = roundi(stats.get_stat(&"max_hp"))
 	var hp: int = int(data.get("hp", health.max_hp))
 	health.set_current(hp if hp > 0 else health.max_hp)
